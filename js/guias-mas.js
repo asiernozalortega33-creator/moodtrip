@@ -699,7 +699,7 @@ Object.assign(TRANSIT,{
   dubrovnik:"El casco antiguo es peatonal: todo a pie, con muchas escaleras. Los buses Libertas unen la puerta de Pile con Lapad, Gruž (puerto de ferris) y el aeropuerto. A Lokrum y Cavtat, barco desde el puerto viejo.",
 });
 SEASON.push(
-  [/isla de lokrum/i,[4,5,6,7,8,9,10],"de abril a octubre (en invierno no hay barcos)"],
+  [/lokrum/i,[4,5,6,7,8,9,10],"de abril a octubre (en invierno no hay barcos)"],
   [/kayak bajo las murallas/i,[4,5,6,7,8,9,10],"de abril a octubre"],
   [/islas elafiti/i,[5,6,7,8,9,10],"de mayo a octubre"],
   [/restaurant 360/i,[4,5,6,7,8,9,10],"de abril a octubre (aprox.)"],
@@ -710,7 +710,7 @@ BOOK.push([/estatua de la libertad/i,"1-2 semanas (más para la corona)","El fer
   [/jard[ií]n majorelle/i,"1-2 días","Entradas solo en su web, con hora."],[/^arzak$/i,"1-2 meses","Tres estrellas: las mesas vuelan."],[/peter luger/i,"1-2 semanas","Mesas muy pedidas, sobre todo los fines de semana."],
   [/restaurant 360/i,"1-2 semanas","Pocas mesas en la muralla."],[/les bains de marrakech/i,"1-2 días","El hammam va con cita."],[/please don't tell/i,"el mismo día","Reserva por la web desde por la tarde: sin reserva, cola larga."]);
 DURX.push([/estatua de la libertad/i,240],[/metropolitan museum/i,180],[/^central park$/i,150],[/^moma$/i,150],[/historia natural/i,150],[/museo del 11-s/i,120],[/puente de brooklyn/i,60],[/^high line$/i,75],[/ferry de staten/i,60],
-  [/murallas de dubrovnik/i,120],[/isla de lokrum/i,240],[/kayak bajo/i,180],[/jard[ií]n majorelle/i,75],[/zocos de la medina/i,120],[/hammam en les bains/i,120],[/monte igueldo/i,90],[/monte urgull/i,90],[/isla de santa clara/i,150]);
+  [/murallas de dubrovnik/i,120],[/lokrum/i,240],[/kayak bajo/i,180],[/jard[ií]n majorelle/i,75],[/zocos de la medina/i,120],[/hammam en les bains/i,120],[/monte igueldo/i,90],[/monte urgull/i,90],[/isla de santa clara/i,150]);
 HILLHOW.push(
   [/monte igueldo/i,"Funicular de Igueldo, desde el final de la playa de Ondarreta (bus 16 o andando por el paseo): 3 minutos."],
   [/monte urgull/i,"A pie desde el puerto o la Parte Vieja: 20-30 minutos de subida por caminos con sombra."],

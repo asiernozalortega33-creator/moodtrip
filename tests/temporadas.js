@@ -1,6 +1,8 @@
 // Temporadas: con fecha, lo que está cerrado ese mes no entra en el plan; sin fecha, la parada avisa.
 const out=[];let fail=0;const bad=m=>{fail++;out.push("MAL "+m);};
 const names=g=>g.plan.flat().filter(s=>s.a&&s.a.real).map(s=>s.a.t);
+// con los sitios de Wikidata cargados, como en la web: «Lokrum» a secas también tiene temporada
+for(const c of ["Dubrovnik","Chamonix","Santorini","Interlaken"])await ensureCity(c).catch(()=>null);
 const C=[
  ["Chamonix",4,["aventura","foto"],"2026-11-12",/aiguille du midi|br[eé]vent|montenvers|lac blanc/i,false],
  ["Chamonix",4,["aventura","foto"],"2027-07-14",/aiguille du midi|montenvers|br[eé]vent|lac blanc/i,true],
