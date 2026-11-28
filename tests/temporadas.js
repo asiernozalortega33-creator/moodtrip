@@ -12,6 +12,8 @@ const C=[
  ["Interlaken",4,["aventura","romantico"],"2027-07-15",/harder kulm|schynige|san beato|dos lagos/i,true],
  ["Dubrovnik",4,["relax","aventura"],"2027-01-20",/lokrum|kayak|elafiti|bu[zž]a/i,false],
  ["Dubrovnik",4,["relax","aventura"],"2027-07-20",/lokrum|kayak|elafiti|bu[zž]a/i,true],
+ ["Reikiavik",4,["aventura","foto"],"2027-01-20",/frailecillos/i,false],
+ ["Reikiavik",4,["aventura","foto"],"2027-06-20",/frailecillos/i,true],
 ];
 for(const [c,d,m,dt,rx,expect] of C){
   const g=generar(c,d,m,"equi","pareja",{presup:"mid",inDate:dt});const n=names(g);const hit=n.filter(x=>rx.test(x));

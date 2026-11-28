@@ -23,7 +23,7 @@ se añade un LLM, debería ocupar solo la capa de explicar y personalizar textos
 | Autenticación | Real | Supabase email + contraseña; modo local de respaldo (SHA-256 + sal; hash débil en `file://`). |
 | Vuelos | Real | AeroDataBox (clave en Vercel). Número y fecha obligatorios: los números de vuelo se repiten a diario. |
 | Hotel | Parcial | Se geocodifica con Nominatim para medir distancias. **No hay reserva real**: «Reservar ahora» abre Booking.com. |
-| Destinos curados | Real | **42 destinos** (incluidos montaña y playa: Chamonix, Interlaken, Palma, Santorini; y Nueva York, Marrakech, San Sebastián y Dubrovnik) con sitios de nombre propio, coordenadas, horarios, cierres, reservas, noches de discoteca y **temporadas** (lo cerrado ese mes no entra en el plan). |
+| Destinos curados | Real | **46 destinos** (incluidos montaña y playa: Chamonix, Interlaken, Palma, Santorini; Nueva York, Marrakech, San Sebastián y Dubrovnik; y Kioto, Ciudad de México, Buenos Aires y Reikiavik, con el verano del norte: cena a su hora y atardecer después, o ninguno si no anochece) con sitios de nombre propio, coordenadas, horarios, cierres, reservas, noches de discoteca y **temporadas** (lo cerrado ese mes no entra en el plan). |
 | Guía automática | Real, calidad variable | Cualquier ciudad vía Wikidata + Nominatim, con caché de 30 días en la CDN. Fuerte en monumentos; débil en restaurantes, bares y naturaleza de pueblos pequeños (ver test F). |
 | Generación de itinerarios | Real (motor propio, determinista) | Tipos de día, zonas, horas reales, ocaso NOAA, cierres, discotecas, cuestas, plan B. |
 | Mapas | Real | Pines numerados por día y rutas en línea; mapa del viaje por días. |

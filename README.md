@@ -8,8 +8,8 @@ cena, copas y discoteca. Cada día tiene sentido geográfico, respeta horarios y
 
 ## Qué hace
 
-- **42 destinos hechos a mano** (Barcelona, Valencia, Granada, Málaga, Bilbao, San Sebastián, Madrid, Sevilla, Roma, Nápoles, París,
-  Budapest, Dubrovnik, Marrakech, Nueva York, Tokio…, y de montaña y playa: Chamonix, Interlaken, Palma de Mallorca y Santorini, con sus temporadas). Tienen coordenadas comprobadas en OpenStreetMap, horarios, días de cierre, reservas, noches de
+- **46 destinos hechos a mano** (Barcelona, Valencia, Granada, Málaga, Bilbao, San Sebastián, Madrid, Sevilla, Roma, Nápoles, París,
+  Budapest, Dubrovnik, Marrakech, Nueva York, Ciudad de México, Buenos Aires, Tokio, Kioto, Reikiavik…, y de montaña y playa: Chamonix, Interlaken, Palma de Mallorca y Santorini, con sus temporadas). Tienen coordenadas comprobadas en OpenStreetMap, horarios, días de cierre, reservas, noches de
   apertura de las discotecas y cómo subir a cada cerro. Cualquier otra ciudad usa una **guía automática** con Wikidata.
 - **Motor de viaje** propio y determinista. Hace cuatro cosas:
   - días con tipo (llegada, barrio, excursión, vuelta) y zona;
