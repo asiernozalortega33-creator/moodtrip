@@ -64,6 +64,11 @@ const SVGP={
   nav:'<path d="M3 11 21 3l-8 18-2-8-8-2Z"/>',
   train:'<rect x="6" y="4" width="12" height="11" rx="2.2"/><path d="M6 10h12M9.5 19l-2 2.5M14.5 19l2 2.5M9 15v.01M15 15v.01"/>',
   cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  rain:'<path d="M16.5 14.5H8.5a5.5 5.5 0 1 1 5.27-7h1.73a3.5 3.5 0 1 1 1 7Z"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/>',
+  snow:'<path d="M16.5 14.5H8.5a5.5 5.5 0 1 1 5.27-7h1.73a3.5 3.5 0 1 1 1 7Z"/><path d="M8 18.5h.01M12 20h.01M16 18.5h.01"/>',
+  storm:'<path d="M16.5 14.5H8.5a5.5 5.5 0 1 1 5.27-7h1.73a3.5 3.5 0 1 1 1 7Z"/><path d="m12.5 15-2 3.5h3l-2 3.5"/>',
+  umbrella:'<path d="M3 12a9 9 0 0 1 18 0Z"/><path d="M12 12v6.5a2 2 0 0 1-4 0"/><path d="M12 3v0"/>',
   plus:'<path d="M5 12h14M12 5v14"/>',
   ticket:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>',
   alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
@@ -94,5 +99,5 @@ const DESTINOS=[
   {n:"Nueva York",c:"EE.UU.",fl:"🇺🇸"},{n:"Los Ángeles",c:"EE.UU.",fl:"🇺🇸"},{n:"Miami",c:"EE.UU.",fl:"🇺🇸"},
   {n:"Ciudad de México",c:"México",fl:"🇲🇽"},{n:"Buenos Aires",c:"Argentina",fl:"🇦🇷"},{n:"Río de Janeiro",c:"Brasil",fl:"🇧🇷"},
 ];
-const ALIAS={croacia:"split",split:"split",dubrovnik:"split",hvar:"split",seul:"seoul",seoul:"seoul",corea:"seoul","corea del sur":"seoul",budapest:"budapest",lisboa:"lisboa",lisbon:"lisboa",praga:"praga",prague:"praga",roma:"roma",rome:"roma",amsterdam:"amsterdam","ámsterdam":"amsterdam",berlin:"berlin","berlín":"berlin",paris:"paris","parís":"paris",madrid:"madrid",londres:"londres",london:"londres",atenas:"atenas",athens:"atenas",viena:"viena",vienna:"viena",dublin:"dublin","dublín":"dublin",copenhague:"copenhague",copenhagen:"copenhague",kobenhavn:"copenhague",estambul:"estambul",istanbul:"estambul",edimburgo:"edimburgo",edinburgh:"edimburgo",florencia:"florencia",florence:"florencia",firenze:"florencia",venecia:"venecia",venice:"venecia",venezia:"venecia",oporto:"oporto",porto:"oporto",cracovia:"cracovia",krakow:"cracovia",cracow:"cracovia",estocolmo:"estocolmo",stockholm:"estocolmo",bruselas:"bruselas",brussels:"bruselas",bruxelles:"bruselas",sevilla:"sevilla",seville:"sevilla",munich:"munich",munchen:"munich",muenchen:"munich",niza:"niza",nice:"niza",milan:"milan",milano:"milan"};
+const ALIAS={croacia:"split",split:"split",hvar:"split",seul:"seoul",seoul:"seoul",corea:"seoul","corea del sur":"seoul",budapest:"budapest",lisboa:"lisboa",lisbon:"lisboa",praga:"praga",prague:"praga",roma:"roma",rome:"roma",amsterdam:"amsterdam","ámsterdam":"amsterdam",berlin:"berlin","berlín":"berlin",paris:"paris","parís":"paris",madrid:"madrid",londres:"londres",london:"londres",atenas:"atenas",athens:"atenas",viena:"viena",vienna:"viena",dublin:"dublin","dublín":"dublin",copenhague:"copenhague",copenhagen:"copenhague",kobenhavn:"copenhague",estambul:"estambul",istanbul:"estambul",edimburgo:"edimburgo",edinburgh:"edimburgo",florencia:"florencia",florence:"florencia",firenze:"florencia",venecia:"venecia",venice:"venecia",venezia:"venecia",oporto:"oporto",porto:"oporto",cracovia:"cracovia",krakow:"cracovia",cracow:"cracovia",estocolmo:"estocolmo",stockholm:"estocolmo",bruselas:"bruselas",brussels:"bruselas",bruxelles:"bruselas",sevilla:"sevilla",seville:"sevilla",munich:"munich",munchen:"munich",muenchen:"munich",niza:"niza",nice:"niza",milan:"milan",milano:"milan"};
 

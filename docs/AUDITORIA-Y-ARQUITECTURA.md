@@ -23,7 +23,7 @@ se añade un LLM, debería ocupar solo la capa de explicar y personalizar textos
 | Autenticación | Real | Supabase email + contraseña; modo local de respaldo (SHA-256 + sal; hash débil en `file://`). |
 | Vuelos | Real | AeroDataBox (clave en Vercel). Número y fecha obligatorios: los números de vuelo se repiten a diario. |
 | Hotel | Parcial | Se geocodifica con Nominatim para medir distancias. **No hay reserva real**: «Reservar ahora» abre Booking.com. |
-| Destinos curados | Real | **38 destinos** (incluidos montaña y playa: Chamonix, Interlaken, Palma, Santorini) con sitios de nombre propio, coordenadas, horarios, cierres, reservas, noches de discoteca y **temporadas** (lo cerrado ese mes no entra en el plan). |
+| Destinos curados | Real | **42 destinos** (incluidos montaña y playa: Chamonix, Interlaken, Palma, Santorini; y Nueva York, Marrakech, San Sebastián y Dubrovnik) con sitios de nombre propio, coordenadas, horarios, cierres, reservas, noches de discoteca y **temporadas** (lo cerrado ese mes no entra en el plan). |
 | Guía automática | Real, calidad variable | Cualquier ciudad vía Wikidata + Nominatim, con caché de 30 días en la CDN. Fuerte en monumentos; débil en restaurantes, bares y naturaleza de pueblos pequeños (ver test F). |
 | Generación de itinerarios | Real (motor propio, determinista) | Tipos de día, zonas, horas reales, ocaso NOAA, cierres, discotecas, cuestas, plan B. |
 | Mapas | Real | Pines numerados por día y rutas en línea; mapa del viaje por días. |
@@ -46,7 +46,11 @@ se añade un LLM, debería ocupar solo la capa de explicar y personalizar textos
 **Arquitectura**
 - **Hecho (24-11-2026):** el HTML único de ~6.500 líneas se ha separado en `css/app.css` y seis scripts en `js/` sin
   cambiar la lógica (mismo orden, ámbito global compartido). Los tipos del motor están documentados con JSDoc al principio
-  de `js/motor.js`. Pendiente: pasar a módulos ES con imports explícitos y comprobar los tipos con TypeScript (`checkJs`).
+  de `js/motor.js`.
+- **Hecho (28-11-2026):** TypeScript comprueba el motor y los datos (`checkJs`, `tsconfig.json`, `npm run tipos`, también en
+  GitHub Actions). La interfaz (`app.js`, `fichas.js`) lleva `@ts-nocheck`: casi todo serían avisos del DOM. **Decisión:** no
+  pasar a módulos ES por ahora. Los seis scripts comparten ámbito a propósito y el cambio no arregla ningún fallo; con
+  `checkJs` ya se ven las variables sin declarar y los tipos de las tablas.
 - Pruebas en `tests/` (sección 6), que se ejecutan solas en cada cambio del repositorio público (GitHub Actions).
 
 **Experiencia de usuario**

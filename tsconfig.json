@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": false,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "files": ["types/globals.d.ts", "js/base.js", "js/guias.js", "js/fichas.js", "js/motor.js", "js/guias-mas.js", "js/app.js"]
+}

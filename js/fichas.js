@@ -1,3 +1,4 @@
+// @ts-nocheck — TypeScript comprueba el motor y los datos (npm run tipos); en la interfaz casi todo serían avisos del DOM
 // MoodTrip · utilidades de interfaz, imágenes, ficha de cada sitio y cuentas
 // (archivo de la app: scripts clásicos que comparten el ámbito global, en el orden de index.html)
 /* ============ UI ============ */
@@ -598,7 +599,7 @@ function openModal(id){
   document.getElementById("modal").classList.add("show");
 }
 // de dónde sale cada dato de la ficha y cómo de fiable es (verificado / estimado / no disponible)
-const GUIDE_REV={barcelona:"nov. 2026",granada:"nov. 2026",valencia:"nov. 2026",malaga:"nov. 2026",bilbao:"nov. 2026",napoles:"nov. 2026",tokio:"nov. 2026",palma:"nov. 2026",chamonix:"nov. 2026",interlaken:"nov. 2026",santorini:"nov. 2026"};
+const GUIDE_REV={barcelona:"nov. 2026",granada:"nov. 2026",valencia:"nov. 2026",malaga:"nov. 2026",bilbao:"nov. 2026",napoles:"nov. 2026",tokio:"nov. 2026",palma:"nov. 2026",chamonix:"nov. 2026",interlaken:"nov. 2026",santorini:"nov. 2026",nuevayork:"nov. 2026",marrakech:"nov. 2026",sansebastian:"nov. 2026",dubrovnik:"nov. 2026"};
 const DATA_REV="nov. 2026"; // horarios, cierres, reservas y noches de discoteca revisados
 function fmtDay(t){if(!t)return "";const d=new Date(t);return `${d.getDate()} ${["ene.","feb.","mar.","abr.","may.","jun.","jul.","ago.","sept.","oct.","nov.","dic."][d.getMonth()]} ${d.getFullYear()}`;}
 function provenanceHtml(d){

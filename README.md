@@ -8,16 +8,18 @@ cena, copas y discoteca. Cada día tiene sentido geográfico, respeta horarios y
 
 ## Qué hace
 
-- **38 destinos hechos a mano** (Barcelona, Valencia, Granada, Málaga, Bilbao, Madrid, Sevilla, Roma, Nápoles, París,
-  Budapest, Tokio…, y de montaña y playa: Chamonix, Interlaken, Palma de Mallorca y Santorini, con sus temporadas). Tienen coordenadas comprobadas en OpenStreetMap, horarios, días de cierre, reservas, noches de
+- **42 destinos hechos a mano** (Barcelona, Valencia, Granada, Málaga, Bilbao, San Sebastián, Madrid, Sevilla, Roma, Nápoles, París,
+  Budapest, Dubrovnik, Marrakech, Nueva York, Tokio…, y de montaña y playa: Chamonix, Interlaken, Palma de Mallorca y Santorini, con sus temporadas). Tienen coordenadas comprobadas en OpenStreetMap, horarios, días de cierre, reservas, noches de
   apertura de las discotecas y cómo subir a cada cerro. Cualquier otra ciudad usa una **guía automática** con Wikidata.
 - **Motor de viaje** propio y determinista. Hace cuatro cosas:
   - días con tipo (llegada, barrio, excursión, vuelta) y zona;
   - horas reales (duración + trayecto con calles y cuestas);
   - comidas a la hora del país y atardecer a la hora real del ocaso;
   - fiesta solo las noches en que abre la discoteca.
-- **Edición del itinerario**: mover paradas, fijar horas y duraciones, añadir sitios sugeridos o tuyos y tiempo libre,
-  con un validador que no deja un día imposible (si no cabe, te dice por qué) y deshacer.
+- **Edición del itinerario**: mover paradas (también a otro día), intercambiar días, fijar horas y duraciones, añadir
+  sitios sugeridos o tuyos y tiempo libre, con un validador que no deja un día imposible (si no cabe, te dice por qué) y deshacer.
+- **Tiempo real**: con la previsión de [Open-Meteo](https://open-meteo.com) (16 días), cada día dice el tiempo y, si llueve,
+  cambia lo que es al aire libre por sitios cubiertos cercanos o pasa la excursión a un día seco.
 - **Motor de moods**: valora cómo encajan tus moods con lo que hay en esa ciudad, con quién viajas, los días y el mes,
   y te sugiere otros con los sitios concretos que desbloquean. Siempre decides tú.
 - **Compañía**:
@@ -55,6 +57,7 @@ Pruebas del motor (en Chrome sin ventana, dentro de la app real):
 
 ```
 cd tests && npm install && node run.js
+npm run tipos      # TypeScript comprueba el motor y los datos (sin compilar nada)
 ```
 
 En el repositorio público se ejecutan solas en cada cambio (GitHub Actions, `.github/workflows/pruebas.yml`).

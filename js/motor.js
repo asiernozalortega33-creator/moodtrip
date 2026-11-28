@@ -53,7 +53,7 @@
  * @property {Object<string,number>} [legOv] minutos reales de transporte por tramo (legKey)
  *
  * Una edición del usuario: se guarda y se vuelve a aplicar al reabrir (apunta a su parada por nombre).
- * @typedef {{d:number,op:"swap"|"del"|"move"|"time"|"add"|"own"|"pause"|"repl",i?:number,ref?:string,dir?:number,at?:number|null,dur?:number,nm?:string,c?:LatLon,after?:number,afterRef?:string}} Edit
+ * @typedef {{d:number,op:"swap"|"del"|"move"|"time"|"add"|"own"|"pause"|"repl"|"rain"|"mvday"|"days",i?:number,ref?:string,dir?:number,at?:number|null,dur?:number,nm?:string,c?:LatLon,after?:number,afterRef?:string,to?:number}} Edit
  *
  * Entrada principal: generar(destino, días, moods, ritmo, compañía, opts) → {key, plan, meta, trip}
  *   plan[d]  = paradas pintables del día d (hora, nombre, precio, horario, cierre…)
@@ -366,7 +366,7 @@ function transitHtml(d){
 // hora local de la ciudad → instante UTC (con su huso y horario de verano: la misma regla que el ocaso)
 function cityUTC(cc,day,at){
   const L=LOCALES[cc||""];let off=L&&L.tz!=null?L.tz:null;if(off==null)return "";
-  if(L.dst){const y=day.getFullYear(),u=Date.UTC(y,day.getMonth(),day.getDate(),12);if(u>=lastSunday(y,2)&&u<lastSunday(y,9))off+=1;}
+  if(dstOn(L,Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),12)))off+=1;
   const [hh,mm]=at.split(":").map(Number);let mins=hh*60+mm;const d=new Date(day);if(mins>=1440){mins-=1440;d.setDate(d.getDate()+1);}
   return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),0,mins)-off*36e5).toISOString().slice(0,16)+"Z";
 }
@@ -377,7 +377,7 @@ function fetchRoute(f,t,IT,d,at){
 }
 // clave de un tramo (para guardar el tiempo real del transporte y usarlo en el horario)
 function legKey(a,b){return a&&b?`${(+a[0]).toFixed(4)},${(+a[1]).toFixed(4)}>${(+b[0]).toFixed(4)},${(+b[1]).toFixed(4)}`:"";}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".ctr");if(!b)return;e.preventDefault();e.stopPropagation();
+document.addEventListener("click",e=>{const et=/** @type {any} */(e.target),b=et.closest&&et.closest(".ctr");if(!b)return;e.preventDefault();e.stopPropagation();
   const out=b.nextElementSibling;if(!out)return;if(out.dataset.done){out.hidden=!out.hidden;return;}
   const f=b.dataset.f.split(",").map(Number),t=b.dataset.t.split(",").map(Number);
   const IT=window.curItin?window.curItin():null;
@@ -389,7 +389,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
       +(R&&b.dataset.hotel!=="1"?(used?`<p class="trx dim">${ico("check")} El horario del día ya usa este tiempo real.</p>`:`<button type="button" class="tr-use" data-k="${k}" data-min="${R.min}">Usar estos ${R.min} min en el horario del día</button>`):"");
     out.dataset.done=1;b.disabled=false;});
 },true);
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".tr-use");if(!b)return;e.preventDefault();e.stopPropagation();
+document.addEventListener("click",e=>{const et=/** @type {any} */(e.target),b=et.closest&&et.closest(".tr-use");if(!b)return;e.preventDefault();e.stopPropagation();
   if(window.moodtripUseLegs)window.moodtripUseLegs({[b.dataset.k]:+b.dataset.min});},true);
 
 /* ============ GENERADOR (días completos) ============ */
@@ -398,7 +398,9 @@ const CAP_LOW=new Set(["de","del","la","las","los","el","y","e","en","di","da","
 function cap(s){return s.trim().split(/(\s+)/).map((w,i)=>i>0&&CAP_LOW.has(w.toLowerCase())?w.toLowerCase():w.replace(/^(\p{L})/u,c=>c.toUpperCase())).join("");}
 // el mismo sitio con otro nombre (el Harder Kulm y su pasarela): no se repite el mismo día
 function sameSpot(a,b){if(!a||!b)return false;const x=norm(shortNm(a.nm)),y=norm(shortNm(b.nm));return x.includes(y)||y.includes(x)||norm(a.nm).includes(y)||norm(b.nm).includes(x);}
-function resolveKey(destino){const ex=inDest.dataset.key;if(ex&&DB[ex])return ex;const n=norm(destino);if(DB[n])return n;if(ALIAS[n]&&DB[ALIAS[n]])return ALIAS[n];const f=DESTINOS.find(d=>norm(d.n)===n&&d.key);if(f)return f.key;for(const a in ALIAS){if(n.includes(a)&&DB[ALIAS[a]])return ALIAS[a];}return null;}
+function resolveKey(destino){const ex=inDest.dataset.key;if(ex&&DB[ex])return ex;const n=norm(destino);if(DB[n])return n;if(ALIAS[n]&&DB[ALIAS[n]])return ALIAS[n];const f=DESTINOS.find(d=>norm(d.n)===n&&d.key);if(f)return f.key;const head=n.split(/[,(]/)[0].trim();if(head!==n){if(DB[head])return head;if(ALIAS[head]&&DB[ALIAS[head]])return ALIAS[head];}return null;}
+// solo vale el nombre entero, o seguido del país («Roma, Italia»): antes «Las Palmas de Gran Canaria» acababa en Palma de
+// Mallorca, «Portofino» en Oporto y «Milano Marittima» en Milán, porque bastaba con que el nombre contuviera el alias
 
 function poolDe(key){let pool=key&&DB[key]?DB[key].slice():null;if(pool&&EXTRAS[key])pool=pool.concat(EXTRAS[key]);if(pool&&AUX[key])pool=pool.concat(AUX[key]);return pool;}
 /* Ciudades con guía hecha a mano: tienen los imprescindibles, pero pocos sitios para un viaje largo.
@@ -524,10 +526,11 @@ function departureMarker(time,destino,num){
    Solo se guardan los que suben o bajan 20 m o más; el resto cuenta como llano. ELEV0 = altitud de la parte baja
    (la mediana de los sitios de la guía), para pasar a relativa la altitud que trae la guía automática. */
 /*ELEV-DATA*/
-const ELEV0={"budapest":117,"split":17,"seoul":35,"lisboa":39,"praga":205,"roma":35,"amsterdam":7,"berlin":38,"paris":49,"madrid":655,"londres":22,"atenas":81,"viena":190,"dublin":15,"copenhague":7,"estambul":52,"edimburgo":80,"florencia":63,"venecia":10,"oporto":84,"cracovia":217,"estocolmo":19,"bruselas":30,"sevilla":15,"munich":524,"niza":20,"milan":132,"barcelona":24,"granada":702,"valencia":23,"malaga":21,"bilbao":19,"napoles":45,"tokio":23,"palma":21,"chamonix":1042,"interlaken":639,"santorini":129};
-const ELEV={"Parlamento de Budapest":-20,"Bastión de los Pescadores":55,"Iglesia de Matías":60,"Castillo de Buda":45,"Baños Rudas (terma turca)":65,"Cuevas de Pálvölgyi":175,"Colina Gellért y Citadella":105,"Crucero al atardecer por el Danubio":-20,"Colina Marjan":85,"Excursión a las cascadas de Krka":125,"Dvor":35,"Bukchon Hanok Village":30,"Changdeokgung y Jardín Secreto":20,"Torre N de Seúl (Namsan)":235,"Senderismo en Bukhansan":745,"Spa coreano (jjimjilbang)":-25,"Río Han en Banpo":-30,"Atardecer en Namsan":235,"Muralla de Naksan":40,"Barbacoa coreana (Maple Tree House)":60,"Pojangmacha de Hongdae":-20,"Bares de Hongdae":-20,"Octagon (Gangnam)":-25,"Cakeshop (Itaewon)":25,"Pastéis de Belém":-25,"Torre de Belém":-40,"Monasterio de los Jerónimos":-30,"Castillo de San Jorge":40,"Plaza del Comercio":-30,"LX Factory":-35,"Oceanário de Lisboa":-40,"Excursión a Sintra":425,"Time Out Market":-30,"Miradouro da Senhora do Monte":35,"Miradouro de Santa Catarina":20,"Miradouro de São Pedro de Alcântara":20,"Pink Street (Cais do Sodré)":-30,"Pensão Amor":-25,"Bairro Alto de bares":35,"Musicbox (Cais do Sodré)":-35,"Ministerium Club":-30,"Puente de Carlos al amanecer":-20,"Castillo de Praga y San Vito":45,"Colina y torre de Petřín":120,"Vyšehrad":30,"Cervecería-jardín de Letná":30,"Crucero por el Moldava":-20,"Karlovy Lázně":-20,"Pasticcería Regoli (maritozzo)":20,"Galería Borghese":30,"Castel Sant'Angelo":-20,"Goa Club":-20,"Klunkerkranich":20,"Prater Garten":20,"Museo del Louvre":20,"Montmartre y Sacré-Cœur":80,"Excursión a Versalles":95,"Bouillon Pigalle":20,"La Machine du Moulin Rouge":25,"Palacio Real de Madrid":-25,"Estadio Santiago Bernabéu":60,"Barrio de Malasaña":20,"Sidrería Casa Mingo":-70,"Bares de Malasaña":20,"London Eye":-20,"Tower Bridge":-20,"Sky Garden":20,"Primrose Hill":35,"Desayuno griego (yogur y miel)":25,"Acrópolis y Partenón":55,"Plaka":25,"Colina Licabeto":85,"Excursión a Cabo Sunión":-25,"Mezze en una taverna":25,"Colina Filopappos":35,"Bares de Gazi":-40,"Bolivar Beach Bar":-65,"Noria del Prater":-25,"Crucero por el Danubio":-20,"Kahlenberg":215,"Heuriger en Grinzing":45,"Pratersauna":-25,"Phoenix Park":25,"Café turco (Mandabatmaz)":30,"Bazar de las Especias":-35,"Kebab / döner":30,"Balık ekmek (Eminönü)":-50,"Mezze en Kadıköy":-40,"Crucero por el Bósforo":-40,"Kebab house":20,"Bares de Karaköy / Beyoğlu":-25,"Rooftop bar (360 Istanbul)":30,"Sortie (Bósforo)":-50,"Scottish breakfast":-20,"The Milkman (café)":-25,"The Edinburgh Larder":-25,"Palacio de Holyrood":-40,"Dean Village":-40,"Excursión a las Highlands":135,"Arthur's Seat":125,"Camera Obscura":25,"The Witchery":25,"The Bow Bar (whisky)":20,"Panda & Sons":-20,"Ponte Vecchio":-25,"Piazzale Michelangelo":35,"Ponte Vecchio al atardecer":-25,"Tenax":-20,"Estación de São Bento":-25,"Ribeira":-65,"Puente Don Luís I":-85,"Bodegas de Oporto (Gaia)":-80,"Palacio de la Bolsa":-50,"Jardim do Morro":-85,"Crucero por el Duero":-70,"Puente Don Luís I al atardecer":-85,"Bodega de vino de Oporto (cata)":-85,"Gare Porto":45,"Excursión a Auschwitz-Birkenau":25,"Minas de sal de Wieliczka":30,"Montículo de Kościuszko":85,"Fotografiska":-20,"Excursión por el archipiélago":35,"Café Belga":35,"Atomium":20,"Museo Magritte":30,"Parque del Cincuentenario":50,"Frites (Maison Antoine)":25,"Place du Grand Sablon":25,"Atomium iluminado":20,"Excursión a Neuschwanstein":420,"Colina del Castillo":25,"Museo Matisse":95,"Museo Marc Chagall":20,"Èze y su jardín exótico":385,"High Club":-20,"Le Glam":35,"Beach club de verano (Castel Plage)":-20,"Fondazione Prada":-20,"Magazzini Generali":-20,"Park Güell":150,"Casa Batlló":20,"La Pedrera (Casa Milà)":30,"MNAC y escalinata de Montjuïc":40,"Fundació Joan Miró":45,"Castell de Montjuïc":155,"Playa de la Barceloneta":-20,"Recinte Modernista de Sant Pau":35,"Barrio de Gràcia":50,"CosmoCaixa":150,"Tibidabo":480,"Excursión a Montserrat":705,"Cervecería Catalana":25,"La Bodegueta (Rambla de Catalunya)":30,"Bar Mut":35,"La Pepita (Gràcia)":35,"Bunkers del Carmel":205,"Mirador del Alcalde (Montjuïc)":100,"Plaça del Sol (Gràcia)":45,"Dry Martini":35,"Razzmatazz":-20,"Passeig de Gràcia":20,"Alhambra y Generalife":75,"Albaicín":70,"Carrera del Darro y Paseo de los Tristes":20,"Sacromonte y sus cuevas":70,"Monasterio de la Cartuja":35,"Parque de las Ciencias":-40,"Bar Poë":-20,"Taberna La Tana":-20,"Carmen de Aben Humeya":45,"El Trillo":65,"Mirador de San Nicolás":70,"Mirador de San Cristóbal":55,"Mirador de San Miguel Alto":115,"Peña La Platería (flamenco)":65,"Cerámica de Fajalauza en el Albaicín":40,"Puente de Cabrera y la Alhambra":20,"El Cabanyal":-20,"Playa de la Malvarrosa":-25,"Excursión a la Albufera y El Palmar":-20,"Casa Carmela":-20,"La Pepica":-20,"Bodega La Pascuala":-20,"Casa Montaña":-20,"Ciudad de las Artes al atardecer":-20,"La Fábrica de Hielo (Cabanyal)":-20,"Puente de l'Assut de l'Or":-20,"Castillo de Gibralfaro":75,"Muelle Uno y Palmeral de las Sorpresas":-20,"Jardín Botánico de la Concepción":75,"Excursión al Caminito del Rey":270,"José Carlos García":-20,"Mirador de Gibralfaro":100,"La Farola y el Muelle Uno":-20,"Museo Guggenheim Bilbao":-20,"Basílica de Begoña":70,"Puente Zubizuri":-20,"Excursión al Puente Bizkaia":-20,"Sorginzulo":70,"Nerua":-20,"Mirador de Artxanda":115,"Parque Etxebarria":40,"Back&Stage":-20,"Castel Nuovo":-30,"Castel dell'Ovo":-40,"Castel Sant'Elmo y la Certosa":200,"Museo de Capodimonte":110,"Quartieri Spagnoli y el mural de Maradona":30,"Catacumbas de San Gennaro":70,"Excursión a Pompeya":-35,"Excursión al Vesubio":975,"Excursión a Capri":405,"L'Antica Pizzeria da Michele":-20,"Pizzeria Starita":45,"50 Kalò":-30,"Mimì alla Ferrovia":-20,"Borgo Marinari al atardecer":-45,"Belvedere de San Martino":175,"L'Antiquario":-30,"Baretti de Chiaia":-20,"Santuario Meiji":25,"Cruce de Shibuya":20,"Shinjuku Gyoen":20,"Shimokitazawa":25,"Jardín Hama-rikyu":-20,"Excursión a Nikko":645,"Omoide Yokocho":25,"Tempura Tsunahachi (Shinjuku)":35,"Odaiba al atardecer (Rainbow Bridge)":-25,"Nonbei Yokocho":20,"Bar Benfiddich":35,"Castell de Bellver":90,"Fundació Miró Mallorca":40,"Playa de Can Pere Antoni":-20,"Portixol y Ciutat Jardí":-20,"Excursión a Valldemossa":390,"Excursión a Sóller en el tren de Sóller":20,"Excursión a la playa de Es Trenc":-20,"Tren de Montenvers y Mar de Glace":810,"Le Brévent":935,"Lac Blanc":1320,"Lac des Gaillands":-20,"Cascade du Dard":230,"Excursión a Annecy":-590,"Lac des Gaillands al atardecer":-20,"Café Schuh":-70,"Harder Kulm":260,"Höhematte":-65,"Unterseen (casco antiguo)":-70,"Cuevas de San Beato":80,"Crucero por el lago de Brienz":-75,"Iseltwald":-70,"Excursión al Jungfraujoch":2815,"Excursión al valle de Lauterbrunnen":165,"Excursión a Grindelwald First":415,"Excursión a Schynige Platte":1330,"Hüsi Bierhaus":-70,"Restaurant Bebbis":-70,"Restaurant Goldener Anker":-75,"Restaurante del Harder Kulm":725,"Pasarela de los dos lagos (Harder Kulm)":725,"Mama's House (Fira)":85,"Fira y el paseo de la caldera":85,"Ruta por la caldera de Fira a Oia":150,"Imerovigli y la roca de Skaros":190,"Pyrgos":200,"Museo de la Thera Prehistórica":85,"Yacimiento de Akrotiri":-100,"Playa Roja":-130,"Playa de Perissa":-130,"Playa de Kamari":-110,"Bahía de Ammoudi":-105,"Catamarán por la caldera":-120,"Lucky's Souvlakis":85,"Metaxi Mas":60,"Ammoudi Fish Tavern":-120,"Atardecer en el castillo de Oia":-65,"Santo Wines al atardecer":155,"Koo Club":90};
+const ELEV0={"budapest":117,"split":17,"seoul":35,"lisboa":39,"praga":205,"roma":35,"amsterdam":7,"berlin":38,"paris":49,"madrid":655,"londres":22,"atenas":81,"viena":190,"dublin":15,"copenhague":7,"estambul":52,"edimburgo":80,"florencia":63,"venecia":10,"oporto":84,"cracovia":217,"estocolmo":19,"bruselas":30,"sevilla":15,"munich":524,"niza":20,"milan":132,"barcelona":24,"granada":702,"valencia":23,"malaga":21,"bilbao":19,"napoles":45,"tokio":23,"palma":21,"chamonix":1042,"interlaken":639,"santorini":129,"nuevayork":21,"marrakech":468,"sansebastian":18,"dubrovnik":17};
+const ELEV={"Parlamento de Budapest":-20,"Bastión de los Pescadores":55,"Iglesia de Matías":60,"Castillo de Buda":45,"Baños Rudas (terma turca)":65,"Cuevas de Pálvölgyi":175,"Colina Gellért y Citadella":105,"Crucero al atardecer por el Danubio":-20,"Colina Marjan":85,"Excursión a las cascadas de Krka":125,"Dvor":35,"Bukchon Hanok Village":30,"Changdeokgung y Jardín Secreto":20,"Torre N de Seúl (Namsan)":235,"Senderismo en Bukhansan":745,"Spa coreano (jjimjilbang)":-25,"Río Han en Banpo":-30,"Atardecer en Namsan":235,"Muralla de Naksan":40,"Barbacoa coreana (Maple Tree House)":60,"Pojangmacha de Hongdae":-20,"Bares de Hongdae":-20,"Octagon (Gangnam)":-25,"Cakeshop (Itaewon)":25,"Pastéis de Belém":-25,"Torre de Belém":-40,"Monasterio de los Jerónimos":-30,"Castillo de San Jorge":40,"Plaza del Comercio":-30,"LX Factory":-35,"Oceanário de Lisboa":-40,"Excursión a Sintra":425,"Time Out Market":-30,"Miradouro da Senhora do Monte":35,"Miradouro de Santa Catarina":20,"Miradouro de São Pedro de Alcântara":20,"Pink Street (Cais do Sodré)":-30,"Pensão Amor":-25,"Bairro Alto de bares":35,"Musicbox (Cais do Sodré)":-35,"Ministerium Club":-30,"Puente de Carlos al amanecer":-20,"Castillo de Praga y San Vito":45,"Colina y torre de Petřín":120,"Vyšehrad":30,"Cervecería-jardín de Letná":30,"Crucero por el Moldava":-20,"Karlovy Lázně":-20,"Pasticcería Regoli (maritozzo)":20,"Galería Borghese":30,"Castel Sant'Angelo":-20,"Goa Club":-20,"Klunkerkranich":20,"Prater Garten":20,"Museo del Louvre":20,"Montmartre y Sacré-Cœur":80,"Excursión a Versalles":95,"Bouillon Pigalle":20,"La Machine du Moulin Rouge":25,"Palacio Real de Madrid":-25,"Estadio Santiago Bernabéu":60,"Barrio de Malasaña":20,"Sidrería Casa Mingo":-70,"Bares de Malasaña":20,"London Eye":-20,"Tower Bridge":-20,"Sky Garden":20,"Primrose Hill":35,"Desayuno griego (yogur y miel)":25,"Acrópolis y Partenón":55,"Plaka":25,"Colina Licabeto":85,"Excursión a Cabo Sunión":-25,"Mezze en una taverna":25,"Colina Filopappos":35,"Bares de Gazi":-40,"Bolivar Beach Bar":-65,"Noria del Prater":-25,"Crucero por el Danubio":-20,"Kahlenberg":215,"Heuriger en Grinzing":45,"Pratersauna":-25,"Phoenix Park":25,"Café turco (Mandabatmaz)":30,"Bazar de las Especias":-35,"Kebab / döner":30,"Balık ekmek (Eminönü)":-50,"Mezze en Kadıköy":-40,"Crucero por el Bósforo":-40,"Kebab house":20,"Bares de Karaköy / Beyoğlu":-25,"Rooftop bar (360 Istanbul)":30,"Sortie (Bósforo)":-50,"Scottish breakfast":-20,"The Milkman (café)":-25,"The Edinburgh Larder":-25,"Palacio de Holyrood":-40,"Dean Village":-40,"Excursión a las Highlands":135,"Arthur's Seat":125,"Camera Obscura":25,"The Witchery":25,"The Bow Bar (whisky)":20,"Panda & Sons":-20,"Ponte Vecchio":-25,"Piazzale Michelangelo":35,"Ponte Vecchio al atardecer":-25,"Tenax":-20,"Estación de São Bento":-25,"Ribeira":-65,"Puente Don Luís I":-85,"Bodegas de Oporto (Gaia)":-80,"Palacio de la Bolsa":-50,"Jardim do Morro":-85,"Crucero por el Duero":-70,"Puente Don Luís I al atardecer":-85,"Bodega de vino de Oporto (cata)":-85,"Gare Porto":45,"Excursión a Auschwitz-Birkenau":25,"Minas de sal de Wieliczka":30,"Montículo de Kościuszko":85,"Fotografiska":-20,"Excursión por el archipiélago":35,"Café Belga":35,"Atomium":20,"Museo Magritte":30,"Parque del Cincuentenario":50,"Frites (Maison Antoine)":25,"Place du Grand Sablon":25,"Atomium iluminado":20,"Excursión a Neuschwanstein":420,"Colina del Castillo":25,"Museo Matisse":95,"Museo Marc Chagall":20,"Èze y su jardín exótico":385,"High Club":-20,"Le Glam":35,"Beach club de verano (Castel Plage)":-20,"Fondazione Prada":-20,"Magazzini Generali":-20,"Park Güell":150,"Casa Batlló":20,"La Pedrera (Casa Milà)":30,"MNAC y escalinata de Montjuïc":40,"Fundació Joan Miró":45,"Castell de Montjuïc":155,"Playa de la Barceloneta":-20,"Recinte Modernista de Sant Pau":35,"Barrio de Gràcia":50,"CosmoCaixa":150,"Tibidabo":480,"Excursión a Montserrat":705,"Cervecería Catalana":25,"La Bodegueta (Rambla de Catalunya)":30,"Bar Mut":35,"La Pepita (Gràcia)":35,"Bunkers del Carmel":205,"Mirador del Alcalde (Montjuïc)":100,"Plaça del Sol (Gràcia)":45,"Dry Martini":35,"Razzmatazz":-20,"Passeig de Gràcia":20,"Alhambra y Generalife":75,"Albaicín":70,"Carrera del Darro y Paseo de los Tristes":20,"Sacromonte y sus cuevas":70,"Monasterio de la Cartuja":35,"Parque de las Ciencias":-40,"Bar Poë":-20,"Taberna La Tana":-20,"Carmen de Aben Humeya":45,"El Trillo":65,"Mirador de San Nicolás":70,"Mirador de San Cristóbal":55,"Mirador de San Miguel Alto":115,"Peña La Platería (flamenco)":65,"Cerámica de Fajalauza en el Albaicín":40,"Puente de Cabrera y la Alhambra":20,"El Cabanyal":-20,"Playa de la Malvarrosa":-25,"Excursión a la Albufera y El Palmar":-20,"Casa Carmela":-20,"La Pepica":-20,"Bodega La Pascuala":-20,"Casa Montaña":-20,"Ciudad de las Artes al atardecer":-20,"La Fábrica de Hielo (Cabanyal)":-20,"Puente de l'Assut de l'Or":-20,"Castillo de Gibralfaro":75,"Muelle Uno y Palmeral de las Sorpresas":-20,"Jardín Botánico de la Concepción":75,"Excursión al Caminito del Rey":270,"José Carlos García":-20,"Mirador de Gibralfaro":100,"La Farola y el Muelle Uno":-20,"Museo Guggenheim Bilbao":-20,"Basílica de Begoña":70,"Puente Zubizuri":-20,"Excursión al Puente Bizkaia":-20,"Sorginzulo":70,"Nerua":-20,"Mirador de Artxanda":115,"Parque Etxebarria":40,"Back&Stage":-20,"Castel Nuovo":-30,"Castel dell'Ovo":-40,"Castel Sant'Elmo y la Certosa":200,"Museo de Capodimonte":110,"Quartieri Spagnoli y el mural de Maradona":30,"Catacumbas de San Gennaro":70,"Excursión a Pompeya":-35,"Excursión al Vesubio":975,"Excursión a Capri":405,"L'Antica Pizzeria da Michele":-20,"Pizzeria Starita":45,"50 Kalò":-30,"Mimì alla Ferrovia":-20,"Borgo Marinari al atardecer":-45,"Belvedere de San Martino":175,"L'Antiquario":-30,"Baretti de Chiaia":-20,"Santuario Meiji":25,"Cruce de Shibuya":20,"Shinjuku Gyoen":20,"Shimokitazawa":25,"Jardín Hama-rikyu":-20,"Excursión a Nikko":645,"Omoide Yokocho":25,"Tempura Tsunahachi (Shinjuku)":35,"Odaiba al atardecer (Rainbow Bridge)":-25,"Nonbei Yokocho":20,"Bar Benfiddich":35,"Castell de Bellver":90,"Fundació Miró Mallorca":40,"Playa de Can Pere Antoni":-20,"Portixol y Ciutat Jardí":-20,"Excursión a Valldemossa":390,"Excursión a Sóller en el tren de Sóller":20,"Excursión a la playa de Es Trenc":-20,"Tren de Montenvers y Mar de Glace":810,"Le Brévent":935,"Lac Blanc":1320,"Lac des Gaillands":-20,"Cascade du Dard":230,"Excursión a Annecy":-590,"Lac des Gaillands al atardecer":-20,"Café Schuh":-70,"Harder Kulm":260,"Höhematte":-65,"Unterseen (casco antiguo)":-70,"Cuevas de San Beato":80,"Crucero por el lago de Brienz":-75,"Iseltwald":-70,"Excursión al Jungfraujoch":2815,"Excursión al valle de Lauterbrunnen":165,"Excursión a Grindelwald First":415,"Excursión a Schynige Platte":1330,"Hüsi Bierhaus":-70,"Restaurant Bebbis":-70,"Restaurant Goldener Anker":-75,"Restaurante del Harder Kulm":725,"Pasarela de los dos lagos (Harder Kulm)":725,"Mama's House (Fira)":85,"Fira y el paseo de la caldera":85,"Ruta por la caldera de Fira a Oia":150,"Imerovigli y la roca de Skaros":190,"Pyrgos":200,"Museo de la Thera Prehistórica":85,"Yacimiento de Akrotiri":-100,"Playa Roja":-130,"Playa de Perissa":-130,"Playa de Kamari":-110,"Bahía de Ammoudi":-105,"Catamarán por la caldera":-120,"Lucky's Souvlakis":85,"Metaxi Mas":60,"Ammoudi Fish Tavern":-120,"Atardecer en el castillo de Oia":-65,"Santo Wines al atardecer":155,"Koo Club":90,"Excursión al valle del Ourika":1095,"Excursión al desierto de Agafay":35,"Playa de La Concha":-20,"Monte Igueldo":145,"Monte Urgull":65,"Peine del Viento":-20,"Arzak":40,"Mirador de Ulía":20,"Bataplan":-20,"Murallas de Dubrovnik":30,"Teleférico al monte Srđ":20,"Excursión a las islas Elafiti":100};
 /*/ELEV-DATA*/
 // cómo subir a los cerros conocidos sin dejarte las piernas (lo que te diría alguien de allí)
+/** @type {Array<[RegExp,string]>} */
 const HILLHOW=[
   [/montju/i,"Sube en el funicular de Montjuïc desde el metro Paral·lel (va con el billete normal) y, hasta el castillo, en el teleférico o el bus 150."],
   [/bunkers|tur[oó] de la rovira/i,"Bus V17 o 22 hasta arriba y los últimos minutos andando."],
@@ -628,6 +631,7 @@ const TRANSIT={
   split:"El casco antiguo, andando; los ferris a las islas salen del puerto.",
 };
 // sitios que hay que reservar (con cuánta antelación y por qué)
+/** @type {Array<[RegExp,string,string]>} */
 const BOOK=[
   [/alhambra/i,"3-4 semanas (más en primavera y verano)","La entrada fija la hora de los Palacios Nazaríes: si llegas tarde, no entras."],
   [/sagrada fam/i,"1-2 semanas","Entrada con hora. Las torres tienen plazas limitadas."],
@@ -657,6 +661,7 @@ const BOOK=[
   [/palau de la m[uú]sica/i,"unos días","Se visita con guía a hora fija."],
 ];
 // cierres semanales que conocemos con seguridad (0 = domingo)
+/** @type {Array<[RegExp,number|number[],string]>} */
 const CLOSED=[
   [/louvre/i,2,"los martes"],[/orsay/i,1,"los lunes"],[/uffizi/i,1,"los lunes"],[/accademia/i,1,"los lunes"],[/borghese/i,1,"los lunes"],
   [/vaticano|sixtina/i,0,"los domingos (salvo el último del mes)"],[/reina sof/i,2,"los martes"],[/[uú]ltima cena|cenacolo/i,1,"los lunes"],
@@ -670,6 +675,7 @@ function bookOf(nm){const r=BOOK.find(b=>b[0].test(nm));return r?[r[1],r[2]]:nul
 function closedOf(nm){const r=CLOSED.find(b=>b[0].test(nm));if(!r)return null;const wds=[].concat(r[1]);return {wd:wds[0],wds,txt:r[2]};}
 // horario habitual de los sitios que conocemos: [nombre, abre, cierra de abril a octubre, cierra de noviembre a marzo]
 // (null = se visita por fuera / no tiene horario que importe). Son horarios orientativos: la ficha siempre dice que se confirme.
+/** @type {Array<[RegExp,(string|null)?,string?,string?]>} */
 const HOURS=[
   [/castillo de buda|palacio de diocleciano|buckingham|saint-hubert|galleria vittorio|basti[oó]n de los pescadores|east side gallery|checkpoint/i,null],
   [/abad[ií]a de westminster/i,"09:30","15:30"],[/catedral de san pablo|st\.? paul/i,"08:30","16:30"],
@@ -708,6 +714,7 @@ const HOURS=[
 // horario típico por tipo de sitio, para los que no tenemos en la lista (se dice que es aproximado)
 const HOURK={museo:["10:00","18:00"],palacio:["10:00","18:00","17:00"],ruinas:["09:00","19:00","17:00"],zoo:["10:00","18:00","17:00"],cueva:["10:00","17:00"],torre:["10:00","19:00","18:00"],mercado:["08:00","14:30"]};
 // temporada de los sitios que solo abren una parte del año: [nombre, meses (1-12), texto]. Sin fecha se avisa en la parada.
+/** @type {Array<[RegExp,number[],string]>} */
 const SEASON=[];
 function seasonOf(nm){const r=SEASON.find(x=>x[0].test(nm||""));return r?{months:r[1],txt:r[2]}:null;}
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -731,6 +738,7 @@ function hoursTxt(H){
 // ¿se puede hacer esta visita empezando a esta hora? (llegar abierto y salir antes de que cierre)
 function openAt(a,date,st,dur){const H=hoursOf(a,date);return !H||(st>=H.o-30&&st+dur<=H.c);}
 // noches en que abre cada discoteca (0 = domingo; la noche del viernes es 5 aunque se salga de madrugada) y, si solo abre en temporada, en qué meses
+/** @type {Array<[RegExp,number[],(string|null)?,number[]?]>} */
 const CLUBN=[
   [/jamboree|opium barcelona|instant-fogas|karlovy l|joy eslava|copper face|whelan|six d\.o\.g\.s|space club/i,[0,1,2,3,4,5,6]],
   [/sala apolo/i,[1,4,5,6]],[/razzmatazz|marula/i,[4,5,6]],[/teatro kapital/i,[4,5,6,0]],[/fabrik/i,[6]],
@@ -782,6 +790,7 @@ function kindOf(a){
   return "monumento";
 }
 const KDUR={ruinas:150,fuente:20,excursion:450,termas:150,cueva:90,museo:120,palacio:105,iglesia:45,mercado:60,zoo:150,parque:70,playa:120,crucero:75,mirador:40,barrio:90,plaza:25,torre:50,puente:20,transporte:45,espectaculo:90,monumento:45,sala:75,disco:150};
+/** @type {Array<[RegExp,number]>} */
 const DURX=[[/alhambra/i,210],[/vaticanos|sixtina/i,210],[/louvre/i,180],[/coliseo|colosseo/i,150],[/sagrada fam/i,90],[/park g[uü]ell/i,75],[/prado/i,150],[/british museum/i,150],[/rijks/i,150],[/uffizi/i,150],[/acr[oó]polis/i,120],[/topkap/i,150],[/sch[oö]nbrunn/i,120],[/parlamento/i,60],[/castillo de praga|hrad/i,150],[/montju[iï]c/i,150],[/casa batll[oó]|pedrera|casa mil[aà]/i,75],[/san esteban/i,45],[/castillo de buda/i,90],[/isla margarita/i,75]];
 const CDUR={desayuno:45,comida:75,merienda:30,cena:90,atardecer:50,copas:90,disco:150,compras:60,souvenir:40,foto:25,familia:90};
 function durOf(a){
@@ -863,8 +872,13 @@ function median(L){const s=[...L].sort((a,b)=>a-b);return s.length?s[Math.floor(
 function cent(L){const c=L.filter(Boolean);if(!c.length)return null;return [c.reduce((t,x)=>t+x[0],0)/c.length,c.reduce((t,x)=>t+x[1],0)/c.length];}
 function mapsNear(q,c,city){return c?`https://www.google.com/maps/search/${encodeURIComponent(q)}/@${c[0]},${c[1]},16z`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+" en "+city)}`;}
 // fecha del día d del viaje (si se conoce) y su día de la semana
-function dayDate(inDate,d){if(!inDate)return null;const x=new Date(inDate+"T12:00:00");if(isNaN(x))return null;x.setDate(x.getDate()+d);return x;}
+function dayDate(inDate,d){if(!inDate)return null;const x=new Date(inDate+"T12:00:00");if(isNaN(+x))return null;x.setDate(x.getDate()+d);return x;}
 // hora local de la puesta de sol (algoritmo de la NOAA) — solo si sabemos la fecha y la zona horaria del país
+// horario de verano: el europeo (último domingo de marzo a último de octubre) o, con dst:"us", el de EE. UU.
+// (segundo domingo de marzo a primer domingo de noviembre)
+function nthSunday(y,m,n){const d=new Date(Date.UTC(y,m,1,1));d.setUTCDate(1+(7-d.getUTCDay())%7+7*(n-1));return d;}
+function dstOn(L,u){if(!L||!L.dst)return false;const y=new Date(u).getUTCFullYear();
+  return L.dst==="us"?u>=+nthSunday(y,2,2)&&u<+nthSunday(y,10,1):u>=+lastSunday(y,2)&&u<+lastSunday(y,9);}
 function lastSunday(y,m){const d=new Date(Date.UTC(y,m+1,0,1));d.setUTCDate(d.getUTCDate()-d.getUTCDay());return d;}
 function sunsetMin(c,date,cc){
   const L=LOCALES[cc];if(!c||!date||!L||L.tz==null)return null;
@@ -875,7 +889,7 @@ function sunsetMin(c,date,cc){
   const lat=c[0]*Math.PI/180,cosH=Math.cos(90.833*Math.PI/180)/(Math.cos(lat)*Math.cos(dec))-Math.tan(lat)*Math.tan(dec);
   if(cosH<-1||cosH>1)return null;
   const ha=Math.acos(cosH)*180/Math.PI,utc=720-4*(c[1]-ha)-eqt;
-  let off=L.tz;if(L.dst){const t=new Date(now);if(t>=lastSunday(y,2)&&t<lastSunday(y,9))off+=1;}
+  let off=L.tz;if(dstOn(L,now))off+=1;
   return Math.round(utc+off*60);
 }
 
@@ -1177,11 +1191,29 @@ function mealSlot(T,cat,label,anchor,near,wd,pref,alt){
   // cenar o tomar algo tras un mirador en lo alto: mejor bajar un poco (en bus o taxi) a un sitio bueno que una cena «por la zona»
   if(!a&&(cat==="cena"||cat==="copas"||cat==="comida")&&(anchor0||anchor))a=pickNear(T,cat,anchor0||anchor,{wd,pref,maxKm:mk*1.8,w:1.6});
   if(a)return {cat,label,item:a,dur:durOf(a)};
+  const g=genSlot(cat,label,mealTxt(cat,near),NOPLACE,mapsNear(GMQ2[cat]||"restaurantes",anchor,T.city),anchor);
+  if(near)g.near=near;
+  return g;
+}
+const NOPLACE="No tenemos un sitio fiable aquí y no te lo vamos a inventar: abre el mapa de la zona y elige entre los que tengan buenas reseñas.";
+function mealTxt(cat,near){
   const where=near?shortNm(near):"el centro";
   const zz=near?`la zona de ${where}`:where;
   const cerca=where==="el centro"?"cerca del centro":`cerca de ${where}`;
-  const txt={desayuno:`Desayuna ${cerca}`,comida:`Come por ${zz}`,merienda:`Merienda por ${zz}`,cena:`Cena por ${zz}`,copas:`Copas por ${zz}`,disco:`Discoteca ${cerca}`}[cat]||`Plan cerca de ${where}`;
-  return genSlot(cat,label,txt,"No tenemos un sitio fiable aquí y no te lo vamos a inventar: abre el mapa de la zona y elige entre los que tengan buenas reseñas.",mapsNear(GMQ2[cat]||"restaurantes",anchor,T.city),anchor);
+  return {desayuno:`Desayuna ${cerca}`,comida:`Come por ${zz}`,merienda:`Merienda por ${zz}`,cena:`Cena por ${zz}`,copas:`Copas por ${zz}`,disco:`Discoteca ${cerca}`,familia:`Parque infantil cerca de ${near?where:"tu zona"}`}[cat]||`Plan cerca de ${where}`;
+}
+// tras un cambio, «desayuna cerca de X» / «come por la zona de X» no puede seguir nombrando un sitio que ya no está ese
+// día: se reescribe con la parada de al lado (la siguiente para el desayuno; la anterior para comer, merendar o cenar)
+function refreshNear(T,D){
+  if(!D)return;
+  D.slots.forEach((s,k)=>{
+    if(s.item||!s.gen||!s.near||s.user)return;
+    if(D.slots.some(x=>x.item&&x.item.nm===s.near))return;
+    const prev=D.slots.slice(0,k).reverse().find(x=>x.item&&x.item.c&&x.cat!=="pausa"),next=D.slots.slice(k+1).find(x=>x.item&&x.item.c&&x.cat!=="pausa");
+    const n=s.cat==="desayuno"?(next||prev):(prev||next);
+    if(n){s.near=n.item.nm;s.at=n.item.c;}else{delete s.near;s.at=T.P.center||s.at;}
+    s.gen={...s.gen,t:mealTxt(s.cat,s.near),gm:mapsNear(s.cat==="familia"?"parque infantil":(GMQ2[s.cat]||"restaurantes"),s.at,T.city)};
+  });
 }
 // quita visitas de la tarde que no caben antes de 'limit' (quedan libres para otro día o para el plan B)
 const REMOVABLE=new Set(["sight","foto","compras","souvenir","merienda","familia"]);
@@ -1262,6 +1294,7 @@ function planDay(T,d,grp){
     const early=wantSun&&ss!=null&&ss<dinner-100; // invierno: el sol se pone mucho antes de la cena
     // la tarde no se come la noche: lo que no quepa antes del atardecer (o de la cena) vuelve a la bolsa
     if(t!=="excursion")trimDay(T,slots,start,(wantSun&&!early?sunStart0:dinner)-15);
+    /** @type {any} */
     let sun=null;
     if(wantSun&&early){
       // invierno: el atardecer cae a media tarde. Lo que necesita luz (parques, miradores, playas) va antes;
@@ -1369,7 +1402,7 @@ function addExtras(T,slots,c,nm,wd){
   if(o.familia){
     const a=pickNear(T,"sight",c,{maxKm:3,w:.8,filter:x=>["parque","zoo","playa"].includes(x.kind)||KIDS_RX.test(x.nm)})||pickNear(T,"sight",c,{maxKm:5,w:.6,filter:x=>KIDS_RX.test(x.nm)&&!x.excursion});
     if(a)slots.push({cat:"familia",label:"Plan para peques",item:a,dur:Math.min(a.dur,100)});
-    else if(c)slots.push(genSlot("familia","Plan para peques",`Parque infantil cerca de ${nm?shortNm(nm):"tu zona"}`,"Un rato de columpios para que los peques corran: abre el mapa y mira el más cercano.",mapsNear("parque infantil",c,T.city),c));
+    else if(c){const g=genSlot("familia","Plan para peques",mealTxt("familia",nm),"Un rato de columpios para que los peques corran: abre el mapa y mira el más cercano.",mapsNear("parque infantil",c,T.city),c);if(nm)g.near=nm;slots.push(g);}
   }
   if(o.moods.includes("gastro")||o.familia){const a=pickNear(T,"merienda",c,{maxKm:2,w:1});if(a)slots.push({cat:"merienda",label:"Merienda",item:a,dur:a.dur});}
 }
@@ -1721,6 +1754,11 @@ function ownItem(T,nm,c,dur){
 function slotRef(D,s){if(!s)return null;if(s.item)return "i:"+s.item.nm;const same=D.slots.filter(x=>!x.item&&x.cat===s.cat);return "c:"+s.cat+":"+same.indexOf(s);}
 function refIdx(D,ref,fallback){if(!ref)return fallback;return D.slots.findIndex(s=>slotRef(D,s)===ref);}
 function applyEdit(T,e){
+  const r=applyEdit0(T,e);
+  if(r&&r.ok){refreshNear(T,T.days[e.d]);if(e.to!=null)refreshNear(T,T.days[e.to]);}
+  return r;
+}
+function applyEdit0(T,e){
   const D0=T.days[e.d];if(!D0)return {ok:false,why:"Ese día ya no existe."};
   // las ediciones apuntan a su parada por nombre (no por posición): así sobreviven si el plan de base cambia un poco
   if(e.ref!==undefined||e.afterRef!==undefined){e={...e};if(e.ref!==undefined){e.i=refIdx(D0,e.ref,e.i);if(e.i<0)return {ok:false,why:"Esa parada ya no está en el plan."};}
@@ -1731,6 +1769,9 @@ function applyEdit(T,e){
     return {ok:swapSlot(T,e.d,s)};}
   if(e.op==="move")return moveSlot(T,e.d,e.i,e.dir);
   if(e.op==="repl")return replaceSlot(T,e.d,e.i,e.nm);
+  if(e.op==="mvday")return moveToDay(T,e.d,e.i,e.to);
+  if(e.op==="days")return swapDays(T,e.d,e.to);
+  if(e.op==="rain"){const sw=rainSwaps(T,e.d,true);return sw.length?{ok:true,swaps:sw}:{ok:false,why:"Hoy no hay nada al aire libre que cambiar por un sitio cubierto cercano."};}
   if(e.op==="time")return setSlotTime(T,e.d,e.i,e.at,e.dur);
   if(e.op==="add"){const a=T.P.items.find(x=>x.nm===e.nm);if(!a||T.used.has(a.nm))return {ok:false,why:"Ese sitio ya está en tu viaje."};
     return addSlot(T,e.d,{cat:a.cat==="sight"?"sight":a.cat,label:"Añadido",item:a,dur:a.dur||durOf(a),user:true},e.after);}
@@ -1746,6 +1787,7 @@ function applyEdit(T,e){
    «estimado» (alojamiento y vuelos). Nada se presenta como confirmado: MoodTrip no reserva. */
 const LODGE={low:[30,60],mid:[70,130],high:[150,300]};   // € por habitación doble y noche, antes del ajuste por ciudad
 // vuelo ida y vuelta por persona desde España según la distancia (turista; «Premium» cuenta con mejores horarios y equipaje)
+/** @type {Array<[number,[number,number]]>} */
 const FLIGHTKM=[[1500,[40,150]],[3000,[80,260]],[5500,[200,520]],[1e9,[550,1250]]];
 const FLIGHTMULT={low:.8,mid:1,high:1.6};
 function flightRange(T,presup){const c=T.P.center||[40.42,-3.7];const km=hav([40.42,-3.7],c);const r=(FLIGHTKM.find(x=>km<=x[0])||FLIGHTKM[3])[1],f=FLIGHTMULT[presup]||1;return {lo:Math.round(r[0]*f),hi:Math.round(r[1]*f),km:Math.round(km)};}
@@ -1843,6 +1885,60 @@ function replaceSlot(T,d,i,nm,dry){
   return tryEdit(T,d,D=>{const s=D.slots[i];const a=T.P.items.find(x=>x.nm===nm);
     if(!s||!a)return false;if(T.used.has(a.nm))return "Ese sitio ya está en tu viaje.";
     if(s.item)T.used.delete(s.item.nm);s.item=a;s.gen=null;s.dur=s.label==="Excursión"?a.dur:(s.cat==="familia"?Math.min(a.dur,100):durOf(a));T.used.add(a.nm);},D0slot(T,d,i),dry?"dry":"strict");
+}
+// pasar una parada a otro día: sale de este y entra en el otro donde menos trayecto sume (validado en los dos)
+function moveToDay(T,d,i,to){
+  const D=T.days[d],s=D&&D.slots[i];
+  if(!s||!s.item||!["sight","foto","compras","souvenir"].includes(s.cat)||s.label==="Excursión")return {ok:false,why:"Esa parada no se puede pasar a otro día."};
+  if(to===d||!T.days[to])return {ok:false,why:"Ese día no existe."};
+  if(T.types[to]==="excursion")return {ok:false,why:`El día ${to+1} es de excursión: no queda hueco en la ciudad.`};
+  const S=snapDay(D),nm=s.item.nm;D.slots.splice(i,1);T.used.delete(nm);
+  const r=addSlot(T,to,{cat:s.cat,label:"Del día "+(d+1),item:s.item,dur:s.dur,user:true});
+  if(!r.ok){restoreDay(D,S);T.used.add(nm);return {ok:false,why:r.why};}
+  return {ok:true,dropped:r.dropped,to};
+}
+// intercambiar dos días enteros (p. ej. pasar la excursión a un día sin lluvia). Solo días del medio: la llegada y la
+// vuelta dependen de los vuelos. Cada día toma la fecha, el día de la semana y la puesta de sol de su nuevo sitio;
+// si algo deja de cuadrar (un museo que cierra ese día, una discoteca que no abre esa noche…) no se cambia nada.
+function swapDays(T,a,b){
+  const mid=t=>t==="barrio"||t==="excursion";
+  if(a===b||!T.days[a]||!T.days[b])return {ok:false,why:"Ese día no existe."};
+  if(!mid(T.types[a])||!mid(T.types[b]))return {ok:false,why:"El día de llegada y el de vuelta no se pueden mover: dependen de tus vuelos."};
+  const before=new Set([...dayProblemTexts(T,T.days[a]),...dayProblemTexts(T,T.days[b])]);
+  const sw=o=>{const x=o[a];o[a]=o[b];o[b]=x;};
+  const swK=o=>{const x=o[a],y=o[b];if(y===undefined)delete o[a];else o[a]=y;if(x===undefined)delete o[b];else o[b]=x;};
+  const fields=[a,b].map(k=>{const D=T.days[k];return [D,{d:D.d,date:D.date,wd:D.wd,ss:D.ss},D.slots.filter(x=>x.cat==="atardecer").map(x=>[x,x.fixedAt,x.sunset])];});
+  const undo=()=>{sw(T.days);sw(T.types);sw(T.night);if(T.nightWhy)sw(T.nightWhy);swK(T.excItem);
+    fields.forEach(([D,f,sun])=>{Object.assign(D,f);sun.forEach(([x,fa,su])=>{x.fixedAt=fa;x.sunset=su;});});};
+  sw(T.days);sw(T.types);sw(T.night);if(T.nightWhy)sw(T.nightWhy);swK(T.excItem);
+  // las mañanas de después de la discoteca empiezan tarde: si el cambio lo descuadra, no se hace
+  if(T.days.some((D,k)=>!!D.late!==(k>0&&T.night[k-1]==="disco"))){undo();return {ok:false,why:"Ese cambio descuadraría las mañanas de después de salir de fiesta (empiezan tarde)."};}
+  [a,b].forEach(k=>{const D=T.days[k],old=D.ss;D.d=k;D.date=dayDate(T.opts.inDate,k);D.wd=D.date?D.date.getDay():null;D.ss=sunsetMin(T.P.center,D.date,T.cc);
+    D.slots.forEach(x=>{if(x.cat==="atardecer"&&x.fixedAt!=null&&old!=null&&D.ss!=null){x.fixedAt+=D.ss-old;if(x.sunset!=null)x.sunset=D.ss;}});});
+  const nu=[...dayProblemTexts(T,T.days[a]),...dayProblemTexts(T,T.days[b])].filter(t=>!before.has(t));
+  if(nu.length){undo();return {ok:false,why:nu[0]+": por eso no se cambia el orden de los días."};}
+  return {ok:true};
+}
+// día de lluvia: cada visita al aire libre (parque, playa, mirador, plaza, puente, barco) se cambia por un sitio
+// cubierto cercano (museo, palacio, iglesia, mercado, termas, acuario, cueva, espectáculo) que quepa sin romper
+// horarios. Lo que añadiste tú y la excursión no se tocan. Con apply=false solo dice qué cambiaría.
+const RAIN_OUT=new Set(["parque","playa","mirador","plaza","puente","crucero"]);
+// los castillos y fortalezas son «palacio» pero se ven casi todo al aire libre (Montjuïc, Bellver): no cuentan como cubierto
+function rainIndoor(a){return INDOOR.has(a.kind)&&(a.kind!=="zoo"||/acuario|aquarium|ocean[aá]rio/i.test(a.nm))&&!/castillo|castell|castle|fortaleza|ciudadela|citadel|bastion|alcazaba/i.test(a.nm);}
+function rainOutdoor(T,d){const D=T.days[d];return D?D.slots.filter(s=>s.item&&s.cat==="sight"&&s.label!=="Excursión"&&RAIN_OUT.has(s.item.kind)).map(s=>s.item.nm):[];}
+function rainSwaps(T,d,apply){
+  const D=T.days[d];if(!D)return [];
+  const S=snapDay(D),U=new Set(T.used),out=[];
+  D.slots.slice().forEach(s=>{
+    if(!s.item||s.cat!=="sight"||s.user||s.label==="Excursión"||!RAIN_OUT.has(s.item.kind)||!s.item.c)return;
+    const from=s.item,c=from.c;
+    const cand=T.P.items.filter(a=>a.cat==="sight"&&!a.excursion&&a.c&&!T.used.has(a.nm)&&rainIndoor(a)&&hav(a.c,c)<=4)
+      .map(a=>({a,v:hav(a.c,c)-(a.imp||0)*1.5-fitOf(a,T.o.moods)*.3})).sort((x,y)=>x.v-y.v).slice(0,6);
+    for(const x of cand){const r=replaceSlot(T,d,D.slots.indexOf(s),x.a.nm);
+      if(r.ok){out.push({from:from.nm,to:x.a.nm,km:hav(x.a.c,c)});break;}}
+  });
+  if(!apply){restoreDay(D,S);T.used.clear();U.forEach(x=>T.used.add(x));}
+  return out;
 }
 // guía práctica del viaje: qué reservar ya, cómo moverse y las costumbres del sitio
 function tripGuide(T,plan){

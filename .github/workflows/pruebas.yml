@@ -21,6 +21,9 @@ jobs:
       - name: Instalar dependencias de las pruebas
         working-directory: tests
         run: npm install --no-audit --no-fund
+      - name: Tipos del motor y los datos (TypeScript sobre los JS, sin compilar)
+        working-directory: tests
+        run: npm run tipos
       - name: Pruebas del motor
         working-directory: tests
         env:

@@ -1,3 +1,4 @@
+// @ts-nocheck — TypeScript comprueba el motor y los datos (npm run tipos); en la interfaz casi todo serían avisos del DOM
 // MoodTrip · pantallas: itinerario, presupuesto, antes de ir, mapas, flujo y cuentas
 // (archivo de la app: scripts clásicos que comparten el ámbito global, en el orden de index.html)
 /* ============ Secciones temáticas por mood (lo mejor cerca de tu hotel) ============ */
@@ -166,6 +167,7 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
 
 /* ============ FLUJO MULTIPANTALLA (landing · globo · encontrado) ============ */
 (function(){
+  /** @type {(id:string)=>any} */
   const $=id=>document.getElementById(id);
   const anok=()=>window.anime && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const flow=$("flow");
@@ -300,7 +302,7 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
   // el nombre de cada día sale de lo que hay ese día (zona, sitios, tipo de día), no de una lista fija
   function dayName(i,total,city){const m=ITIN&&ITIN.meta&&ITIN.meta[i];if(m)return m.title;if(i===0)return"Llegada a "+city;if(total>1&&i===total-1)return"Último día en "+city;return"Día "+(i+1);}
   function daySub(i){const m=ITIN&&ITIN.meta&&ITIN.meta[i];return m?m.sub:"";}
-  const BEST={budapest:["May – Sep","16° – 27°"],seoul:["Abr – Jun","12° – 24°"],split:["May – Sep","19° – 29°"],estambul:["Abr – Jun","12° – 24°"],atenas:["Abr – Jun","16° – 27°"],sevilla:["Mar – May","15° – 26°"],madrid:["Abr – Jun","12° – 25°"],roma:["Abr – Jun","13° – 25°"],florencia:["Abr – Jun","13° – 25°"],venecia:["Abr – Jun","12° – 23°"],milan:["Abr – Jun","12° – 24°"],niza:["May – Sep","17° – 26°"],paris:["May – Sep","13° – 24°"],londres:["May – Sep","12° – 22°"],edimburgo:["May – Ago","9° – 19°"],dublin:["May – Ago","10° – 19°"],amsterdam:["May – Sep","11° – 21°"],bruselas:["May – Sep","11° – 21°"],berlin:["May – Sep","13° – 24°"],munich:["May – Sep","11° – 23°"],viena:["May – Sep","13° – 25°"],praga:["May – Sep","12° – 24°"],cracovia:["May – Sep","12° – 24°"],copenhague:["May – Ago","12° – 21°"],estocolmo:["May – Ago","11° – 21°"],oporto:["May – Sep","14° – 25°"],lisboa:["Abr – Oct","15° – 27°"],barcelona:["May – Jun · Sep – Oct","17° – 27°"],granada:["Mar – May · Oct","13° – 26°"],valencia:["Abr – Jun · Sep – Oct","15° – 27°"],malaga:["Abr – Jun · Sep – Oct","17° – 28°"],bilbao:["May – Sep","14° – 25°"],napoles:["Abr – Jun · Sep – Oct","15° – 27°"],tokio:["Mar – May · Oct – Nov","12° – 24°"],palma:["May – Jun · Sep – Oct","18° – 28°"],chamonix:["Jun – Sep · Dic – Mar","8° – 22°"],interlaken:["Jun – Sep","10° – 24°"],santorini:["May – Jun · Sep – Oct","20° – 28°"]};
+  const BEST={budapest:["May – Sep","16° – 27°"],seoul:["Abr – Jun","12° – 24°"],split:["May – Sep","19° – 29°"],estambul:["Abr – Jun","12° – 24°"],atenas:["Abr – Jun","16° – 27°"],sevilla:["Mar – May","15° – 26°"],madrid:["Abr – Jun","12° – 25°"],roma:["Abr – Jun","13° – 25°"],florencia:["Abr – Jun","13° – 25°"],venecia:["Abr – Jun","12° – 23°"],milan:["Abr – Jun","12° – 24°"],niza:["May – Sep","17° – 26°"],paris:["May – Sep","13° – 24°"],londres:["May – Sep","12° – 22°"],edimburgo:["May – Ago","9° – 19°"],dublin:["May – Ago","10° – 19°"],amsterdam:["May – Sep","11° – 21°"],bruselas:["May – Sep","11° – 21°"],berlin:["May – Sep","13° – 24°"],munich:["May – Sep","11° – 23°"],viena:["May – Sep","13° – 25°"],praga:["May – Sep","12° – 24°"],cracovia:["May – Sep","12° – 24°"],copenhague:["May – Ago","12° – 21°"],estocolmo:["May – Ago","11° – 21°"],oporto:["May – Sep","14° – 25°"],lisboa:["Abr – Oct","15° – 27°"],barcelona:["May – Jun · Sep – Oct","17° – 27°"],granada:["Mar – May · Oct","13° – 26°"],valencia:["Abr – Jun · Sep – Oct","15° – 27°"],malaga:["Abr – Jun · Sep – Oct","17° – 28°"],bilbao:["May – Sep","14° – 25°"],napoles:["Abr – Jun · Sep – Oct","15° – 27°"],tokio:["Mar – May · Oct – Nov","12° – 24°"],palma:["May – Jun · Sep – Oct","18° – 28°"],chamonix:["Jun – Sep · Dic – Mar","8° – 22°"],interlaken:["Jun – Sep","10° – 24°"],santorini:["May – Jun · Sep – Oct","20° – 28°"],nuevayork:["Abr – Jun · Sep – Nov","12° – 25°"],marrakech:["Mar – May · Oct – Nov","18° – 28°"],sansebastian:["Jun – Sep","18° – 25°"],dubrovnik:["May – Jun · Sep – Oct","20° – 27°"]};
   let ITIN=null;
   window.curItin=()=>ITIN; // para el transporte con líneas (vive fuera de este bloque)
   function shortDate(d){if(!d)return"";const x=new Date(d+"T00:00:00");return isNaN(x)?"":`${x.getDate()} ${MO2[x.getMonth()]}`;}
@@ -332,6 +334,7 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
       $("itinMeta").appendChild(bx);}
     transitPing();
     paintAdjust();
+    loadWeather();
     ITIN.events=null;loadEvents(ITIN.key,ITIN.inDate,days).then(ev=>{if(ITIN&&ITIN.key===res.key){ITIN.events=ev||[];renderEvents();}});
     paintDayList();
     renderItinDay(0);
@@ -366,6 +369,64 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
   function markDayList(k){[...$("dayList").children].forEach(b=>{const on=b.dataset.k===String(k);b.classList.toggle("on",on);
     // en el móvil la lista de días es una tira horizontal: que el día elegido se vea
     if(on&&window.innerWidth<=860){const dl=$("dayList");dl.scrollTo({left:Math.max(0,b.offsetLeft-dl.offsetLeft-16),behavior:"smooth"});}});}
+  // ===== Previsión del tiempo (Open-Meteo, gratis y sin clave): solo hay datos para los próximos 16 días =====
+  const WXT=c=>c===0?["sun","Despejado"]:c<=2?["sun","Poco nuboso"]:c===3?["cloud","Nublado"]:c<=48?["cloud","Niebla"]:c<=57?["rain","Llovizna"]:c<=67?["rain","Lluvia"]:c<=77?["snow","Nieve"]:c<=82?["rain","Chubascos"]:c<=86?["snow","Nieve"]:["storm","Tormenta"];
+  function isoDay(date0,off){const [y,m,d]=date0.split("-").map(Number);return new Date(Date.UTC(y,m-1,d+off)).toISOString().slice(0,10);}
+  async function loadWeather(){
+    const IT=ITIN;if(!IT)return;IT.wx=null;const c=IT.trip&&IT.trip.P.center;if(!IT.inDate||!c)return;
+    const t0=new Date();t0.setHours(0,0,0,0);const off=Math.round((new Date(IT.inDate+"T00:00:00")-t0)/864e5);
+    if(off+IT.days-1<0)return;
+    if(off>15){IT.wx={far:true,from:isoDay(IT.inDate,-15)};if(ITIN===IT)paintDayInfo(IT.cur||0);return;}
+    try{
+      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c[0].toFixed(3)}&longitude=${c[1].toFixed(3)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&timezone=auto&forecast_days=16`,{signal:AbortSignal.timeout(8000)});
+      if(!r.ok)return;const j=await r.json(),dl=j.daily;if(!dl||!dl.time)return;
+      const days={};for(let i=0;i<IT.days;i++){const k=dl.time.indexOf(isoDay(IT.inDate,i));if(k<0)continue;
+        const w={code:dl.weather_code[k],tmax:Math.round(dl.temperature_2m_max[k]),tmin:Math.round(dl.temperature_2m_min[k]),pp:dl.precipitation_probability_max[k],sum:dl.precipitation_sum[k]};
+        // día de lluvia de verdad: bastante agua o mucha probabilidad con un código de lluvia, nieve o tormenta
+        w.rain=w.sum>=3||(w.pp!=null&&w.pp>=60&&w.code>=51);days[i]=w;}
+      IT.wx={at:new Date(),days};if(ITIN===IT)paintDayInfo(IT.cur||0);
+    }catch(e){}
+  }
+  function wxChips(i){
+    const W=ITIN.wx;if(!W)return [];
+    if(W.far){const f=new Date(W.from+"T12:00:00");return [`<span class="ichip dim" title="Open-Meteo da la previsión de los próximos 16 días">${ico("cloud")} Previsión del tiempo a partir del ${f.getDate()} de ${MO[f.getMonth()].toLowerCase()}</span>`];}
+    const w=W.days[i];if(!w)return [];
+    const [ic,tx]=WXT(w.code),hot=w.tmax>=32,cold=w.tmax<=3;
+    const tip=`Previsión de Open-Meteo consultada a las ${hm(W.at.getHours()*60+W.at.getMinutes())}: ${tx.toLowerCase()}, ${w.tmin}–${w.tmax} °C${w.pp!=null?`, ${w.pp} % de probabilidad de lluvia`:""}${w.sum?` (${String(w.sum).replace(".",",")} mm)`:""}.`+(hot?" Mucho calor: lo que es al aire libre, mejor a primera hora o al atardecer, y bebe agua.":"")+(cold?" Mucho frío: abrígate y deja lo de fuera para las horas centrales.":"");
+    const out=[`<span class="ichip wx${w.rain?" wet":hot?" hot":""}" title="${esc(tip)}">${ico(ic)} ${tx} · ${w.tmin}–${w.tmax}°${w.pp!=null&&w.pp>=30?` · ${w.pp} %`:""}</span>`];
+    if(w.rain){
+      const done=ITIN.edits.some(e=>e.op==="rain"&&e.d===i);
+      if(ITIN.trip.types[i]==="excursion"){if(!(ITIN.wx.days&&ITIN.trip.types.some((t,d)=>d!==i&&t==="barrio"&&ITIN.wx.days[d]&&!ITIN.wx.days[d].rain)))out.push(`<span class="ichip dim" title="Mira la previsión la víspera: con lluvia fuerte, mejor un día en la ciudad">${ico("umbrella")} Excursión con lluvia: llévate chubasquero</span>`);}
+      else if(done)out.push(`<span class="ichip ichk">${ico("check")} Adaptado a la lluvia</span>`);
+      else{const sw=rainSwaps(ITIN.trip,i,false);
+        out.push(sw.length?`<button type="button" class="ichip wx-rain" title="${esc("Cambia "+sw.map(x=>shortNm(x.from)+" por "+shortNm(x.to)).join("; ")+". Se puede deshacer.")}">${ico("umbrella")} Adaptar el día a la lluvia (${sw.length} ${sw.length===1?"cambio":"cambios"})</button>`
+          :(()=>{const o=rainOutdoor(ITIN.trip,i);return o.length?`<span class="ichip dim" title="No queda ningún museo, mercado o sitio cubierto libre cerca que quepa en el horario">${ico("umbrella")} Lleva paraguas: ${esc(o.map(shortNm).join(" y "))} ${o.length===1?"es":"son"} al aire libre</span>`
+            :`<span class="ichip dim">${ico("umbrella")} Hoy casi todo es a cubierto</span>`;})());}
+    }
+    return out;
+  }
+  const MIDT=t=>t==="barrio"||t==="excursion";
+  function swapChips(i){
+    const T=ITIN.trip;if(!T||!MIDT(T.types[i]))return [];const others=T.types.map((t,d)=>d).filter(d=>d!==i&&MIDT(T.types[d]));if(!others.length)return [];
+    const out=[];const W=ITIN.wx&&ITIN.wx.days;
+    if(W&&W[i]&&W[i].rain&&T.types[i]==="excursion"){const dry=others.find(d=>T.types[d]!=="excursion"&&W[d]&&!W[d].rain);
+      if(dry!=null)out.push(`<button type="button" class="ichip wx-rain sw-go" data-to="${dry}" title="Intercambia este día con el ${dry+1}, que tiene mejor previsión. Se puede deshacer.">${ico("umbrella")} Pasar la excursión al día ${dry+1} (sin lluvia)</button>`);}
+    out.push(`<button type="button" class="ichip sw-open" title="Intercambiar este día con otro (la llegada y la vuelta no se mueven)">${ico("refresh")} Cambiar de día</button>`);
+    return out;
+  }
+  function swapForm(el,i){
+    const ex=el.querySelector(".dswap");if(ex){ex.remove();return;}
+    const T=ITIN.trip,others=T.types.map((t,d)=>d).filter(d=>d!==i&&MIDT(T.types[d]));
+    const f=document.createElement("div");f.className="dedit dswap";
+    f.innerHTML=`<label>Intercambiar con el <select>${others.map(d=>`<option value="${d}">día ${d+1} · ${esc(dayName(d,ITIN.plan.length,ITIN.city))}</option>`).join("")}</select></label><button type="button" class="dok">Intercambiar</button><span class="dnote">Cada día se vuelve a comprobar con su fecha (cierres, atardecer, noches de discoteca).</span>`;
+    f.querySelector(".dok").onclick=()=>swapGo(i,+f.querySelector("select").value);
+    el.querySelector(".ichips").after(f);
+  }
+  function swapGo(i,to){runEdit(i,{d:i,op:"days",to},`Días ${Math.min(i,to)+1} y ${Math.max(i,to)+1} intercambiados.`);}
+  function adaptRain(i){
+    const sw=rainSwaps(ITIN.trip,i,false);if(!sw.length)return;
+    runEdit(i,{d:i,op:"rain"},`Día adaptado a la lluvia: ${sw.map(x=>`${shortNm(x.from)} → ${shortNm(x.to)}`).join(", ")}.`);
+  }
   function paintDayInfo(i){
     const m=ITIN.meta[i]||{};const el=$("dayInfo");if(!el)return;
     const chips=[];
@@ -373,12 +434,13 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     if(m.from)chips.push(`<span class="ichip">${ico("clock")} ${m.from} – ${m.to}</span>`);
     if(m.checks)chips.push(m.checks.ok?`<span class="ichip ichk" title="Comprobado: horarios de apertura, días de cierre, que todo quepa (también antes del vuelo), comidas y cenas a su hora, atardecer y noches de apertura de las discotecas.">${ico("check")} Plan revisado</span>`:`<span class="ichip ichk bad" title="${esc(m.checks.left.join(" · "))}">${ico("alert")} ${m.checks.left.length} ${m.checks.left.length===1?"aviso":"avisos"}</span>`);
     chips.push(`<button type="button" class="ichip tr-day" title="Consulta en Transitous los trayectos largos de hoy y rehace el horario con sus minutos reales">${ico("train")} Actualizar con el transporte real</button>`);
+    chips.push(...wxChips(i));chips.push(...swapChips(i));
     if(m.dmoods&&m.dmoods.length)chips.push(`<span class="ichip" title="Lo que se vive hoy según las paradas del día">${ico("sparkles")} Hoy: ${m.dmoods.map(x=>MOODNM[x]).join(" + ")}</span>`);
     if(m.km!=null)chips.push(`<span class="ichip">${ico("route")} ${m.km.toFixed(1).replace(".",",")} km · ${m.walkPct}% a pie</span>`);
     const W=m.why||[];
     const why=W.slice(0,3).map(t=>`<li>${t}</li>`).join("")+(W.length>3?`<li class="wmore" hidden>${W.slice(3).join("</li><li class=\"wmore\" hidden>")}</li>`:"");
     const pb=(m.planB||[]).map(p=>`<li>${ico(p.ic)}<span>${p.t}</span></li>`).join("");
-    el.onclick=e=>{const b=e.target.closest(".tr-day");if(b)updateDayTransit(b);};
+    el.onclick=e=>{const b=e.target.closest(".tr-day");if(b)updateDayTransit(b);const sg=e.target.closest(".sw-go");if(sg){swapGo(i,+sg.dataset.to);return;}if(e.target.closest(".sw-open")){swapForm(el,i);return;}if(e.target.closest(".wx-rain"))adaptRain(i);};
     el.innerHTML=`<div class="ichips">${chips.join("")}</div>
       ${why&&window.innerWidth<=860?`<details class="iplanb iwhy-m"><summary>${ico("bulb")} Por qué hoy es así</summary><ul class="iwl">${W.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
       ${why&&window.innerWidth>860?`<div class="iwhy"><b>${ico("bulb")} Por qué hoy es así</b><ul>${why}</ul>${W.length>3?`<button class="wbtn" onclick="this.parentNode.querySelectorAll('.wmore').forEach(x=>x.hidden=false);this.remove()">Ver ${W.length-3} más</button>`:""}</div>`:""}
@@ -398,7 +460,7 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
   }
   function stopActs(s){
     const sl=s.slot;if(!sl)return "";const exc=sl.label==="Excursión",mov=EDIT_MOVABLE.has(sl.cat)&&!exc;
-    return `<div class="dacts">${mov?`<button class="dact" data-act="up" title="Adelantar" aria-label="Adelantar">${ico("arrow","r-up")}</button><button class="dact" data-act="down" title="Retrasar" aria-label="Retrasar">${ico("arrow","r-down")}</button>`:""}${exc?"":`<button class="dact" data-act="time" title="Cambiar la hora o lo que dura">${ico("clock")} Hora</button>`}${sl.cat!=="pausa"?`<button class="dact" data-act="swap" title="Cambiar por otra opción cercana">${ico("refresh")} Cambiar</button>`:""}<button class="dact" data-act="del" title="Quitar del plan" aria-label="Quitar">${ico("x")}</button></div>`;
+    return `<div class="dacts">${mov?`<button class="dact" data-act="up" title="Adelantar" aria-label="Adelantar">${ico("arrow","r-up")}</button><button class="dact" data-act="down" title="Retrasar" aria-label="Retrasar">${ico("arrow","r-down")}</button>`:""}${exc?"":`<button class="dact" data-act="time" title="Cambiar la hora o lo que dura">${ico("clock")} Hora</button>`}${sl.item&&["sight","foto","compras","souvenir"].includes(sl.cat)&&!exc&&ITIN.plan.length>1?`<button class="dact" data-act="mvday" title="Pasar esta parada a otro día">${ico("calendar")} Otro día</button>`:""}${sl.cat!=="pausa"?`<button class="dact" data-act="swap" title="Cambiar por otra opción cercana">${ico("refresh")} Cambiar</button>`:""}<button class="dact" data-act="del" title="Quitar del plan" aria-label="Quitar">${ico("x")}</button></div>`;
   }
   function renderItinDay(i){
     if(!ITIN)return;
@@ -511,6 +573,7 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     const r=applyEdit(ITIN.trip,e);
     if(!r.ok){ITIN.msg={day:i,bad:true,txt:r.why||"No se puede hacer ese cambio."};redrawDay(i);return false;}
     ITIN.edits.push(e);syncSavedEdits();
+    if(e.op==="mvday"||e.op==="days")redrawAllDays();
     ITIN.msg={day:i,txt:okMsg+(r.dropped&&r.dropped.length?` Para que todo quepa he quitado ${r.dropped.join(" y ")}.`:"")+" Horario recalculado.",undo:true};
     redrawDay(i);return true;
   }
@@ -530,6 +593,15 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     if(act==="swap")return runEdit(i,{d:i,op:"swap",i:k,ref},"Parada cambiada.");
     if(act==="del")return runEdit(i,{d:i,op:"del",i:k,ref},"Parada quitada.");
     if(act==="up"||act==="down")return runEdit(i,{d:i,op:"move",i:k,ref,dir:act==="up"?-1:1},act==="up"?"Parada adelantada.":"Parada retrasada.");
+    if(act==="mvday"){
+      const row=btn.closest(".dstop");const ex=row.querySelector(".dedit");if(ex){ex.remove();return;}
+      const T=ITIN.trip,ds=T.days.map((D,d)=>d).filter(d=>d!==i&&T.types[d]!=="excursion");
+      const f=document.createElement("div");f.className="dedit";
+      f.innerHTML=ds.length?`<label>Pasar al <select>${ds.map(d=>`<option value="${d}">día ${d+1} · ${esc(dayName(d,ITIN.plan.length,ITIN.city))}</option>`).join("")}</select></label><button type="button" class="dok">Mover</button><span class="dnote">Entra donde menos trayecto sume; si no cabe, te digo por qué y no se cambia nada.</span>`:`<span class="dnote">Los demás días son de excursión: no hay otro día en la ciudad.</span>`;
+      f.onclick=ev=>ev.stopPropagation();
+      const ok=f.querySelector(".dok");if(ok)ok.onclick=()=>{const to=+f.querySelector("select").value;runEdit(i,{d:i,op:"mvday",i:k,ref,to},`${shortNm(s.slot.item.nm)} pasa al día ${to+1}.`);};
+      btn.closest(".dmid").appendChild(f);return;
+    }
     if(act==="time"){
       const row=btn.closest(".dstop");const ex=row.querySelector(".dedit");if(ex){ex.remove();return;}
       const sl=s.slot,cur=toMin(s.time),durs=[15,30,45,60,75,90,105,120,150,180,210,240,300];
@@ -1286,8 +1358,8 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
   $("itinBack").onclick=()=>showTripSummary();
   // PDF premium: hero + días con timeline + página de resumen (mapa, tarjetas, info útil)
   const PVCAT={desayuno:"coffee",sight:"landmark",comida:"utensils",atardecer:"sunset",cena:"utensils",copas:"wine",disco:"music",compras:"bag",souvenir:"gift",foto:"camera",cultural:"landmark",relax:"leaf",aventura:"mountain",gastro:"utensils",fiesta:"music",romantico:"heart",familia:"family",familianoche:"moon"};
-  const PVCOUNTRY={"Hungría":["Húngaro (inglés turístico)","Tipo C y F · 230V"],"Croacia":["Croata (inglés turístico)","Tipo C y F · 230V"],"Croacia (Split)":["Croata (inglés turístico)","Tipo C y F · 230V"],"Corea del Sur":["Coreano (inglés básico)","Tipo C y F · 220V"],"Japón":["Japonés (poco inglés fuera del centro)","Tipo A y B · 100V: lleva adaptador"],"Suiza":["Alemán en Interlaken (inglés muy extendido)","Tipo J (vale el C) · 230V: lleva adaptador"],"Chequia":["Checo (inglés turístico)","Tipo C y E · 230V"],"Italia":["Italiano","Tipo C, F y L · 230V"],"Francia":["Francés","Tipo C y E · 230V"],"España":["Español","Tipo C y F · 230V"],"Portugal":["Portugués","Tipo C y F · 230V"],"Reino Unido":["Inglés","Tipo G · 230V"],"Países Bajos":["Neerlandés (inglés fluido)","Tipo C y F · 230V"],"Alemania":["Alemán (inglés fluido)","Tipo C y F · 230V"],"Bélgica":["Francés y neerlandés","Tipo C y E · 230V"],"Austria":["Alemán (inglés fluido)","Tipo C y F · 230V"],"Grecia":["Griego (inglés turístico)","Tipo C y F · 230V"],"Dinamarca":["Danés (inglés fluido)","Tipo C y K · 230V"],"Suecia":["Sueco (inglés fluido)","Tipo C y F · 230V"],"Irlanda":["Inglés","Tipo G · 230V"],"Turquía":["Turco (inglés turístico)","Tipo C y F · 230V"],"Polonia":["Polaco (inglés turístico)","Tipo C y E · 230V"]};
-  const PVCUR={budapest:"Florín húngaro (Ft)",seoul:"Won surcoreano (₩)",tokio:"Yen japonés (¥)",interlaken:"Franco suizo (CHF)",praga:"Corona checa (Kč)",londres:"Libra esterlina (£)",edimburgo:"Libra esterlina (£)",copenhague:"Corona danesa (kr)",estocolmo:"Corona sueca (kr)",estambul:"Lira turca (TL)",cracovia:"Złoty polaco (zł)"};
+  const PVCOUNTRY={"Hungría":["Húngaro (inglés turístico)","Tipo C y F · 230V"],"Croacia":["Croata (inglés turístico)","Tipo C y F · 230V"],"Croacia (Split)":["Croata (inglés turístico)","Tipo C y F · 230V"],"EE.UU.":["Inglés (en Nueva York se oye mucho español)","Tipo A y B · 120V: lleva adaptador"],"Marruecos":["Árabe dariya y francés","Tipo C y E · 220V"],"Corea del Sur":["Coreano (inglés básico)","Tipo C y F · 220V"],"Japón":["Japonés (poco inglés fuera del centro)","Tipo A y B · 100V: lleva adaptador"],"Suiza":["Alemán en Interlaken (inglés muy extendido)","Tipo J (vale el C) · 230V: lleva adaptador"],"Chequia":["Checo (inglés turístico)","Tipo C y E · 230V"],"Italia":["Italiano","Tipo C, F y L · 230V"],"Francia":["Francés","Tipo C y E · 230V"],"España":["Español","Tipo C y F · 230V"],"Portugal":["Portugués","Tipo C y F · 230V"],"Reino Unido":["Inglés","Tipo G · 230V"],"Países Bajos":["Neerlandés (inglés fluido)","Tipo C y F · 230V"],"Alemania":["Alemán (inglés fluido)","Tipo C y F · 230V"],"Bélgica":["Francés y neerlandés","Tipo C y E · 230V"],"Austria":["Alemán (inglés fluido)","Tipo C y F · 230V"],"Grecia":["Griego (inglés turístico)","Tipo C y F · 230V"],"Dinamarca":["Danés (inglés fluido)","Tipo C y K · 230V"],"Suecia":["Sueco (inglés fluido)","Tipo C y F · 230V"],"Irlanda":["Inglés","Tipo G · 230V"],"Turquía":["Turco (inglés turístico)","Tipo C y F · 230V"],"Polonia":["Polaco (inglés turístico)","Tipo C y E · 230V"]};
+  const PVCUR={budapest:"Florín húngaro (Ft)",seoul:"Won surcoreano (₩)",tokio:"Yen japonés (¥)",interlaken:"Franco suizo (CHF)",nuevayork:"Dólar estadounidense ($)",marrakech:"Dírham marroquí (MAD): lleva efectivo",praga:"Corona checa (Kč)",londres:"Libra esterlina (£)",edimburgo:"Libra esterlina (£)",copenhague:"Corona danesa (kr)",estocolmo:"Corona sueca (kr)",estambul:"Lira turca (TL)",cracovia:"Złoty polaco (zł)"};
   const PVTIPS=["Reserva las visitas más famosas con antelación: te saltas las colas.","Lleva algo de efectivo: los puestos pequeños no siempre aceptan tarjeta.","Muchos museos cierran los lunes: comprueba horarios antes de salir.","Desayuna donde los locales: es más barato y empieza mejor el día.","Guarda el itinerario en el móvil y marca tus favoritos."];
   function pvImg(name){return (typeof IMG!=="undefined"&&IMG[name])||null;}
   function pvHero(){if(ITIN.key&&typeof DB!=="undefined"&&DB[ITIN.key]){const x=DB[ITIN.key].find(v=>v.cat==="sight"&&pvImg(v.nm));if(x)return pvImg(x.nm);}return null;}
