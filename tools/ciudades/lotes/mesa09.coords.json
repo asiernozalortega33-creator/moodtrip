@@ -1,0 +1,78 @@
+{
+"belfast": [
+[
+"Established Coffee",
+54.60264,
+-5.92726
+],
+[
+"The Great Room",
+54.60094,
+-5.92548
+],
+[
+"Coppi",
+54.60347,
+-5.92695
+],
+[
+"The Muddlers Club",
+54.60148,
+-5.92682
+],
+[
+"The John Hewitt",
+54.60198,
+-5.92842
+]
+],
+"brighton": [
+[
+"LOST in the Lanes",
+50.82135,
+-0.14058
+],
+[
+"Burnt Orange",
+50.82162,
+-0.14293
+],
+[
+"The Coal Shed",
+50.82291,
+-0.14078
+],
+[
+"The Cricketers (Brighton)",
+50.82127,
+-0.14123
+],
+[
+"The Crazy Goose",
+50.82209,
+-0.14343
+]
+],
+"heidelberg": [
+[
+"Café Knösel",
+49.41236,
+8.70903
+],
+[
+"Coffee Nerd",
+49.41236,
+8.70925
+],
+[
+"Weinstube Schnitzelbank",
+49.41147,
+8.70232
+],
+[
+"Kulturbrauerei Heidelberg",
+49.41314,
+8.71337
+]
+]
+}

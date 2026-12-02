@@ -1,0 +1,75 @@
+{
+"toledo": [
+[
+"Taberna Skala",
+39.85835,
+-4.02385
+],
+[
+"Masamadre (Toledo)",
+39.86067,
+-4.02361
+]
+],
+"verona": [
+[
+"Osteria del Bugiardo",
+45.44296,
+10.99557
+],
+[
+"Trattoria al Pompiere",
+45.44195,
+10.99794
+],
+[
+"Osteria al Duca",
+45.44345,
+10.99939
+],
+[
+"Osteria A La Carega",
+45.44517,
+10.9945
+]
+],
+"zurich": [
+[
+"Swiss Chuchi (Hotel Adler)",
+47.37313,
+8.54348
+],
+[
+"Zunfthaus zur Zimmerleuten",
+47.37064,
+8.54325
+],
+[
+"Rheinfelder Bierhalle",
+47.37591,
+8.54416
+]
+],
+"helsinki": [
+[
+"Mercado Antiguo (Vanha kauppahalli)",
+60.16616,
+24.95279
+],
+[
+"Mercado de Hietalahti",
+60.16302,
+24.92939
+],
+[
+"Restaurant Story",
+60.16604,
+24.95276
+],
+[
+"Ipi Kulmakuppila",
+60.18325,
+24.95383
+]
+]
+}

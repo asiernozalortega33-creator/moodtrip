@@ -1,0 +1,85 @@
+{
+"lyon": [
+[
+"Bouchon Les Lyonnais",
+45.76187,
+4.82622
+],
+[
+"La Meunière",
+45.76531,
+4.83522
+],
+[
+"Les Fines Gueules",
+45.76497,
+4.82801
+]
+],
+"marsella": [
+[
+"Pain à l'ail",
+43.29426,
+5.37603
+]
+],
+"burdeos": [
+[
+"Baillardran",
+44.84218,
+-0.57494
+],
+[
+"Marché des Capucins",
+44.83044,
+-0.56779
+],
+[
+"Soif",
+44.83989,
+-0.57249
+],
+[
+"Bar à Vin",
+44.84371,
+-0.57479
+],
+[
+"L'Avant Comptoir du Palais",
+44.8385,
+-0.56895
+]
+],
+"palermo": [
+[
+"Trattoria da Pino",
+38.12688,
+13.3581
+],
+[
+"Trattoria Piccolo Napoli",
+38.12748,
+13.35848
+],
+[
+"Antonello Street Food",
+38.11191,
+13.35886
+],
+[
+"Friggitoria Chiluzzo",
+38.1163,
+13.37305
+],
+[
+"Osteria Mercede",
+38.12298,
+13.35118
+],
+[
+"Cappadonia Gelati",
+38.12282,
+13.36966
+]
+]
+}

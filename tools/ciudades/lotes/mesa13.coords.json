@@ -1,0 +1,60 @@
+{
+"alicante": [
+[
+"Dársena",
+38.33848,
+-0.48674
+],
+[
+"La Taberna del Gourmet",
+38.34436,
+-0.48162
+],
+[
+"D'Tablas",
+38.34432,
+-0.48264
+]
+],
+"toulouse": [
+[
+"Marché Victor Hugo",
+43.60651,
+1.44665
+],
+[
+"Le Bibent",
+43.60378,
+1.44345
+]
+],
+"sorrento": [
+[
+"Trattoria Da Emilia",
+40.6276,
+14.36689
+],
+[
+"L'Antica Trattoria (Sorrento)",
+40.62674,
+14.37308
+],
+[
+"'O Parrucchiano La Favorita",
+40.6251,
+14.37177
+],
+[
+"Trattoria dei Mori",
+40.62589,
+14.37053
+]
+],
+"manchester": [
+[
+"Koffee Pot",
+53.48414,
+-2.23325
+]
+]
+}

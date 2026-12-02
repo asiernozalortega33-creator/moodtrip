@@ -1,0 +1,108 @@
+{
+"innsbruck": [
+[
+"Café Munding",
+47.2672,
+11.39263
+],
+[
+"Goldener Adler (Innsbruck)",
+47.26829,
+11.39248
+],
+[
+"Stiftskeller (Innsbruck)",
+47.26836,
+11.3948
+],
+[
+"Die Wilderin",
+47.2679,
+11.39277
+],
+[
+"Weisses Rössl",
+47.26757,
+11.39223
+],
+[
+"Gasthaus Anich",
+47.26454,
+11.39176
+],
+[
+"Piano Bar (Innsbruck)",
+47.26879,
+11.39255
+]
+],
+"graz": [
+[
+"Café Schwalbennest",
+47.07084,
+15.43589
+],
+[
+"Café de la Murinsel",
+47.07316,
+15.43458
+],
+[
+"Die Herzl Weinstube",
+47.0709,
+15.44035
+],
+[
+"Altsteirische Schmankerlstub'n",
+47.07232,
+15.43775
+],
+[
+"Der Steirer",
+47.06946,
+15.43437
+],
+[
+"Restaurant Schlossberg",
+47.07609,
+15.43675
+],
+[
+"Miss Cho",
+47.06927,
+15.43912
+]
+],
+"zermatt": [
+[
+"Café du Pont",
+46.01911,
+7.74574
+],
+[
+"Whymper Stube",
+46.02033,
+7.74623
+],
+[
+"Walliserkanne",
+46.02184,
+7.74703
+],
+[
+"Brown Cow Pub",
+46.02065,
+7.74647
+],
+[
+"Papperla Pub",
+46.01868,
+7.74872
+],
+[
+"Harry's Bar (Zermatt)",
+46.02072,
+7.74891
+]
+]
+}

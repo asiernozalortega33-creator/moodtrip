@@ -78,6 +78,9 @@ const SVGP={
 function ico(name,extra){return `<svg class="ico ${extra||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SVGP[name]||SVGP.dot}</svg>`;}
 function hydrateIcons(root){(root||document).querySelectorAll("[data-ico]").forEach(e=>{e.innerHTML=ico(e.dataset.ico,e.dataset.rot?("rot-"+e.dataset.rot):"");});}
 
+/* Información útil de las guías que se añaden en guias-mas.js (la ficha la junta con la suya en app.js):
+   best: clave → [mejor época, temperaturas] · country: país → [idioma, enchufe] · cur: clave → moneda */
+const INFO_MAS={best:{},country:{},cur:{}};
 /* ============ DESTINOS (autocomplete). key solo en ciudades curadas ============ */
 const DESTINOS=[
   {n:"Budapest",c:"Hungría",fl:"🇭🇺",key:"budapest"},
