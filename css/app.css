@@ -286,7 +286,7 @@
   .itin-side .sub{color:#7a8392;font-size:.85rem;margin-top:8px;margin-bottom:24px}
   .day-list{display:flex;flex-direction:column;gap:3px}
   .day-item{text-align:left;background:none;border:none;color:#8a93a3;font:inherit;font-size:.98rem;font-weight:600;padding:10px 14px;border-radius:12px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:2px}
-  .day-item small{font-size:.78rem;font-weight:400;color:#6b7485}
+  .day-item small{font-size:.78rem;font-weight:400;color:#8f98a8} /* contraste AA sobre el fondo oscuro */
   .day-item:hover{background:rgba(255,255,255,.05);color:#fff}
   .day-item.on{background:rgba(255,255,255,.08);color:#fff}
   .day-item.on small{color:#98a2b3}
@@ -870,3 +870,39 @@
   .stop .thumb:not(.on)::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);transform:translateX(-100%);animation:shimmer 1.6s var(--ease) infinite;z-index:1}
   .stop .thumb.on::before{display:none}
   @keyframes shimmer{100%{transform:translateX(100%)}}
+/* «Algo está mal» en la ficha de cada parada */
+.mrep{margin-top:10px;font-size:13px;color:rgba(255,255,255,.6)}
+.mrep>button.mrep-open{background:none;border:0;color:rgba(255,255,255,.6);font:inherit;text-decoration:underline;cursor:pointer;padding:4px 0}
+.mrep form{margin-top:6px;display:grid;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px}
+.mrep label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.mrep textarea{width:100%;min-height:54px;background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px;font:inherit;resize:vertical}
+.mrep .mrep-send{justify-self:start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.mrep .mrep-ok{color:#9be3b0}.mrep .mrep-ko{color:#ffb4b4}
+/* botones de «Llévatelo» (calendario y mapa) y nota de Ajustes */
+.gbtn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:12px;padding:9px 13px;font:inherit;font-size:14px;cursor:pointer;margin:4px 6px 0 0}
+.gbtn:hover{background:rgba(255,255,255,.14)}.gbtn[disabled]{opacity:.45;cursor:not-allowed}
+.gbtn svg{width:16px;height:16px}
+.set-note{color:rgba(255,255,255,.7);line-height:1.55;margin:6px 0 0}
+/* viaje de varias ciudades: filas de ciudades en «¿A dónde vamos?» y la ruta en el itinerario */
+.mroute{display:grid;gap:8px;margin-top:10px}
+.mroute-row{display:flex;gap:8px;align-items:center}
+.mroute-row input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:11px 12px;font:inherit}
+.mroute-row select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:10px 8px;font:inherit}
+.mroute-row select option{color:#0b0f16}
+.mroute-row button{background:none;border:0;color:rgba(255,255,255,.6);font-size:20px;cursor:pointer;padding:4px 8px}
+.mroute-add{margin-top:10px;background:none;border:1px dashed rgba(255,255,255,.3);color:rgba(255,255,255,.85);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.mroute-add svg{width:15px;height:15px}
+.itin-route{margin:12px 0 4px;display:grid;gap:6px}
+.itin-route .rseg{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:9px 11px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.itin-route .rseg.on{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+.itin-route .rseg small{color:rgba(255,255,255,.6)}
+.itin-route .rleg{font-size:12.5px;color:rgba(255,255,255,.65);padding-left:12px;display:flex;gap:6px;align-items:center}
+.itin-route .rleg a{color:rgba(255,255,255,.85)}
+.itin-route .rleg svg{width:14px;height:14px}
+.itin-now{margin:12px 0 4px;background:linear-gradient(135deg,rgba(124,92,255,.18),rgba(255,111,174,.12));border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px}
+.itin-now .now-h{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.06em}
+.itin-now .now-p{margin:8px 0 0;font-size:16px;line-height:1.45}
+.itin-now .now-p b{font-weight:650}
+.itin-now .now-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.itin-now .now-acts a,.itin-now .now-acts button{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:11px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.itin-now .now-acts svg{width:15px;height:15px}

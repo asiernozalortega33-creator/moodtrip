@@ -1,9 +1,27 @@
 // MoodTrip · opciones, iconos y lista de destinos
 // (archivo de la app: scripts clásicos que comparten el ámbito global, en el orden de index.html)
+/* ============ ERRORES ============
+   Los errores de JavaScript de la web publicada van a /api/error (registros de Vercel), como mucho 3 por visita y sin
+   datos personales. En local (pruebas) no se envían. */
+(function(){let n=0;
+  const send=(m,f,l)=>{if(n++>=3||!/^https:$/.test(location.protocol)||/^(localhost|127\.)/.test(location.hostname))return;
+    try{const u=new URLSearchParams({m:String(m||"").slice(0,300),f:String(f||"").replace(/[?#].*$/,"").split("/").slice(-2).join("/"),l:String(l||""),p:location.pathname,b:(navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/\d+/)||[""])[0]});
+      fetch("/api/error?"+u,{keepalive:true}).catch(()=>{});}catch(e){}};
+  if(typeof addEventListener!=="function")return; // fuera del navegador (herramientas de tools/)
+  addEventListener("error",e=>{if(e.message)send(e.message,e.filename,e.lineno);});
+  addEventListener("unhandledrejection",e=>send("promesa sin capturar: "+((e.reason&&e.reason.message)||e.reason),"",""));
+})();
+/* ============ SIN CONEXIÓN ============
+   En la web publicada se registra el service worker (sw.js): la app y las guías que se usan quedan guardadas. */
+if(typeof navigator!=="undefined"&&"serviceWorker" in navigator&&typeof location!=="undefined"&&(location.protocol==="https:"&&!/^(localhost|127\.)/.test(location.hostname)||/[?&]sw=1/.test(location.search)))
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 /* ============ OPCIONES ============ */
 const MOODS=[{id:"cultural",svg:"landmark",nm:"Cultural",sub:"Historia y arte"},{id:"relax",svg:"leaf",nm:"Relax",sub:"Calma total"},{id:"aventura",svg:"mountain",nm:"Aventura",sub:"Naturaleza"},{id:"gastro",svg:"utensils",nm:"Gastro",sub:"Comer rico"},{id:"fiesta",svg:"music",nm:"Fiesta",sub:"Previa + disco"},{id:"romantico",svg:"heart",nm:"Romántico",sub:"Para dos"},{id:"compras",svg:"bag",nm:"Compras",sub:"Tiendas famosas"},{id:"souvenir",svg:"gift",nm:"Souvenirs",sub:"Recuerdos típicos"},{id:"foto",svg:"camera",nm:"Fotos",sub:"Spots fotogénicos"}];
 const COMPANIA=[{id:"solo",svg:"user",nm:"Solo/a",sub:"A mi aire"},{id:"pareja",svg:"couple",nm:"Pareja",sub:"Los dos"},{id:"amigos",svg:"users",nm:"Amigos",sub:"En grupo"},{id:"familia",svg:"family",nm:"Familia",sub:"Con peques"},{id:"mayores",svg:"heart",nm:"Con mis padres",sub:"Sin prisas ni cuestas"}];
 const PRESUP=[{id:"low",svg:"backpack",nm:"Mochilero",sub:"€ ajustado"},{id:"mid",svg:"card",nm:"Medio",sub:"€€ equilibrado"},{id:"high",svg:"gem",nm:"Premium",sub:"€€€ sin límite"}];
+// a qué hora te gusta empezar el día y si hay que evitar escaleras y cuestas fuertes
+const DESPERTAR=[{id:"temprano",svg:"sun",nm:"Temprano",sub:"Desde las 8:30"},{id:"normal",svg:"clock",nm:"A su hora",sub:"La del país"},{id:"tarde",svg:"moon",nm:"Sin prisa",sub:"Desde las 10:00"}];
+const ACCESO=[{id:"no",svg:"walk",nm:"Sin problema",sub:"Cuestas y escaleras"},{id:"si",svg:"accessible",nm:"Sin escaleras",sub:"Silla de ruedas o carrito"}];
 const RITMO=[{id:"chill",svg:"feather",nm:"Tranquilo",sub:"Menos paradas"},{id:"equi",svg:"scale",nm:"Equilibrado",sub:"Día completo"},{id:"intenso",svg:"flame",nm:"Intenso",sub:"A tope"}];
 const COMIDA=[{id:"ninguna",nm:"Sin restricción"},{id:"veg",nm:"🥗 Vegetariano"},{id:"vegan",nm:"🌱 Vegano"},{id:"celiac",nm:"🌾 Sin gluten"},{id:"halal",nm:"☪️ Halal"}];
 const FISICO=[{id:"bajo",nm:"🪑 Cómodo"},{id:"medio",nm:"🚶 Normal"},{id:"alto",nm:"🥾 Mucho andar"}];
@@ -55,6 +73,7 @@ const SVGP={
   icecream:'<path d="M8 11 12 21l4-10M8 11a4 4 0 0 1 8 0Z"/>',
   smile:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0"/><circle cx="9.2" cy="10" r="1"/><circle cx="14.8" cy="10" r="1"/>',
   bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.3 1 2.5h6c0-1.2.3-1.8 1-2.5A6 6 0 0 0 12 3Z"/>',
+  accessible:'<circle cx="11" cy="4" r="1.6"/><path d="M11 7v6h5l2 5"/><path d="M8 10.5a6 6 0 1 0 7.5 7.5"/>',
   walk:'<circle cx="13" cy="4.3" r="1.7"/><path d="M11 21l1.5-6L10 12l1-5 3 1 2 2M9 12.5 7 13M14 14.5l2.5 1.5"/>',
   bike:'<circle cx="6" cy="17" r="3.2"/><circle cx="18" cy="17" r="3.2"/><path d="M6 17l5-7h3l3 7M10.5 7H13l1.5 3"/>',
   bus:'<rect x="4" y="5" width="16" height="12" rx="2.2"/><path d="M4 11.5h16M8 17v2M16 17v2"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/>',

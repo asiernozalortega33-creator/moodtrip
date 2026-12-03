@@ -1,0 +1,92 @@
+{
+"cork": [
+[
+"Washington Street (Cork)",
+51.89767,
+-8.4778
+],
+[
+"Perrotts Garden Bistro",
+51.89098,
+-8.49011
+],
+[
+"Mutton Lane Inn",
+51.89803,
+-8.47395
+],
+[
+"Sober Lane",
+51.8953,
+-8.47522
+]
+],
+"roterdam": [
+[
+"Fenix Food Factory",
+51.9014,
+4.4893
+],
+[
+"Eetcafé 't Meisje",
+51.90029,
+4.48482
+],
+[
+"Bazar (Róterdam)",
+51.91593,
+4.47885
+],
+[
+"Asian Glories",
+51.92204,
+4.48256
+],
+[
+"Katendrecht al atardecer",
+51.90078,
+4.48122
+]
+],
+"utrecht": [
+[
+"Café Elize",
+52.08911,
+5.11804
+],
+[
+"Keek (Oudegracht)",
+52.08459,
+5.12316
+],
+[
+"Nonna Rosa (Utrecht)",
+52.08895,
+5.12153
+],
+[
+"Jozef (Utrecht)",
+52.0895,
+5.11822
+]
+],
+"monaco": [
+[
+"Mercado de la Condamine",
+43.73263,
+7.41953
+]
+],
+"corfu": [
+[
+"Elia (Corfú)",
+39.62377,
+19.92042
+],
+[
+"Salto (Corfú)",
+39.62655,
+19.92064
+]
+]
+}

@@ -1,0 +1,82 @@
+{
+"tesalonica": [
+[
+"Efimerida",
+40.62773,
+22.94945
+],
+[
+"Serraikon",
+40.63452,
+22.94198
+],
+[
+"Tarantoula",
+40.63528,
+22.95227
+]
+],
+"sarajevo": [
+[
+"Ćevabdžinica Petica Ferhatović",
+43.85903,
+18.43218
+],
+[
+"Dveri",
+43.85952,
+18.43042
+],
+[
+"Inat Kuća",
+43.85856,
+18.43425
+]
+],
+"gotemburgo": [
+[
+"Le Petit Café (Haga)",
+57.69897,
+11.95327
+],
+[
+"Vagas (Haga)",
+57.69866,
+11.96208
+],
+[
+"Restaurang Solrosen",
+57.69904,
+11.95673
+],
+[
+"Bord 27",
+57.69712,
+11.96283
+]
+],
+"santorini": [
+[
+"Ellis (Fira)",
+36.41831,
+25.42761
+],
+[
+"Salt & Pepper (Fira)",
+36.42105,
+25.43192
+],
+[
+"Anogi",
+36.43347,
+25.42319
+]
+],
+"kiruna": [
+[
+"Camp Ripan (restaurante)",
+67.86076,
+20.24064
+]
+]
+}

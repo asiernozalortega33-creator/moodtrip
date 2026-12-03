@@ -13,3 +13,7 @@ interface Window {
 declare var anime: any;
 declare var L: any;
 declare var maplibregl: any;
+// Solo en la web publicada (dist/): lo genera tools/web/construir.js en js/ciudades-indice.js
+declare var LAZY_CITIES: Record<string, string>;
+declare var HERO_IMG: Record<string, string>;
+declare var BUILD_SRC_BYTES: number;

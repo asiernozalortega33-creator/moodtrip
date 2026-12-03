@@ -1,0 +1,97 @@
+{
+"mostar": [
+[
+"Caffe Bar La Dolce Vita (Mostar)",
+43.33748,
+17.81098
+],
+[
+"Hemingway Bar (Mostar)",
+43.3441,
+17.80069
+]
+],
+"sanmarino": [
+[
+"Caffè Titano",
+43.93607,
+12.44672
+],
+[
+"Ristorante Hotel Cesare",
+43.93488,
+12.44848
+],
+[
+"La Fratta (San Marino)",
+43.93518,
+12.44832
+]
+],
+"pafos": [
+[
+"Omikron Brunch",
+34.77309,
+32.42514
+],
+[
+"Bariz (Pafos)",
+34.77464,
+32.42197
+],
+[
+"Rum and Jam",
+34.77818,
+32.41988
+]
+],
+"larnaca": [
+[
+"Lazaris Bakery Bar",
+34.91195,
+33.63451
+],
+[
+"Fort Cafe Bar",
+34.90999,
+33.63731
+],
+[
+"Militzis",
+34.90798,
+33.63765
+],
+[
+"Psarolimano (Lárnaca)",
+34.89893,
+33.63857
+],
+[
+"Alchemies (Lárnaca)",
+34.91417,
+33.63429
+]
+],
+"pula": [
+[
+"Caffe Bar Uliks",
+44.86832,
+13.8468
+],
+[
+"Cvajner",
+44.87008,
+13.84243
+],
+[
+"P14 (Pula)",
+44.87023,
+13.84553
+],
+[
+"Zerostrasse",
+44.87042,
+13.84633
+]
+]
+}

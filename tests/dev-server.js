@@ -1,6 +1,7 @@
 // Servidor local que imita Vercel: sirve explora-mood y ejecuta api/*.js con req.query y res.status().json()
 const http = require("http"), fs = require("fs"), path = require("path"), url = require("url");
-const ROOT = require("path").resolve(__dirname, "..");
+// sirve la app del repo o, con un segundo argumento (p. ej. «dist»), esa carpeta: lo que se publica
+const ROOT = require("path").resolve(__dirname, "..", process.argv[3] || "");
 const PORT = +process.argv[2] || 8766;
 http.createServer(async (req, res) => {
   const u = url.parse(req.url, true);

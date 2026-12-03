@@ -1047,7 +1047,7 @@ DB.hvar=[
   {cat:"comida",nm:"Giaxa",m:["gastro", "romantico"],d:"Cocina dálmata y pescado en un palacete gótico con jardín, en el centro. Fuera de temporada, confirma que esté abierto.",q:"Dalmatian seafood"},
   {cat:"cena",nm:"Gariful",m:["gastro", "romantico"],lux:true,d:"Pescado y marisco sobre el agua, al final de la Riva, entre los yates. Caro. En invierno, confirma que esté abierto.",q:"seafood terrace"},
   {cat:"atardecer",nm:"Hula Hula",m:["fiesta", "romantico", "relax"],d:"El beach bar sobre las rocas, a 15 minutos andando al oeste del pueblo: la fiesta empieza hacia la puesta de sol. De mayo a octubre.",q:"Hula Hula Hvar sunset"},
-  {cat:"copas",nm:"Carpe Diem Beach (Marinkovac)",m:["fiesta"],d:"El beach club en la isla de Marinkovac, a 10 minutos en barco: after-beach con DJ de 16:00 a medianoche. Solo en verano (en 2026, del 5 de junio al 14 de septiembre).",q:"beach club"}
+  {cat:"copas",nm:"Carpe Diem Beach (Marinkovac)",m:["fiesta"],d:"El beach club en la isla de Marinkovac, a 10 minutos en barco: after-beach con DJ de 16:00 a medianoche. Solo en verano, de junio a mediados de septiembre; las fechas de 2027 aún no están publicadas: confírmalas.",q:"beach club"}
 ];
 Object.assign(COORDS,{"Slastičarnica Vincek":[45.81328,15.97334],"Mercado Dolac":[45.81429,15.97724],"Plaza Ban Jelačić":[45.81309,15.97717],"Catedral de Zagreb":[45.81446,15.97986],"Ciudad Alta (Gornji Grad)":[45.81573,15.97525],"Iglesia de San Marcos de Zagreb":[45.81639,15.97363],"Torre Lotrščak":[45.81463,15.97326],"Museo de las Relaciones Rotas":[45.81497,15.97353],"Museo de la Ciudad de Zagreb":[45.81858,15.97502],"Museo Croata de Arte Naíf":[45.81538,15.97328],"Calle Tkalčićeva":[45.82043,15.97644],"Cementerio de Mirogoj":[45.83785,15.98572],"Parque Maksimir":[45.81875,16.0124],"Parque Zrinjevac":[45.81048,15.97825],"Adviento en Zagreb":[45.81048,15.97825],"Excursión a los lagos de Plitvice":[44.8523,15.59035],"Excursión a Samobor":[45.80177,15.70952],"La Štruk":[45.81492,15.97684],"Konoba Didov San":[45.81747,15.97322],"Nuré":[45.81239,15.97092],"Noel":[45.81099,15.98828],"Dubravkin Put":[45.8185,15.97333],"Paseo Strossmayer":[45.81427,15.97413],"Lago Jarun":[45.78085,15.91333],"Vinoteca Bornstein":[45.81788,15.97816],"KSET":[45.80153,15.97169],"Nonica":[43.17163,16.44163],"Fortaleza Fortica (Španjola)":[43.17474,16.4421],"Plaza de San Esteban (Pjaca)":[43.17242,16.44186],"Catedral de San Esteban de Hvar":[43.17218,16.44335],"Teatro de Hvar (1612)":[43.17212,16.44147],"Convento benedictino de Hvar":[43.17313,16.44204],"Islas Pakleni":[43.16237,16.39383],"Playa de Pokonji Dol":[43.15655,16.45271],"Riva de Hvar":[43.17096,16.44131],"Excursión a Stari Grad":[43.18248,16.59573],"Excursión en barco a la Cueva Azul (Biševo)":[42.98021,16.02211],"Konoba Menego":[43.17325,16.4423],"Giaxa":[43.17264,16.44296],"Gariful":[43.17007,16.44136],"Hula Hula":[43.17149,16.43144],"Carpe Diem Beach (Marinkovac)":[43.15847,16.42639]});
 Object.assign(KEYCC,{zagreb:"HR",hvar:"HR"});
@@ -1094,7 +1094,7 @@ DB.cordoba=[
   {cat:"sight",nm:"Judería de Córdoba",m:["cultural", "foto", "romantico"],kind:"barrio",d:"Las callejas blancas junto a la Mezquita: la calleja de las Flores con la torre al fondo, patios con macetas y la estatua de Maimónides.",q:"Calleja de las Flores"},
   {cat:"sight",nm:"Sinagoga de Córdoba",m:["cultural"],kind:"iglesia",d:"Una de las pocas sinagogas medievales que quedan en España (1315), con yeserías mudéjares. Pequeña: se ve en un rato. Cierra los lunes.",q:"Cordoba synagogue"},
   {cat:"sight",nm:"Palacio de Viana",m:["cultural", "romantico", "foto"],kind:"palacio",d:"Un palacio con doce patios llenos de flores, de los que se ven todo el año. Cierra los lunes (salvo algunas aperturas especiales).",q:"Palacio de Viana patios"},
-  {cat:"sight",nm:"Fiesta de los Patios de Córdoba",m:["foto", "romantico", "cultural"],kind:"barrio",d:"En mayo, los vecinos abren sus patios cubiertos de macetas al público, gratis, por San Basilio, Santa Marina y San Lorenzo. En 2026 fue del 4 al 17 de mayo.",q:"Cordoba patios festival"},
+  {cat:"sight",nm:"Fiesta de los Patios de Córdoba",m:["foto", "romantico", "cultural"],kind:"barrio",d:"En mayo, los vecinos abren sus patios cubiertos de macetas al público, gratis, por San Basilio, Santa Marina y San Lorenzo. En 2027 está previsto del 3 al 16 de mayo, aún sin confirmar por el Ayuntamiento: confírmalo.",q:"Cordoba patios festival"},
   {cat:"sight",nm:"Torre de la Calahorra",m:["cultural", "foto"],kind:"museo",d:"La torre que guarda la otra punta del Puente Romano: dentro, un museo sobre la convivencia de las tres culturas; arriba, la mejor vista de la Mezquita sobre el río.",q:"Calahorra tower Cordoba"},
   {cat:"sight",nm:"Templo romano de Córdoba",m:["cultural", "foto"],kind:"ruinas",d:"Columnas de un templo del siglo I levantadas junto al Ayuntamiento. Se ve desde la calle en un minuto.",q:"Roman temple Cordoba"},
   {cat:"sight",nm:"Plaza de la Corredera",m:["foto", "gastro"],kind:"plaza",d:"Plaza mayor porticada del siglo XVII, rodeada de terrazas. Por la mañana, mercado en los bajos.",q:"Plaza de la Corredera"},
@@ -1145,7 +1145,7 @@ Object.assign(TRANSIT,{
   cordoba:"El casco histórico, la Judería y la ribera se hacen andando: calles estrechas y casi sin coches. Bus urbano (Aucorsa) para la estación de tren; a Medina Azahara, el bus turístico o taxi.",
   toledo:"Toledo es una colina: desde la estación o el aparcamiento, sube por las escaleras mecánicas de Recaredo o de Safont (gratis) o en bus urbano hasta Zocodover. Dentro del casco, todo andando, con cuestas. El AVE desde Madrid tarda unos 35 minutos.",
 });
-SEASON.push([/fiesta de los patios/i,[5],"en mayo (en 2026, del 4 al 17)"]);
+SEASON.push([/fiesta de los patios/i,[5],"en mayo (en 2027, previsto del 3 al 16, sin confirmar)"]);
 CLOSED.push([/alc[aá]zar de los reyes cristianos/i,1,"los lunes"],[/^sinagoga de c[oó]rdoba$/i,1,"los lunes"],[/palacio de viana/i,1,"los lunes"],[/medina azahara/i,1,"los lunes"],
   [/alc[aá]zar y museo del ej[eé]rcito/i,1,"los lunes"],[/sinagoga del tr[aá]nsito/i,1,"los lunes"],[/museo del greco/i,1,"los lunes"]);
 HOURS.unshift([/alc[aá]zar y museo del ej[eé]rcito/i,"10:00","17:00"],[/sinagoga del tr[aá]nsito/i,"09:30","19:30","18:00"],[/museo del greco/i,"09:30","19:30","18:00"]);
@@ -1627,7 +1627,7 @@ DB.lucerna=[
   {cat:"sight",nm:"Colección Rosengart",m:["cultural"],kind:"museo",d:"Picasso y Paul Klee en una colección privada junto a la estación.",q:"Rosengart Collection"},
   {cat:"sight",nm:"Iglesia de los Jesuitas de Lucerna",m:["cultural", "foto"],kind:"iglesia",d:"La primera gran iglesia barroca de Suiza, blanca y rosa, sobre el río.",q:"Jesuit Church Lucerne"},
   {cat:"sight",nm:"Barco por el lago de los Cuatro Cantones",m:["relax", "romantico", "foto"],kind:"crucero",d:"Los barcos de línea (algunos de vapor) recorren el lago entre montañas desde el muelle de la estación.",q:"Lake Lucerne steamer"},
-  {cat:"sight",nm:"Excursión al monte Pilatus",m:["aventura", "foto"],d:"La montaña de Lucerna: el tren cremallera más empinado del mundo desde Alpnachstad (en 2026, del 11 de mayo al 29 de noviembre) y, el resto del año, teleférico desde Kriens (salvo semanas de mantenimiento en otoño).",q:"Mount Pilatus"},
+  {cat:"sight",nm:"Excursión al monte Pilatus",m:["aventura", "foto"],d:"La montaña de Lucerna: el tren cremallera más empinado del mundo desde Alpnachstad (de mediados de mayo a noviembre; las fechas de 2027 aún no están publicadas) y, el resto del año, teleférico desde Kriens (salvo semanas de mantenimiento en otoño).",q:"Mount Pilatus"},
   {cat:"sight",nm:"Excursión al Rigi",m:["aventura", "foto", "relax"],d:"La «reina de las montañas»: barco hasta Vitznau y tren cremallera hasta Rigi Kulm, con vistas al lago y los Alpes.",q:"Rigi Kulm"},
   {cat:"comida",nm:"Wirtshaus Galliker",m:["gastro", "cultural"],d:"Taberna lucernesa de toda la vida: la Luzerner Chügelipastete (volován de ternera en salsa) y rösti.",q:"Swiss pastry vol au vent"},
   {cat:"cena",nm:"Old Swiss House",m:["gastro", "romantico"],lux:true,d:"Casa con entramado de madera junto al Monumento al León: el escalope vienés se prepara en la mesa.",q:"Wiener Schnitzel"},
@@ -2880,7 +2880,7 @@ DB.hallstatt=[
   {cat:"sight",nm:"Mirador de la postal de Hallstatt",m:["foto"],kind:"mirador",d:"El punto al norte del pueblo, junto a la carretera, de donde sale la foto famosa con el campanario y el lago. A primera hora, sin colas.",q:"Hallstatt postcard view"},
   {cat:"sight",nm:"Osario de Hallstatt",m:["cultural"],kind:"iglesia",d:"La capilla de San Miguel con más de 600 calaveras pintadas con nombres y flores. De mayo a septiembre, de 10 a 18; entrada unos 2 €.",q:"Hallstatt Beinhaus skulls"},
   {cat:"sight",nm:"Iglesia evangélica de Hallstatt",m:["foto"],kind:"iglesia",d:"La iglesia de torre puntiaguda a la orilla del lago, la de todas las fotos.",q:"Evangelische Kirche Hallstatt"},
-  {cat:"sight",nm:"Mina de sal y Skywalk de Hallstatt",m:["aventura", "foto", "cultural"],d:"La mina de sal más antigua del mundo y, al lado del funicular, el mirador Skywalk sobre el pueblo. Reabrió el 29 de agosto de 2026 con funicular nuevo; en 2026 abrió hasta el 24 de octubre: confirma fechas en su web.",q:"Salzwelten Hallstatt Skywalk"},
+  {cat:"sight",nm:"Mina de sal y Skywalk de Hallstatt",m:["aventura", "foto", "cultural"],d:"La mina de sal más antigua del mundo y, al lado del funicular, el mirador Skywalk sobre el pueblo. Reabrió el 29 de agosto de 2026 con funicular nuevo. Abre de marzo a diciembre (en invierno, con horario más corto); las webs no coinciden en enero y febrero: confirma fechas en su web.",q:"Salzwelten Hallstatt Skywalk"},
   {cat:"sight",nm:"Paseo por la orilla del Hallstätter See",m:["relax", "romantico"],kind:"barrio",d:"El camino junto al lago de la Seestraße, entre los embarcaderos y las casas de madera.",q:"Hallstätter See lakeside"},
   {cat:"sight",nm:"Excursión al lago Gosau",m:["foto", "relax", "aventura"],d:"El lago verde bajo el glaciar del Dachstein y el Gosaukamm, con un paseo llano alrededor, a media hora en bus.",q:"Gosausee Dachstein"}
 ];
@@ -2899,7 +2899,7 @@ Object.assign(TRANSIT,{
   hallstatt:"El pueblo se recorre a pie en una hora. Desde la estación de tren, barco al pueblo; al lago Gosau, bus.",
 });
 HOURS.unshift([/^monumento a la batalla de las naciones$/i,"10:00","18:00","16:00"],[/^hofburg de innsbruck$/i,"09:00","17:00","17:00"],[/^castillo de ambras$/i,"10:00","17:00","17:00"],[/^osario de hallstatt$/i,"10:00","18:00","18:00"]);
-SEASON.push([/^castillo de ambras$/i,[1,2,3,4,5,6,7,8,9,10,12],"todo el año salvo noviembre"],[/^osario de hallstatt$/i,[5,6,7,8,9],"de mayo a septiembre"],[/^mina de sal y skywalk de hallstatt$/i,[9,10],"en 2026, del 29 de agosto al 24 de octubre (confirma la temporada)"]);
+SEASON.push([/^castillo de ambras$/i,[1,2,3,4,5,6,7,8,9,10,12],"todo el año salvo noviembre"],[/^osario de hallstatt$/i,[5,6,7,8,9],"de mayo a septiembre"],[/^mina de sal y skywalk de hallstatt$/i,[3,4,5,6,7,8,9,10,11,12],"de marzo a diciembre (confirma la temporada: las webs no coinciden en invierno)"]);
 BOOK.push([/^castillo de ambras$/i,"unos días","Desde junio de 2026, solo con franja horaria reservada."],[/^mina de sal y skywalk de hallstatt$/i,"unos días","La visita a la mina va con inscripción."]);
 DURX.push([/excursi[oó]n a wittenberg/i,360],[/excursi[oó]n a hall in tirol/i,240],[/excursi[oó]n al lago gosau/i,300],[/^nordkette$/i,240],[/^mina de sal y skywalk de hallstatt$/i,180]);
 Object.assign(INFO_MAS.best,{leipzig:["May – Sep","19° – 25°"],innsbruck:["Jun – Sep · Dic – Mar","20° – 26°"],hallstatt:["May – Jun · Sep","17° – 23°"]});
@@ -2930,7 +2930,7 @@ DB.berna=[
   {cat:"atardecer",nm:"Rosengarten de Berna",m:["romantico", "foto"],kind:"mirador",d:"La rosaleda en la colina frente al casco antiguo, con la mejor vista de los tejados y el meandro.",q:"Rosengarten Bern view"}
 ];
 DB.zermatt=[
-  {cat:"sight",nm:"Gornergrat",m:["foto", "aventura"],kind:"mirador",d:"El tren cremallera a 3.089 metros, con el Cervino y 29 cumbres de más de 4.000 metros delante. Sale cada 24 minutos casi todo el año; del 2 al 14 de noviembre de 2026, sin trenes por obras.",q:"Gornergrat Matterhorn view"},
+  {cat:"sight",nm:"Gornergrat",m:["foto", "aventura"],kind:"mirador",d:"El tren cremallera a 3.089 metros, con el Cervino y 29 cumbres de más de 4.000 metros delante. Sale cada 24 minutos casi todo el año, salvo algunas semanas de obras: confirma fechas en su web.",q:"Gornergrat Matterhorn view"},
   {cat:"sight",nm:"Matterhorn Glacier Paradise",m:["aventura", "foto"],kind:"mirador",d:"El teleférico más alto de Europa, a 3.883 metros, con el palacio de hielo y vistas a Italia. Cerrado del 1 de noviembre de 2026 al 2 de mayo de 2027.",q:"Matterhorn Glacier Paradise"},
   {cat:"sight",nm:"Bahnhofstrasse de Zermatt",m:["compras", "foto"],kind:"barrio",d:"La calle principal del pueblo sin coches, de la estación a la iglesia, con chalés, tiendas y relojerías.",q:"Zermatt Bahnhofstrasse"},
   {cat:"sight",nm:"Hinterdorf",m:["foto", "cultural"],kind:"barrio",d:"El barrio viejo de graneros de madera sobre losas de piedra (contra los ratones), junto a la iglesia.",q:"Hinterdorf Zermatt"},
@@ -4739,4 +4739,528 @@ DB.nuremberg.push(
   {cat:"cena",nm:"Behringer's Bratwurstglöcklein",m:["gastro"],d:"Otra de las casas de Rostbratwurst del casco antiguo.",q:"Bratwurstgloecklein Nuernberg"}
 );
 Object.assign(COORDS,{"Bratwurst Röslein":[49.45458,11.07786],"Zum Gulden Stern":[49.4483,11.07088],"Bratwursthäusle":[49.45501,11.07665],"Albrecht Dürer Stube":[49.45622,11.07438],"Behringer's Bratwurstglöcklein":[49.44757,11.08131]});
+
+
+/* ============ GUÍAS HECHAS A MANO: profundidad en Kiruna, Prizren, Pristina y Como — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.kiruna.push(
+  {cat:"comida",nm:"Arctic Thai & Grill",m:["gastro"],d:"Tailandés y parrilla en el centro, de los más concurridos de Kiruna.",q:"Arctic Thai Grill Kiruna"},
+  {cat:"cena",nm:"Restaurang Ripan",m:["gastro", "romantico"],lux:true,d:"El restaurante de Camp Ripan, con cocina inspirada en los sami y las ocho estaciones sami: reno, alce y pescado del norte. Reserva.",q:"Camp Ripan Kiruna restaurant"},
+  {cat:"copas",nm:"The Bishops Arms (Kiruna)",m:["fiesta", "gastro"],d:"Pub de cervezas en Torggatan, con algo de comer.",q:"Bishops Arms Kiruna"},
+  {cat:"sight",nm:"Hjalmar Lundbohmsgården",m:["cultural"],kind:"museo",d:"La casa del primer director de la mina, hoy museo de los comienzos de Kiruna y de LKAB, con café. Abre entre semana.",q:"Hjalmar Lundbohmsgarden Kiruna"},
+  {cat:"atardecer",nm:"Luossavaara",m:["foto", "aventura"],kind:"mirador",d:"El monte de la antigua mina, a unos 2 km del centro: vistas de Kiruna, la mina y las montañas. Se sube andando o en bus.",q:"Luossavaara Kiruna"}
+);
+DB.prizren.push(
+  {cat:"desayuno",nm:"Ambient (Prizren)",m:["gastro", "relax"],d:"Junto al río, un poco más abajo de la mezquita de Sinan Pasha: desayuno, comida o cena.",q:"Ambient Prizren"},
+  {cat:"desayuno",nm:"Fellas (Prizren)",m:["gastro"],d:"Café-restaurante del centro que abre desde el desayuno hasta la cena.",q:"Fellas Prizren"},
+  {cat:"comida",nm:"Gatsby Eat & Drink",m:["gastro"],d:"En la plaza Shadërvan, de los mejor valorados para comer.",q:"Gatsby Prizren"},
+  {cat:"copas",nm:"BarAca (Prizren)",m:["fiesta"],d:"Uno de los dos bares pegados (con Qarshia) con los mejores cócteles de Prizren.",q:"BarAca Prizren"},
+  {cat:"copas",nm:"Qarshia (Prizren)",m:["fiesta"],d:"Bar de cócteles junto a BarAca, en el casco viejo.",q:"Qarshia Prizren"},
+  {cat:"sight",nm:"Iglesia de Nuestra Señora de Ljeviš",m:["cultural"],kind:"iglesia",d:"Iglesia serbia del siglo XIV con frescos, Patrimonio de la Humanidad. Dañada en 2004 y restaurada: por dentro solo con cita; por fuera se ve siempre.",q:"Our Lady of Ljevis Prizren"},
+  {cat:"sight",nm:"Complejo de la Liga de Prizren",m:["cultural"],kind:"museo",d:"La casa otomana amurallada donde se reunió la Liga albanesa de 1878, hoy pequeño museo (un par de euros).",q:"League of Prizren complex"}
+);
+DB.pristina.push(
+  {cat:"desayuno",nm:"Dit' e Nat'",m:["gastro", "cultural"],d:"Librería-café a unos pasos de Soma, con tartas veganas de las mejores de la ciudad.",q:"Dit e Nat Prishtina"},
+  {cat:"desayuno",nm:"Lulu's Coffee & Wine",m:["gastro", "relax"],d:"Café con buen ambiente y de los mejores cafés de Pristina.",q:"Lulus Coffee Wine Prishtina"},
+  {cat:"comida",nm:"Liburnia",m:["gastro", "cultural"],d:"Cocina tradicional en una casa antigua, de los restaurantes más bonitos de Pristina.",q:"Liburnia Prishtina"},
+  {cat:"comida",nm:"Home Restaurant & Bar",m:["gastro"],d:"Restaurante de siempre con platos de todo el mundo.",q:"Home Restaurant Bar Prishtina"},
+  {cat:"copas",nm:"Soma Book Station",m:["fiesta", "cultural"],d:"Librería, café y bar con música en directo, cine y charlas por la noche; de lo más recomendado de Pristina.",q:"Soma Book Station Prishtina"},
+  {cat:"sight",nm:"Museo Etnológico Emin Gjiku",m:["cultural"],kind:"museo",d:"Una casa otomana del siglo XVIII con jardín amurallado: joyas, trajes y la vida de una familia de Pristina, con visita guiada en inglés.",q:"Emin Gjiku Ethnological Museum"},
+  {cat:"sight",nm:"Museo de Kosovo",m:["cultural"],kind:"museo",d:"El museo nacional, con la arqueología de Kosovo y la «Diosa en el trono» de terracota.",q:"Kosovo Museum Prishtina"},
+  {cat:"sight",nm:"Mezquita de Jashar Pasha",m:["cultural", "foto"],kind:"iglesia",d:"Mezquita otomana del casco viejo, restaurada en 2015.",q:"Jashar Pasha Mosque Prishtina"}
+);
+DB.como.push(
+  {cat:"desayuno",nm:"Pasticceria Melillo",m:["gastro"],d:"Pastelería para desayunar a la italiana, cerca del centro de Como.",q:"Pasticceria Melillo Como"},
+  {cat:"desayuno",nm:"Yogurt & Co (Como)",m:["gastro", "relax"],d:"En el centro, para un desayuno que no sea solo cruasán.",q:"Yogurt Co Como"},
+  {cat:"comida",nm:"Crotto del Sergente",m:["gastro"],d:"Cocina del lago y de la Lombardía en un crotto (bodega) de las afueras de Como.",q:"Crotto del Sergente Como"},
+  {cat:"copas",nm:"Fresco Cocktail Shop",m:["fiesta"],d:"Cócteles en el casco antiguo.",q:"Fresco Cocktail Shop Como"},
+  {cat:"sight",nm:"Tempio Voltiano",m:["cultural"],kind:"museo",d:"El templo neoclásico de 1927 a la orilla del lago, museo de Alessandro Volta y sus pilas. Cierra los lunes.",q:"Tempio Voltiano Como"},
+  {cat:"sight",nm:"Basílica de Sant'Abbondio",m:["cultural"],kind:"iglesia",d:"La gran iglesia románica del siglo XI, con dos campanarios y frescos góticos en el ábside.",q:"Basilica Sant Abbondio Como"},
+  {cat:"sight",nm:"Casa del Fascio de Como",m:["cultural", "foto"],kind:"monumento",d:"El edificio racionalista de Giuseppe Terragni (1936), uno de los grandes de la arquitectura moderna italiana; se ve por fuera.",q:"Casa del Fascio Como Terragni"},
+  {cat:"sight",nm:"Broletto de Como",m:["cultural", "foto"],kind:"monumento",d:"El antiguo ayuntamiento del siglo XIII, de piedra blanca, gris y roja, pegado a la catedral.",q:"Broletto Como"}
+);
+Object.assign(COORDS,{"Arctic Thai & Grill":[67.85978,20.22301],"Restaurang Ripan":[67.86052,20.24388],"The Bishops Arms (Kiruna)":[67.84929,20.30673],"Hjalmar Lundbohmsgården":[67.86938,20.20655],"Luossavaara":[67.86772,20.19999],"Ambient (Prizren)":[42.2099,20.74326],"Fellas (Prizren)":[42.20991,20.73839],"Gatsby Eat & Drink":[42.20918,20.74029],"BarAca (Prizren)":[42.20846,20.74111],"Qarshia (Prizren)":[42.20851,20.74118],"Iglesia de Nuestra Señora de Ljeviš":[42.2116,20.73589],"Complejo de la Liga de Prizren":[42.21148,20.74376],"Dit' e Nat'":[42.66388,21.16408],"Lulu's Coffee & Wine":[42.66148,21.1605],"Liburnia":[42.65008,21.15213],"Home Restaurant & Bar":[42.64491,21.16677],"Soma Book Station":[42.66403,21.16257],"Museo Etnológico Emin Gjiku":[42.66869,21.16819],"Museo de Kosovo":[42.66575,21.16627],"Mezquita de Jashar Pasha":[42.66604,21.16637],"Pasticceria Melillo":[45.80037,9.08997],"Yogurt & Co (Como)":[49.6515,-124.95804],"Crotto del Sergente":[45.80043,9.10997],"Fresco Cocktail Shop":[36.87005,-119.76341],"Tempio Voltiano":[45.81483,9.07525],"Basílica de Sant'Abbondio":[45.80243,9.08061],"Casa del Fascio de Como":[45.81229,9.08597],"Broletto de Como":[45.81189,9.08305]});
+CLOSED.push([/^hjalmar lundbohmsg[aå]rden$/i,[0,6],"los fines de semana"],[/^tempio voltiano$/i,1,"los lunes"]);
+HOURS.unshift([/^tempio voltiano$/i,"10:00","17:30","17:30"]);
+
+/* ============ GUÍAS HECHAS A MANO: profundidad en Hallstatt, Kotor, Berat y Sarandë — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.hallstatt.push(
+  {cat:"desayuno",nm:"Seecafé Hallstatt",m:["gastro", "relax"],d:"Café junto al lago con desayunos, tostadas y tartas; de los mejores sitios del pueblo para desayunar. Lleva efectivo.",q:"Seecafe Hallstatt"},
+  {cat:"desayuno",nm:"Café Derbl",m:["gastro"],d:"Café con dulces austriacos y helados hechos en casa; también platos a mediodía.",q:"Cafe Derbl Hallstatt"},
+  {cat:"comida",nm:"Bacht's Polreich",m:["gastro", "relax"],d:"Restaurante-café sencillo con vistas al lago.",q:"Bachts Polreich Hallstatt"},
+  {cat:"comida",nm:"Bräugasthof Hallstatt",m:["gastro"],d:"Posada histórica junto al lago con cocina austriaca; solo efectivo.",q:"Braugasthof Hallstatt"},
+  {cat:"cena",nm:"Gasthof Zauner",m:["gastro", "romantico"],d:"Pescado del lago (reinanke, trucha) y producto de la zona.",q:"Gasthof Zauner Hallstatt"},
+  {cat:"cena",nm:"Das Kainz",m:["gastro"],d:"El primero de la lista de Culture Trip de los restaurantes de Hallstatt.",q:"Das Kainz Hallstatt"},
+  {cat:"sight",nm:"Museo del Patrimonio Mundial de Hallstatt",m:["cultural"],kind:"museo",d:"7.000 años de la sal de Hallstatt, de la Edad del Hierro (la «cultura de Hallstatt») a hoy.",q:"Welterbemuseum Hallstatt"}
+);
+DB.kotor.push(
+  {cat:"desayuno",nm:"CAVE Coffee Speciality",m:["gastro"],d:"Café de especialidad en el casco antiguo.",q:"CAVE coffee Kotor"},
+  {cat:"desayuno",nm:"Mon Bistro Cafétéria",m:["gastro", "relax"],d:"Para un brunch en el casco antiguo.",q:"Mon Bistro Kotor"},
+  {cat:"cena",nm:"La Catedral Pasta Bar",m:["gastro", "romantico"],d:"Pasta fresca junto a la catedral; de lo más recomendado para cenar dentro de las murallas.",q:"La Catedral Kotor pasta"},
+  {cat:"copas",nm:"Old Winery Wine Bar",m:["gastro", "romantico"],d:"Bar de vinos junto a la puerta del Río, dentro y fuera.",q:"Old Winery Kotor"},
+  {cat:"copas",nm:"Bocalibre",m:["fiesta", "cultural"],d:"Bar en una placita del casco antiguo.",q:"Bocalibre Kotor"},
+  {cat:"sight",nm:"Museo Marítimo de Montenegro",m:["cultural"],kind:"museo",d:"En el palacio barroco Grgurina, en la plaza de la Marina de Boka: la historia marinera de la bahía de Kotor.",q:"Maritime Museum Montenegro Kotor"},
+  {cat:"sight",nm:"Iglesia de San Nicolás (Kotor)",m:["cultural"],kind:"iglesia",d:"La iglesia ortodoxa más importante de Kotor, en la plaza de San Lucas.",q:"St Nicholas Church Kotor"},
+  {cat:"sight",nm:"Iglesia de San Lucas (Kotor)",m:["cultural"],kind:"iglesia",d:"La pequeña iglesia de 1195 de la misma plaza, católica y después ortodoxa.",q:"St Luke Church Kotor"},
+  {cat:"sight",nm:"Museo de los Gatos (Kotor)",m:["cultural", "foto"],kind:"museo",d:"Colección privada de postales, grabados y anuncios antiguos con gatos, la mascota de Kotor.",q:"Cats Museum Kotor"}
+);
+DB.berat.push(
+  {cat:"comida",nm:"Temi (Berat)",m:["gastro"],d:"Cocina albanesa cerca del castillo.",q:"Temi restaurant Berat"},
+  {cat:"comida",nm:"Heaven's Kitchen (Berat)",m:["gastro"],d:"Comida callejera albanesa junto a la mezquita de los Solteros.",q:"Heavens Kitchen Berat"},
+  {cat:"sight",nm:"Museo Iconográfico Onufri",m:["cultural"],kind:"museo",d:"Los iconos de Onufri y su escuela, con su famoso rojo, en la catedral de la Dormición dentro del castillo. Cierra los lunes.",q:"Onufri Iconographic Museum Berat"}
+);
+DB.sarande.push(
+  {cat:"comida",nm:"Mare Nostrum Cuisine",m:["gastro", "romantico"],d:"De los restaurantes que recomienda Fodor's en Sarandë.",q:"Mare Nostrum Saranda"},
+  {cat:"copas",nm:"Wine Bar Kristiano",m:["romantico", "foto"],d:"Bar de vinos en la colina detrás de la ciudad, con la bahía a los pies al atardecer.",q:"Wine Bar Kristiano Saranda"}
+);
+Object.assign(COORDS,{"Seecafé Hallstatt":[47.55636,13.64813],"Café Derbl":[47.56254,13.64934],"Bacht's Polreich":[47.55831,13.64715],"Bräugasthof Hallstatt":[47.56087,13.64804],"Gasthof Zauner":[47.56229,13.64886],"Das Kainz":[47.56305,13.64912],"Museo del Patrimonio Mundial de Hallstatt":[47.56193,13.64897],"CAVE Coffee Speciality":[42.41919,18.77448],"Mon Bistro Cafétéria":[42.42404,18.77152],"La Catedral Pasta Bar":[42.42448,18.77168],"Old Winery Wine Bar":[42.42547,18.7719],"Bocalibre":[42.42566,18.77181],"Museo Marítimo de Montenegro":[42.42504,18.77139],"Iglesia de San Nicolás (Kotor)":[42.42578,18.77088],"Iglesia de San Lucas (Kotor)":[42.42549,18.7712],"Museo de los Gatos (Kotor)":[42.4251,18.77025],"Temi (Berat)":[40.70869,19.94593],"Heaven's Kitchen (Berat)":[40.70458,19.94988],"Museo Iconográfico Onufri":[40.70896,19.94525],"Mare Nostrum Cuisine":[39.87039,20.01476],"Wine Bar Kristiano":[39.87478,20.01744]});
+CLOSED.push([/^museo iconogr[aá]fico onufri$/i,1,"los lunes"]);
+HOURS.unshift([/^museo del patrimonio mundial de hallstatt$/i,"10:00","18:00","15:00"]);
+
+/* ============ GUÍAS HECHAS A MANO: profundidad en Lecce, Rodas, Rovaniemi y Ponta Delgada — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.lecce.push(
+  {cat:"comida",nm:"Osteria da Angiulino",m:["gastro"],d:"Casa de comidas salentina sencilla, siempre llena y muy barata; de las más recomendadas de Lecce.",q:"Osteria da Angiulino Lecce"},
+  {cat:"comida",nm:"Trattoria Le Zie",m:["gastro"],d:"Cocina salentina casera de toda la vida (cucina casareccia).",q:"Trattoria Le Zie Lecce"},
+  {cat:"cena",nm:"Osteria degli Spiriti",m:["gastro", "romantico"],d:"Los clásicos de Salento y algún plato distinto, en un local más elegante.",q:"Osteria degli Spiriti Lecce"},
+  {cat:"cena",nm:"La Cucina di Mamma Elvira",m:["gastro"],d:"El restaurante de la enoteca Mamma Elvira, para una cena salentina más contundente.",q:"Cucina Mamma Elvira Lecce"},
+  {cat:"copas",nm:"Enoteca Mamma Elvira",m:["gastro", "romantico"],d:"Vinoteca con vinos de Puglia por copas, de las favoritas de Lecce.",q:"Enoteca Mamma Elvira Lecce"},
+  {cat:"sight",nm:"Castillo de Carlos V (Lecce)",m:["cultural"],kind:"palacio",d:"La fortaleza del siglo XVI en restauración: patio gratis y salas con visita guiada de unos 50 minutos. Cierra los lunes.",q:"Castello Carlo V Lecce"},
+  {cat:"sight",nm:"Iglesia de Santa Chiara (Lecce)",m:["cultural"],kind:"iglesia",d:"Iglesia del siglo XV rehecha en barroco entre 1687 y 1691, con techos de papel maché del XVIII.",q:"Chiesa Santa Chiara Lecce"}
+);
+DB.rodas.push(
+  {cat:"comida",nm:"To Marouli",m:["gastro"],d:"Taberna escondida detrás de la mezquita de Solimán, con platos del día y precios contenidos.",q:"To Marouli Rhodes"},
+  {cat:"comida",nm:"Koukos (Rodas)",m:["gastro", "foto"],d:"Taberna con azotea sobre las murallas medievales.",q:"Koukos Rhodes"},
+  {cat:"cena",nm:"Nireas (Rodas)",m:["gastro"],d:"Pescado fresco en la ciudad vieja, en Sofokleous.",q:"Nireas Rhodes fish"},
+  {cat:"copas",nm:"Mozaik (Rodas)",m:["fiesta"],d:"Cócteles en la plaza Arionos, de los bares de referencia de la ciudad vieja.",q:"Mozaik Rhodes cocktail"},
+  {cat:"copas",nm:"L'Eternel (Rodas)",m:["romantico", "gastro"],d:"Vinos y cócteles con aire francés, columpios y paredes encaladas.",q:"LEternel Rhodes bar"},
+  {cat:"atardecer",nm:"Acrópolis de Rodas (monte Smith)",m:["foto", "cultural"],kind:"ruinas",d:"Las ruinas del templo de Apolo Pitio y el estadio en el monte Smith, al oeste de la ciudad vieja: 30 minutos de subida o el bus 5, y la puesta de sol sobre el mar.",q:"Acropolis of Rhodes Monte Smith"},
+  {cat:"sight",nm:"Mezquita de Solimán (Rodas)",m:["cultural", "foto"],kind:"monumento",d:"La mezquita rosa de 1522 en lo alto de la calle Sokratous; cerrada a la visita, se ve por fuera.",q:"Suleiman Mosque Rhodes"},
+  {cat:"sight",nm:"Foso de las murallas de Rodas",m:["foto", "relax"],kind:"monumento",d:"El paseo por el foso entre las murallas dobles de la ciudad vieja, entrando por la puerta d'Amboise.",q:"Rhodes moat walls walk"}
+);
+DB.rovaniemi.push(
+  {cat:"copas",nm:"Uitto Pub",m:["fiesta", "gastro"],d:"Pub tranquilo con buenas cervezas, en el centro.",q:"Uitto Pub Rovaniemi"},
+  {cat:"copas",nm:"Lapland Brewery",m:["gastro", "fiesta"],d:"La cervecería artesana de Rovaniemi, con su pub de cerveza recién hecha.",q:"Lapland Brewery Rovaniemi"},
+  {cat:"sight",nm:"Korundi (Museo de Arte de Rovaniemi)",m:["cultural"],kind:"museo",d:"Antiguo almacén de correos de ladrillo rojo con el museo de arte y la sala de la Orquesta de Cámara de Laponia.",q:"Korundi Rovaniemi Art Museum"},
+  {cat:"sight",nm:"Centro cultural de Alvar Aalto (Rovaniemi)",m:["cultural", "foto"],kind:"monumento",d:"El conjunto de ayuntamiento, biblioteca y teatro Lappia que diseñó Alvar Aalto tras la reconstrucción de la ciudad.",q:"Lappia Hall Rovaniemi Aalto"}
+);
+DB.pontadelgada.push(
+  {cat:"comida",nm:"Xurrex",m:["gastro"],d:"Casa de siempre para el bistec a la azoriana con pimenta salgada, ajo y vino blanco.",q:"Xurrex Ponta Delgada"},
+  {cat:"comida",nm:"Petiscaria O Calheta",m:["gastro"],d:"Cocina azoriana moderna en raciones.",q:"O Calheta Ponta Delgada"},
+  {cat:"cena",nm:"Õtaka",m:["gastro", "romantico"],d:"Platos pequeños con una vuelta moderna a la cocina de las islas, buenos cócteles y postres caseros.",q:"Otaka Ponta Delgada"},
+  {cat:"copas",nm:"Ta Gente",m:["fiesta", "gastro"],d:"De moda para tomar algo, tapear o los últimos cócteles; se llena.",q:"Ta Gente Ponta Delgada"},
+  {cat:"atardecer",nm:"À Terra (azotea del hotel Azor)",m:["romantico", "foto"],d:"El bar de la azotea del hotel Azor, frente al puerto, para un cóctel al caer la tarde.",q:"Azor hotel rooftop Ponta Delgada"},
+  {cat:"sight",nm:"Fuerte de São Brás",m:["cultural", "foto"],kind:"monumento",d:"La fortaleza de 1552 al oeste del puerto, todavía de la Marina, con el Museo Militar de las Azores y paseo por las murallas.",q:"Forte Sao Bras Ponta Delgada"},
+  {cat:"sight",nm:"Museo Carlos Machado",m:["cultural"],kind:"museo",d:"El museo más antiguo de las Azores (1876), en el convento de San Andrés: historia natural, etnografía y arte sacro.",q:"Museu Carlos Machado"}
+);
+Object.assign(COORDS,{"Osteria da Angiulino":[40.35631,18.17065],"Trattoria Le Zie":[40.35738,18.17496],"Osteria degli Spiriti":[40.35449,18.17674],"La Cucina di Mamma Elvira":[40.35139,18.1737],"Enoteca Mamma Elvira":[40.35122,18.17366],"Castillo de Carlos V (Lecce)":[40.35238,18.17465],"Iglesia de Santa Chiara (Lecce)":[40.35179,18.17126],"To Marouli":[36.44319,28.22729],"Koukos (Rodas)":[36.45132,28.22023],"Nireas (Rodas)":[36.44228,28.22746],"Mozaik (Rodas)":[36.44288,28.2246],"L'Eternel (Rodas)":[36.44317,28.22779],"Acrópolis de Rodas (monte Smith)":[36.43931,28.21222],"Mezquita de Solimán (Rodas)":[36.44402,28.22421],"Foso de las murallas de Rodas":[36.44596,28.22276],"Uitto Pub":[66.50185,25.73188],"Lapland Brewery":[66.49181,25.67429],"Korundi (Museo de Arte de Rovaniemi)":[66.50101,25.71823],"Centro cultural de Alvar Aalto (Rovaniemi)":[66.49705,25.72052],"Xurrex":[37.73934,-25.66895],"Petiscaria O Calheta":[37.74202,-25.6571],"Õtaka":[37.74045,-25.66844],"Ta Gente":[37.7409,-25.66785],"À Terra (azotea del hotel Azor)":[37.73764,-25.67556],"Fuerte de São Brás":[37.73622,-25.67228],"Museo Carlos Machado":[37.7432,-25.66771]});
+CLOSED.push([/^castillo de carlos v \(lecce\)$/i,1,"los lunes"]);
+HOURS.unshift([/^castillo de carlos v \(lecce\)$/i,"10:00","20:00","20:00"]);
+
+/* ============ GUÍAS HECHAS A MANO: profundidad en Mostar, San Marino, Pafos, Lárnaca y Pula — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.mostar.push(
+  {cat:"desayuno",nm:"Caffe Bar La Dolce Vita (Mostar)",m:["gastro"],d:"Para el primer café del día en el casco viejo.",q:"La Dolce Vita Mostar"},
+  {cat:"copas",nm:"Hemingway Bar (Mostar)",m:["fiesta"],d:"Cócteles en el centro; de lo más recomendado de Mostar para tomar algo.",q:"Hemingway Bar Mostar"}
+);
+DB.sanmarino.push(
+  {cat:"desayuno",nm:"Caffè Titano",m:["gastro"],d:"Café del centro, junto al hotel Titano, con bollería y bocadillos de huevo y terraza para ver pasar la gente.",q:"Caffe Titano San Marino"},
+  {cat:"comida",nm:"Ristorante Hotel Cesare",m:["gastro"],d:"La osteria más conocida de San Marino, donde comen también los de aquí.",q:"Hotel Cesare San Marino ristorante"},
+  {cat:"cena",nm:"La Fratta (San Marino)",m:["gastro", "romantico"],d:"En el centro histórico, con vistas al interior y atardeceres sobre los Apeninos.",q:"La Fratta San Marino"}
+);
+DB.pafos.push(
+  {cat:"desayuno",nm:"Omikron Brunch",m:["gastro", "relax"],d:"Desayunos y brunch, de los más populares de Pafos.",q:"Omikron Brunch Paphos"},
+  {cat:"copas",nm:"Bariz (Pafos)",m:["fiesta", "relax"],d:"El café-bar más antiguo de Pafos, en la ciudad vieja: café de día y cócteles de noche.",q:"Bariz Paphos"},
+  {cat:"copas",nm:"Rum and Jam",m:["fiesta", "gastro"],d:"Bar de cócteles con buena comida en la ciudad vieja renovada.",q:"Rum and Jam Paphos"}
+);
+DB.larnaca.push(
+  {cat:"desayuno",nm:"Lazaris Bakery Bar",m:["gastro"],d:"Pequeña panadería junto a la iglesia de San Lázaro, para la bollería del desayuno.",q:"Lazaris Bakery Larnaca"},
+  {cat:"desayuno",nm:"Fort Cafe Bar",m:["gastro", "relax"],d:"Detrás del fuerte, frente al mar: desayuno o brunch.",q:"Fort Cafe Bar Larnaca"},
+  {cat:"comida",nm:"Militzis",m:["gastro"],d:"Taberna chipriota de siempre, en la ciudad desde 1984.",q:"Militzis Larnaca"},
+  {cat:"comida",nm:"Psarolimano (Lárnaca)",m:["gastro"],d:"Pescado fresco al final del paseo marítimo.",q:"Psarolimano Larnaca"},
+  {cat:"copas",nm:"Alchemies (Lárnaca)",m:["fiesta"],d:"Bar de cócteles en la calle Ermou.",q:"Alchemies Larnaca"}
+);
+DB.pula.push(
+  {cat:"desayuno",nm:"Caffe Bar Uliks",m:["gastro", "cultural"],d:"Junto al arco de los Sergios, con la estatua de bronce de James Joyce, que vivió en Pula.",q:"Caffe Uliks Pula Joyce"},
+  {cat:"desayuno",nm:"Cvajner",m:["gastro", "cultural"],d:"Café-galería en un antiguo banco del Foro, con terraza junto al ayuntamiento y el templo de Augusto.",q:"Cvajner Pula"},
+  {cat:"copas",nm:"P14 (Pula)",m:["fiesta"],d:"Bar de barra en forma de serpiente, setas y un globo terráqueo iluminado.",q:"P14 bar Pula"},
+  {cat:"sight",nm:"Zerostrasse",m:["cultural", "aventura"],kind:"museo",d:"Los túneles de la Primera Guerra Mundial bajo el centro, que servían de refugio; hoy con exposiciones.",q:"Zerostrasse Pula"}
+);
+Object.assign(COORDS,{"Caffe Bar La Dolce Vita (Mostar)":[43.33748,17.81098],"Hemingway Bar (Mostar)":[43.3441,17.80069],"Caffè Titano":[43.93607,12.44672],"Ristorante Hotel Cesare":[43.93488,12.44848],"La Fratta (San Marino)":[43.93518,12.44832],"Omikron Brunch":[34.77309,32.42514],"Bariz (Pafos)":[34.77464,32.42197],"Rum and Jam":[34.77818,32.41988],"Lazaris Bakery Bar":[34.91195,33.63451],"Fort Cafe Bar":[34.90999,33.63731],"Militzis":[34.90798,33.63765],"Psarolimano (Lárnaca)":[34.89893,33.63857],"Alchemies (Lárnaca)":[34.91417,33.63429],"Caffe Bar Uliks":[44.86832,13.8468],"Cvajner":[44.87008,13.84243],"P14 (Pula)":[44.87023,13.84553],"Zerostrasse":[44.87042,13.84633]});
+
+
+/* ============ GUÍAS HECHAS A MANO: profundidad en Budva, Ohrid, Andorra la Vella, Vaduz y Annecy — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.budva.push(
+  {cat:"desayuno",nm:"Noi Bakery & Coffee",m:["gastro"],d:"Panadería artesana de masa madre en Dositijeva.",q:"Noi Bakery Budva"},
+  {cat:"comida",nm:"Astoria (Budva)",m:["gastro", "romantico"],d:"Dentro de las murallas, con terraza sobre la playa Richardova Glava.",q:"Astoria Budva restaurant"},
+  {cat:"atardecer",nm:"Playa Richardova Glava",m:["relax", "foto"],kind:"playa",d:"La cala pegada a las murallas de la ciudad vieja, con el sol cayendo sobre el mar.",q:"Richardova Glava Budva"}
+);
+DB.ohrid.push(
+  {cat:"desayuno",nm:"Kadmo Lounge Bar",m:["gastro", "relax"],d:"Café a la orilla del lago con embarcadero; rollos de canela y buen café por la mañana, cócteles de noche.",q:"Kadmo Ohrid"},
+  {cat:"desayuno",nm:"Dolna Porta",m:["gastro", "romantico"],d:"Desayuno con vistas en el casco antiguo; de noche, cócteles. Algo caro.",q:"Dolna Porta Ohrid"},
+  {cat:"comida",nm:"Restaurante Kajche",m:["gastro"],d:"Trucha del lago de Ohrid a la parrilla, junto al agua.",q:"Kajche Ohrid"},
+  {cat:"copas",nm:"Liquid Cafe (Ohrid)",m:["fiesta", "relax"],d:"El bar más elegante de la orilla del lago: tranquilo de día y animado por la noche.",q:"Liquid Cafe Ohrid"},
+  {cat:"atardecer",nm:"Dalga (Ohrid)",m:["romantico", "foto"],d:"Terraza a la orilla del lago para ver caer el sol.",q:"Dalga Ohrid"}
+);
+DB.andorralavella.push(
+  {cat:"copas",nm:"El Rana Bar Cocktail",m:["fiesta"],d:"Cócteles con mucho cuidado, con clientela fija de Andorra.",q:"El Rana Andorra la Vella"},
+  {cat:"copas",nm:"Bacco Wine Bar",m:["gastro", "romantico"],d:"Bar de vinos del centro.",q:"Bacco Wine Bar Andorra"}
+);
+DB.vaduz.push(
+  {cat:"copas",nm:"Esquire Bar & Bistro",m:["fiesta", "relax"],d:"En un patio pequeño detrás del Kunstmuseum; en verano, terraza de cócteles.",q:"Esquire Bar Vaduz"},
+  {cat:"copas",nm:"Zwei Bar",m:["fiesta"],d:"Bar del centro de Vaduz con eventos todo el año.",q:"Zwei Bar Vaduz"},
+  {cat:"sight",nm:"Bodega del Príncipe de Liechtenstein (Hofkellerei)",m:["gastro", "cultural"],kind:"monumento",d:"La bodega del príncipe en Vaduz, entre viñedos bajo el castillo: pinot noir y chardonnay. Visitas con cita.",q:"Hofkellerei Vaduz"}
+);
+DB.annecy.push(
+  {cat:"desayuno",nm:"Les Baigneurs Café",m:["gastro", "relax"],d:"A dos pasos del casco antiguo pero sin el gentío: café que cambia cada mes y desayunos de 4,50 a 10 €.",q:"Les Baigneurs Annecy"},
+  {cat:"desayuno",nm:"Boulangerie Aristide",m:["gastro"],d:"Panadería seleccionada por Gault&Millau.",q:"Boulangerie Aristide Annecy"},
+  {cat:"comida",nm:"Café Brunet",m:["gastro", "cultural"],d:"Bistró histórico de más de un siglo.",q:"Cafe Brunet Annecy"},
+  {cat:"copas",nm:"Le Vénitien",m:["fiesta", "relax"],d:"Bar con terraza a la sombra junto al canal del Thiou.",q:"Le Venitien Annecy"}
+);
+Object.assign(COORDS,{"Noi Bakery & Coffee":[42.28733,18.83618],"Astoria (Budva)":[42.27826,18.8367],"Playa Richardova Glava":[42.27785,18.83657],"Kadmo Lounge Bar":[41.11195,20.79677],"Dolna Porta":[41.11205,20.79765],"Restaurante Kajche":[41.11167,20.79461],"Liquid Cafe (Ohrid)":[41.11205,20.79651],"Dalga (Ohrid)":[41.11182,20.79703],"El Rana Bar Cocktail":[42.50663,1.5319],"Bacco Wine Bar":[42.50694,1.52125],"Esquire Bar & Bistro":[47.13912,9.52188],"Zwei Bar":[47.13923,9.52176],"Bodega del Príncipe de Liechtenstein (Hofkellerei)":[47.14502,9.51664],"Les Baigneurs Café":[45.89949,6.12343],"Boulangerie Aristide":[45.89886,6.12191],"Café Brunet":[45.91997,6.14233],"Le Vénitien":[45.89965,6.12438]});
+
+
+/* ============ GUÍAS HECHAS A MANO: profundidad en Cork, Róterdam, Utrecht, Mónaco y Corfú — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.cork.push(
+  {cat:"comida",nm:"Washington Street (Cork)",m:["gastro"],d:"Reconocido desde hace años como de los mejores restaurantes del centro de Cork.",q:"Washington Street restaurant Cork"},
+  {cat:"cena",nm:"Perrotts Garden Bistro",m:["gastro", "romantico"],lux:true,d:"El bistró del hotel Hayfield Manor: algo caro, pero merece la pena.",q:"Perrotts Garden Bistro Cork"},
+  {cat:"copas",nm:"Mutton Lane Inn",m:["fiesta", "cultural"],d:"De los pubs más antiguos de la ciudad, en un callejón junto a Patrick Street, a la luz de las velas.",q:"Mutton Lane Inn Cork"},
+  {cat:"copas",nm:"Sober Lane",m:["fiesta", "gastro"],d:"Pub con comida y música en directo.",q:"Sober Lane Cork"}
+);
+DB.roterdam.push(
+  {cat:"comida",nm:"Fenix Food Factory",m:["gastro"],kind:"mercado",d:"Un gran almacén portuario en Katendrecht con productores locales, comida callejera y la cervecería Kaapse.",q:"Fenix Food Factory Rotterdam"},
+  {cat:"comida",nm:"Eetcafé 't Meisje",m:["gastro"],d:"Eetcafé acogedor y barato en Katendrecht, cerca de Fenix.",q:"Eetcafe t Meisje Rotterdam"},
+  {cat:"cena",nm:"Bazar (Róterdam)",m:["gastro", "fiesta"],d:"Restaurante de cocina de Oriente Medio, colorido y animado, en Witte de Withstraat.",q:"Bazar Rotterdam"},
+  {cat:"cena",nm:"Asian Glories",m:["gastro"],d:"El mejor cantonés de Róterdam según Fodor's.",q:"Asian Glories Rotterdam"},
+  {cat:"atardecer",nm:"Katendrecht al atardecer",m:["foto", "relax"],kind:"barrio",d:"El antiguo barrio portuario frente a los rascacielos de Kop van Zuid, con terrazas al agua.",q:"Katendrecht Rotterdam"}
+);
+DB.utrecht.push(
+  {cat:"desayuno",nm:"Café Elize",m:["gastro"],d:"Desayunos en Mariaplaats; la bandeja de desayuno, para quien llegue con hambre.",q:"Cafe Elize Utrecht"},
+  {cat:"desayuno",nm:"Keek (Oudegracht)",m:["gastro"],d:"Panadería de masa madre y bollería ecológica junto al canal.",q:"Keek bakery Utrecht"},
+  {cat:"comida",nm:"Nonna Rosa (Utrecht)",m:["gastro"],d:"Schiacciata toscana (focaccia de masa madre) recién hecha cada día, junto al canal.",q:"Nonna Rosa Utrecht"},
+  {cat:"comida",nm:"Jozef (Utrecht)",m:["gastro"],d:"Abierto desde temprano hasta tarde: desayuno, comida, cena y algo de picar.",q:"Jozef Utrecht"}
+);
+DB.monaco.push(
+  {cat:"comida",nm:"Mercado de la Condamine",m:["gastro"],kind:"mercado",d:"El mercado de la plaza de Armas y, bajo sus arcos, el patio de comidas a buen precio: pasta fresca en Maison des Pâtes y socca en Chez Roger.",q:"Marche de la Condamine Monaco"}
+);
+DB.corfu.push(
+  {cat:"comida",nm:"Elia (Corfú)",m:["gastro"],d:"Taberna familiar sencilla donde comen corfiotas y visitantes.",q:"Elia taverna Corfu"},
+  {cat:"cena",nm:"Salto (Corfú)",m:["gastro", "romantico"],d:"En la zona de Spilia, con vistas al puerto deportivo, cocina griega y vino local.",q:"Salto Corfu"}
+);
+Object.assign(COORDS,{"Washington Street (Cork)":[51.89767,-8.4778],"Perrotts Garden Bistro":[51.89098,-8.49011],"Mutton Lane Inn":[51.89803,-8.47395],"Sober Lane":[51.8953,-8.47522],"Fenix Food Factory":[51.9014,4.4893],"Eetcafé 't Meisje":[51.90029,4.48482],"Bazar (Róterdam)":[51.91593,4.47885],"Asian Glories":[51.92204,4.48256],"Katendrecht al atardecer":[51.90078,4.48122],"Café Elize":[52.08911,5.11804],"Keek (Oudegracht)":[52.08459,5.12316],"Nonna Rosa (Utrecht)":[52.08895,5.12153],"Jozef (Utrecht)":[52.0895,5.11822],"Mercado de la Condamine":[43.73263,7.41953],"Elia (Corfú)":[39.62377,19.92042],"Salto (Corfú)":[39.62655,19.92064]});
+
+
+/* ============ GUÍAS HECHAS A MANO: profundidad en Bled, Malmö, Coímbra, Évora y Chisináu — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.bled.push(
+  {cat:"comida",nm:"Restaurante del castillo de Bled",m:["gastro", "romantico"],lux:true,d:"Comer en el castillo incluye la entrada; platos principales de 20 a 30 € con el lago a los pies.",q:"Bled Castle restaurant"},
+  {cat:"cena",nm:"Restavracija Berc",m:["gastro", "romantico"],lux:true,d:"De los restaurantes más asentados y respetados de Bled.",q:"Restavracija Berc Bled"},
+  {cat:"cena",nm:"Gostilna Murka",m:["gastro"],d:"Gostilna de siempre con cocina tradicional eslovena.",q:"Gostilna Murka Bled"},
+  {cat:"copas",nm:"Art Cafe Bar (Bled)",m:["fiesta", "relax"],d:"Café-bar de los favoritos de Bled.",q:"Art Cafe Bled"},
+  {cat:"copas",nm:"Pub Bled Troha",m:["fiesta"],d:"El pub de Bled para una cerveza.",q:"Pub Troha Bled"}
+);
+DB.malmo.push(
+  {cat:"comida",nm:"Saltimporten Canteen",m:["gastro"],d:"Comida nórdica en el muelle, en un antiguo almacén de sal (Bib Gourmand).",q:"Saltimporten Canteen Malmo"},
+  {cat:"comida",nm:"Malmö Saluhall",m:["gastro"],kind:"mercado",d:"El mercado gastronómico para comer tarde o cenar pronto (cierra temprano), con la pasta fresca de Papi.",q:"Malmo Saluhall"},
+  {cat:"comida",nm:"Ruths (Malmö)",m:["gastro"],d:"Bistró con Bib Gourmand: desayuno, comida y cena de cocina europea moderna.",q:"Ruths Malmo"},
+  {cat:"copas",nm:"Julie (Malmö)",m:["gastro", "romantico"],d:"De los bares de vinos con más éxito de Malmö.",q:"Julie wine bar Malmo"}
+);
+DB.coimbra.push(
+  {cat:"desayuno",nm:"Pastelaria Universidade",m:["gastro"],d:"Junto a la entrada de la universidad: bollería y menú de mediodía a buen precio.",q:"Pastelaria Universidade Coimbra"},
+  {cat:"desayuno",nm:"Café Santa Cruz",m:["gastro", "cultural"],d:"Café histórico en una antigua iglesia junto al monasterio de Santa Cruz; por la noche, fado de Coímbra.",q:"Cafe Santa Cruz Coimbra"},
+  {cat:"comida",nm:"Museo Machado de Castro (cafetería)",m:["gastro", "cultural"],d:"Bufé de mediodía con vistas a la Sé Velha; cierra los lunes.",q:"Museu Machado de Castro Coimbra"}
+);
+DB.evora.push(
+  {cat:"desayuno",nm:"Pastelaria Conventual Pão de Rala",m:["gastro"],d:"Dulces de convento hechos con las recetas antiguas de las monjas, en una de las calles más estrechas.",q:"Pao de Rala Evora"},
+  {cat:"desayuno",nm:"Pastelaria Violeta",m:["gastro"],d:"Otra casa de dulces conventuales de Évora.",q:"Pastelaria Violeta Evora"}
+);
+DB.chisinau.push(
+  {cat:"desayuno",nm:"Crosta",m:["gastro"],d:"Panadería artesana para desayunar con pan recién hecho.",q:"Crosta Chisinau"},
+  {cat:"desayuno",nm:"Keks (Chisináu)",m:["gastro"],d:"Gofres y dulces para un desayuno en familia.",q:"Keks Chisinau"},
+  {cat:"cena",nm:"Madam Wong",m:["gastro"],d:"La mejor cocina asiática de Chisináu, según la gente de aquí.",q:"Madam Wong Chisinau"}
+);
+Object.assign(COORDS,{"Restaurante del castillo de Bled":[46.3697,14.10052],"Restavracija Berc":[46.36451,14.10899],"Gostilna Murka":[46.37168,14.10476],"Art Cafe Bar (Bled)":[46.37026,14.10686],"Pub Bled Troha":[46.36639,14.1083],"Saltimporten Canteen":[55.61642,12.99599],"Malmö Saluhall":[55.60786,12.99097],"Ruths (Malmö)":[55.60616,12.99769],"Julie (Malmö)":[55.60456,12.99637],"Pastelaria Universidade":[40.208,-8.42159],"Café Santa Cruz":[40.2108,-8.4288],"Museo Machado de Castro (cafetería)":[40.20924,-8.42508],"Pastelaria Conventual Pão de Rala":[38.56849,-7.90522],"Pastelaria Violeta":[38.57343,-7.91186],"Crosta":[47.05059,28.86419],"Keks (Chisináu)":[47.01628,28.84726],"Madam Wong":[47.02678,28.83865]});
+CLOSED.push([/^museo machado de castro \(cafeter[ií]a\)$/i,1,"los lunes"]);
+
+/* ============ GUÍAS HECHAS A MANO: profundidad en Minsk, Mykonos, Biarritz, Heidelberg y Zermatt — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.minsk.push(
+  {cat:"comida",nm:"Lido (Minsk)",m:["gastro"],d:"Bufé de cocina bielorrusa, mucha variedad y barato.",q:"Lido Minsk"},
+  {cat:"comida",nm:"Kuhmistr",m:["gastro", "cultural"],d:"Buen sitio para conocer la cocina bielorrusa.",q:"Kuhmistr Minsk"},
+  {cat:"copas",nm:"Gambrinus (Minsk)",m:["fiesta", "gastro"],d:"Cervezas artesanas bielorrusas en una calle peatonal de bares del centro.",q:"Gambrinus Minsk"}
+);
+DB.mykonos.push(
+  {cat:"desayuno",nm:"Cosmo Café (Mykonos)",m:["gastro", "relax"],d:"Café familiar de la Chora para desayunar o picar algo a mediodía.",q:"Cosmo Cafe Mykonos"},
+  {cat:"desayuno",nm:"Vegera (Mykonos)",m:["gastro"],d:"Café-restaurante de desayunos y brunch en el pueblo.",q:"Vegera Mykonos"},
+  {cat:"cena",nm:"Katerina's (Little Venice)",m:["gastro", "romantico"],d:"Restaurante y bar de cócteles en las casas de Little Venice; reserva para el atardecer.",q:"Katerinas Mykonos Little Venice"}
+);
+DB.biarritz.push(
+  {cat:"comida",nm:"La Belloteka",m:["gastro"],d:"Pequeño y acogedor, en plena zona de Les Halles.",q:"La Belloteka Biarritz"},
+  {cat:"comida",nm:"Café du Commerce (Biarritz)",m:["gastro"],d:"En la calle de Les Halles: desayunos por la mañana y cocina francesa e internacional; de 8 a 1.",q:"Cafe du Commerce Biarritz"},
+  {cat:"desayuno",nm:"Miremont",m:["gastro", "romantico"],d:"Salón de té de 1872 con vistas al mar, para desayunar o merendar.",q:"Miremont Biarritz"}
+);
+DB.heidelberg.push(
+  {cat:"comida",nm:"Zum Roten Ochsen",m:["gastro", "cultural"],d:"La taberna de estudiantes desde 1703, de la misma familia seis generaciones; cocina suaba y del Palatinado.",q:"Zum Roten Ochsen Heidelberg"},
+  {cat:"comida",nm:"Vetter's Alt Heidelberger Brauhaus",m:["gastro", "fiesta"],d:"Cervecería con cerveza propia y cocina alemana contundente en Steingasse.",q:"Vetter Brauhaus Heidelberg"},
+  {cat:"cena",nm:"Wirtshaus zum Spreisel",m:["gastro"],d:"Taberna del casco antiguo que da de comer desde hace siglos.",q:"Wirtshaus zum Spreisel Heidelberg"},
+  {cat:"copas",nm:"Zum Seppl",m:["fiesta", "cultural"],d:"De los bares de estudiantes más antiguos, con gente de aquí.",q:"Zum Seppl Heidelberg"}
+);
+DB.zermatt.push(
+  {cat:"desayuno",nm:"L'Atelier Grandsire",m:["gastro"],d:"Pastelería francesa: cruasanes y desayunos.",q:"Atelier Grandsire Zermatt"},
+  {cat:"desayuno",nm:"Bäckerei Fuchs",m:["gastro"],d:"Panadería con bistró en Getwingstrasse: platos sencillos y tartas.",q:"Baeckerei Fuchs Zermatt"},
+  {cat:"comida",nm:"Brasserie Uno",m:["gastro"],d:"Gourmet informal con cocina abierta.",q:"Brasserie Uno Zermatt"},
+  {cat:"cena",nm:"Ferdinand by Cervo",m:["gastro", "romantico"],d:"La fondue clásica, junto al funicular del Sunnegga.",q:"Ferdinand Cervo Zermatt"},
+  {cat:"atardecer",nm:"Hennu Stall",m:["fiesta", "foto"],d:"Bar de après-ski en la pista, con cerveza y vistas.",q:"Hennu Stall Zermatt"}
+);
+Object.assign(COORDS,{"Lido (Minsk)":[53.90196,27.54962],"Kuhmistr":[53.90145,27.56552],"Gambrinus (Minsk)":[53.90385,27.5557],"Cosmo Café (Mykonos)":[37.44293,25.32788],"Vegera (Mykonos)":[37.44738,25.32709],"Katerina's (Little Venice)":[37.44674,25.32578],"La Belloteka":[43.48063,-1.56248],"Café du Commerce (Biarritz)":[43.4814,-1.56295],"Miremont":[43.48256,-1.56156],"Zum Roten Ochsen":[49.41281,8.71339],"Vetter's Alt Heidelberger Brauhaus":[49.41272,8.70967],"Wirtshaus zum Spreisel":[49.41309,8.70914],"Zum Seppl":[49.41276,8.71318],"L'Atelier Grandsire":[46.02253,7.75077],"Bäckerei Fuchs":[46.02244,7.7507],"Brasserie Uno":[46.01915,7.7475],"Ferdinand by Cervo":[46.02194,7.7543],"Hennu Stall":[46.00867,7.73746]});
+
+
+/* ============ GUÍAS HECHAS A MANO: profundidad en La Haya, Tesalónica, Český Krumlov, Karlovy Vary y Gotemburgo — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.lahaya.push(
+  {cat:"comida",nm:"Bodega de Posthoorn",m:["gastro"],d:"Clásico del centro, en el Lange Voorhout.",q:"Bodega de Posthoorn Den Haag"},
+  {cat:"desayuno",nm:"Pompernikkel",m:["gastro"],d:"Panadería artesana en el Regentessekwartier: café y bollería para la mañana.",q:"Pompernikkel Den Haag"},
+  {cat:"desayuno",nm:"Papan (La Haya)",m:["gastro", "relax"],d:"En el puerto de Scheveningen: buen café, sándwiches de queso a la plancha y hamburguesas de desayuno; amplio y tranquilo.",q:"Papan Den Haag"}
+);
+DB.tesalonica.push(
+  {cat:"comida",nm:"ERGON Agora",m:["gastro"],d:"Mercado y restaurante de producto griego, también para un desayuno moderno.",q:"Ergon Agora Thessaloniki"}
+);
+DB.ceskykrumlov.push(
+  {cat:"desayuno",nm:"Café Kolektiv",m:["gastro"],d:"Desayunos de 8 a 12.",q:"Cafe Kolektiv Cesky Krumlov"},
+  {cat:"desayuno",nm:"Kavárna Linecká",m:["gastro"],d:"Platos de desayuno y café de especialidad, de 9 a 12.",q:"Kavarna Linecka Cesky Krumlov"},
+  {cat:"comida",nm:"Krčma U Dwau Maryí",m:["gastro", "cultural"],d:"Taberna a la orilla del Moldava con cocina de aire medieval.",q:"Krcma U Dwau Maryi"},
+  {cat:"cena",nm:"Cikánská jizba",m:["gastro", "fiesta"],d:"Taberna pequeña de cocina checa y gitana.",q:"Cikanska jizba Cesky Krumlov"},
+  {cat:"cena",nm:"Krčma Barbakán",m:["gastro", "romantico"],d:"Taberna en la torre de la antigua muralla, con terraza sobre el río.",q:"Krcma Barbakan Cesky Krumlov"}
+);
+DB.karlovyvary.push(
+  {cat:"comida",nm:"Tusculum (Karlovy Vary)",m:["gastro"],d:"La mejor opción para comer o cenar según Lonely Planet, con producto local.",q:"Tusculum Karlovy Vary"},
+  {cat:"cena",nm:"Restaurace Promenáda",m:["gastro", "romantico"],lux:true,d:"El restaurante del hotel Promenáda, en listas de lo mejor de Chequia.",q:"Restaurace Promenada Karlovy Vary"},
+  {cat:"cena",nm:"Le Marché (Karlovy Vary)",m:["gastro"],d:"De los favoritos de la ciudad para cenar.",q:"Le Marche Karlovy Vary"}
+);
+DB.gotemburgo.push(
+  {cat:"comida",nm:"Feskekôrka",m:["gastro", "cultural"],kind:"mercado",d:"La «iglesia del pescado», reabierta en 2024: puestos, tres restaurantes, bar y barra de ostras.",q:"Feskekorka Goteborg"},
+  {cat:"desayuno",nm:"Heurlins",m:["gastro"],d:"Café y pastelería para la fika.",q:"Heurlins Goteborg"}
+);
+Object.assign(COORDS,{"Bodega de Posthoorn":[52.08218,4.31328],"Pompernikkel":[52.07763,4.27787],"Papan (La Haya)":[52.10147,4.26915],"ERGON Agora":[40.63188,22.94739],"Café Kolektiv":[48.8119,14.31658],"Kavárna Linecká":[48.80886,14.31663],"Krčma U Dwau Maryí":[48.81143,14.31574],"Cikánská jizba":[48.81156,14.31457],"Krčma Barbakán":[48.81033,14.31848],"Tusculum (Karlovy Vary)":[50.22532,12.87718],"Restaurace Promenáda":[50.223,12.88254],"Le Marché (Karlovy Vary)":[50.21818,12.88362],"Feskekôrka":[57.701,11.9578],"Heurlins":[57.70181,11.95398]});
+
+
+/* ============ GUÍAS HECHAS A MANO: huecos de mesa en París, Londres y Viena — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.paris.push(
+  {cat:"desayuno",nm:"Le Petit Cler",m:["gastro"],d:"Café de la calle peatonal del mercado de rue Cler, cerca de la Torre Eiffel: tostas, ensaladas y quesos; de 8 a 1.",q:"Le Petit Cler Paris"},
+  {cat:"desayuno",nm:"Café Constant",m:["gastro"],d:"Bistró sin reservas de Christian Constant en la rue Saint-Dominique; abre a las 8.",q:"Cafe Constant Paris"},
+  {cat:"comida",nm:"Le Sens Unique",m:["gastro"],d:"Bistró casero y sin pretensiones junto a los Campos Elíseos; mejor con reserva.",q:"Le Sens Unique Paris"},
+  {cat:"cena",nm:"Polidor",m:["gastro", "cultural"],d:"Bistró de 1845 conservado tal cual: sopa de cebolla, caracoles y parmentier de pato, a buen precio.",q:"Polidor Paris"},
+  {cat:"cena",nm:"Bouillon Racine",m:["gastro", "romantico"],d:"Cocina francesa tradicional en un comedor modernista de 1906; de 19,50 a 39 €.",q:"Bouillon Racine Paris"},
+  {cat:"comida",nm:"Le Comptoir du Relais",m:["gastro"],d:"Bistró de Odéon: a mediodía, carta de brasserie; entre semana por la noche, menú cerrado.",q:"Le Comptoir du Relais Paris"}
+);
+DB.londres.push(
+  {cat:"comida",nm:"Master Wei",m:["gastro"],d:"Fideos estirados a mano y dumplings, rápido y bueno, a dos pasos del British Museum.",q:"Master Wei London"},
+  {cat:"comida",nm:"The Fryer's Delight",m:["gastro"],d:"De los fish and chips más celebrados del centro de Londres, en Holborn.",q:"Fryers Delight London"},
+  {cat:"desayuno",nm:"Lantana (Fitzrovia)",m:["gastro"],d:"Café australiano de Charlotte Place: muy buena comida y buen café.",q:"Lantana Cafe Fitzrovia"},
+  {cat:"desayuno",nm:"Iris & June",m:["gastro"],d:"Café con buena comida cerca de Westminster, lejos de las trampas para turistas.",q:"Iris and June Victoria"}
+);
+DB.viena.push(
+  {cat:"desayuno",nm:"Schlosscafé (Parkhotel Schönbrunn)",m:["gastro"],d:"El desayuno austriaco del Parkhotel, frente al palacio.",q:"Parkhotel Schonbrunn"},
+  {cat:"comida",nm:"Café Gloriette",m:["gastro", "romantico", "foto"],d:"En lo alto del jardín, dentro de la Gloriette, con todo Schönbrunn a los pies; horario según la temporada.",q:"Cafe Gloriette Schonbrunn"}
+);
+Object.assign(COORDS,{"Le Petit Cler":[48.85743,2.30617],"Café Constant":[48.85813,2.32266],"Le Sens Unique":[48.87151,2.30643],"Polidor":[48.84982,2.34013],"Bouillon Racine":[48.85016,2.34202],"Le Comptoir du Relais":[48.85196,2.33883],"Master Wei":[51.52119,-0.1226],"The Fryer's Delight":[51.52037,-0.11732],"Lantana (Fitzrovia)":[51.51895,-0.136],"Iris & June":[51.49678,-0.13602],"Schlosscafé (Parkhotel Schönbrunn)":[48.18666,16.30226],"Café Gloriette":[48.17827,16.30858]});
+CLOSED.push([/^regency caf[eé]$/i,0,"los domingos"]);
+
+/* ============ GUÍAS HECHAS A MANO: huecos de mesa en Roma, Madrid, Berlín, Praga y Lisboa — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.roma.push(
+  {cat:"desayuno",nm:"Bar La Licata",m:["gastro"],d:"Bar de barrio en Monti, con gente de aquí y el Coliseo a la vista; tiene cruasanes veganos.",q:"Bar La Licata Roma"},
+  {cat:"desayuno",nm:"Pergamino Caffè",m:["gastro"],d:"El mejor café del barrio de los Museos Vaticanos, en Piazza del Risorgimento.",q:"Pergamino Caffe Roma"},
+  {cat:"desayuno",nm:"Sciascia Caffè 1919",m:["gastro", "cultural"],d:"Café histórico de Prati, con uno de los mejores espressos de Roma y cornetto de crema; mejor temprano.",q:"Sciascia Caffe 1919 Roma"}
+);
+DB.madrid.push(
+  {cat:"comida",nm:"Petit Lunch by Arzábal",m:["gastro", "cultural"],d:"La cafetería del propio Reina Sofía: platos informales y precio bajo.",q:"Arzabal Reina Sofia"},
+  {cat:"comida",nm:"Chez Madrid",m:["gastro"],d:"Bistró a espaldas del Reina Sofía, para comer o cenar.",q:"Chez Madrid Atocha"},
+  {cat:"desayuno",nm:"Económico Lavapiés",m:["gastro"],d:"Cafetería de barrio de las de siempre, con terraza; abre a las 8.",q:"Economico Lavapies Madrid"},
+  {cat:"desayuno",nm:"Nomade Café (Lavapiés)",m:["gastro", "relax"],d:"Desayunos y brunch: huevos rotos y tostadas, buen ambiente.",q:"Nomade Cafe Lavapies"}
+);
+DB.berlin.push(
+  {cat:"comida",nm:"Café del Bode-Museum",m:["gastro", "cultural"],d:"En la misma Isla de los Museos; se puede entrar sin visitar el museo. De martes a domingo, de 10 a 18.",q:"Bode Museum cafe Berlin"},
+  {cat:"desayuno",nm:"19 Grams (Chausseestraße)",m:["gastro"],d:"Café de tres plantas cerca del Museo de Historia Natural y de Friedrichstraße.",q:"19 Grams Chausseestrasse Berlin"}
+);
+DB.praga.push(
+  {cat:"desayuno",nm:"Bystro Café (Vyšehrad)",m:["gastro", "relax"],d:"Dentro del recinto de Vyšehrad: desayuno, sopa, comida ligera o tarta casera; todos los días de 10 a 21:30.",q:"Bystro cafe Vysehrad"},
+  {cat:"comida",nm:"U Kroka",m:["gastro"],d:"Taberna familiar bajo las murallas de Vyšehrad: cocina checa contundente y cerveza recién tirada; de 11 a 23.",q:"U Kroka Praha"},
+  {cat:"comida",nm:"Hospůdka Na Hradbách",m:["gastro", "relax"],d:"Taberna metida en las propias murallas de Vyšehrad.",q:"Hospudka Na Hradbach Vysehrad"}
+);
+DB.lisboa.push(
+  {cat:"comida",nm:"Cantina LX",m:["gastro"],d:"Años asando pollos en la LX Factory; de las opciones más recomendadas para comer allí.",q:"Cantina LX Lisboa"},
+  {cat:"comida",nm:"A Praça (LX Factory)",m:["gastro"],d:"Restaurante portugués de petiscos clásicos y originales.",q:"A Praca LX Factory"}
+);
+Object.assign(COORDS,{"Bar La Licata":[41.89464,12.49088],"Pergamino Caffè":[41.90608,12.45776],"Sciascia Caffè 1919":[41.9098,12.46198],"Petit Lunch by Arzábal":[40.40805,-3.69442],"Chez Madrid":[40.41005,-3.69612],"Económico Lavapiés":[40.40836,-3.69955],"Nomade Café (Lavapiés)":[40.4107,-3.69937],"Café del Bode-Museum":[52.52165,13.395],"19 Grams (Chausseestraße)":[52.53313,13.38019],"Bystro Café (Vyšehrad)":[50.06411,14.42109],"U Kroka":[50.06658,14.41785],"Hospůdka Na Hradbách":[50.06365,14.42261],"Cantina LX":[38.70325,-9.17881],"A Praça (LX Factory)":[38.70302,-9.17885]});
+CLOSED.push([/^caf[eé] del bode-museum$/i,1,"los lunes"]);
+
+/* ============ GUÍAS HECHAS A MANO: huecos de mesa en Dresde, Como, Mánchester, Glasgow y Las Palmas — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.dresde.push(
+  {cat:"cena",nm:"Pulverturm",m:["gastro", "cultural"],d:"Cocina sajona en la antigua torre de la pólvora, en la plaza de la Frauenkirche.",q:"Pulverturm Dresden"},
+  {cat:"desayuno",nm:"Coselpalais",m:["gastro", "romantico"],d:"Gran café en un palacio barroco junto a la Frauenkirche: buen café y tartas.",q:"Coselpalais Dresden"},
+  {cat:"comida",nm:"Dresden 1900",m:["gastro", "cultural"],d:"Restaurante-museo con cocina sajona de antes y alemana de ahora.",q:"Dresden 1900 restaurant"},
+  {cat:"copas",nm:"Platzhirsch am Schlosseck",m:["fiesta"],d:"En la Münzgasse, la calle de bares entre la Frauenkirche y la Terraza de Brühl.",q:"Platzhirsch Dresden Munzgasse"},
+  {cat:"copas",nm:"Ontario (Dresde)",m:["fiesta"],d:"Vinos australianos, cócteles y música en directo cada día en la milla de bares.",q:"Ontario Dresden"}
+);
+DB.como.push(
+  {cat:"comida",nm:"Da Pietro (Como)",m:["gastro"],d:"En la plaza del Duomo: pasta o pizza a mediodía, con amabilidad y la catedral delante (se paga la vista).",q:"Da Pietro Como"},
+  {cat:"cena",nm:"Lo Storico",m:["gastro", "romantico"],d:"Restaurante de siempre en un edificio medieval, a cinco minutos del Duomo.",q:"Lo Storico Como"},
+  {cat:"cena",nm:"La Tana dei Pescatori",m:["gastro", "romantico"],d:"Pescado en el paseo del lago, cerca del Duomo.",q:"La Tana dei Pescatori Como"}
+);
+DB.manchester.push(
+  {cat:"cena",nm:"Erst",m:["gastro", "romantico"],d:"Restaurante del Northern Quarter, de los favoritos para una cita.",q:"Erst Manchester"},
+  {cat:"comida",nm:"Bundobust (Mánchester)",m:["gastro"],d:"Comida callejera india vegetariana y cerveza artesana, barato.",q:"Bundobust Manchester"},
+  {cat:"desayuno",nm:"Dishoom (Mánchester)",m:["gastro"],d:"El café de Bombay para desayunar el bacon naan.",q:"Dishoom Manchester"}
+);
+DB.glasgow.push(
+  {cat:"cena",nm:"Hazel (Glasgow)",m:["gastro", "romantico"],d:"Junto a George Square: producto de temporada y sostenible.",q:"Hazel Glasgow"},
+  {cat:"cena",nm:"Ralph & Finn's",m:["gastro"],d:"Junto a George Square: cocina contundente con producto escocés.",q:"Ralph and Finns Glasgow"},
+  {cat:"comida",nm:"Babbity Bowster",m:["gastro", "cultural"],d:"Antigua casa de comerciante en Merchant City: cocina escocesa y un bar animado.",q:"Babbity Bowster Glasgow"},
+  {cat:"desayuno",nm:"Singl-end",m:["gastro"],d:"El favorito de Glasgow para desayunar o hacer un brunch, con tartas.",q:"Singl-end Glasgow"},
+  {cat:"copas",nm:"Sebb's",m:["fiesta", "gastro"],d:"Bajo Green Gates: cócteles excelentes y platos pequeños.",q:"Sebbs Glasgow"}
+);
+DB.laspalmas.push(
+  {cat:"desayuno",nm:"Guirlache",m:["gastro"],d:"Tartas, helados y chocolates en la calle Triana.",q:"Guirlache Triana Las Palmas"},
+  {cat:"cena",nm:"Summum",m:["gastro", "romantico"],d:"Cocina canaria puesta al día.",q:"Summum Las Palmas"}
+);
+Object.assign(COORDS,{"Pulverturm":[51.05217,13.74251],"Coselpalais":[51.05216,13.74259],"Dresden 1900":[51.05123,13.74133],"Platzhirsch am Schlosseck":[51.05151,13.73758],"Ontario (Dresde)":[51.05201,13.74093],"Da Pietro (Como)":[45.81147,9.0828],"Lo Storico":[45.80843,9.08619],"La Tana dei Pescatori":[45.81,9.0796],"Erst":[53.48436,-2.22745],"Bundobust (Mánchester)":[53.47543,-2.2416],"Dishoom (Mánchester)":[53.48109,-2.25019],"Hazel (Glasgow)":[55.86143,-4.24755],"Ralph & Finn's":[55.86086,-4.25315],"Babbity Bowster":[55.85858,-4.24279],"Singl-end":[55.86009,-4.24791],"Sebb's":[55.85917,-4.25076],"Guirlache":[28.10588,-15.41615],"Summum":[28.14247,-15.4331]});
+
+
+/* ============ GUÍAS HECHAS A MANO: huecos de mesa en Tesalónica, Sarajevo, Gotemburgo, Santorini y Kiruna — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.tesalonica.push(
+  {cat:"desayuno",nm:"Efimerida",m:["gastro", "relax"],d:"Café de estudiantes en una callejuela animada, a dos pasos de la Torre Blanca.",q:"Efimerida cafe Thessaloniki"},
+  {cat:"desayuno",nm:"Serraikon",m:["gastro"],d:"Bougatsa excelente desde 1952, junto al mercado Modiano.",q:"Serraikon bougatsa Thessaloniki"},
+  {cat:"cena",nm:"Tarantoula",m:["gastro"],d:"Cocina vegetariana y vegana junto a la Rotonda.",q:"Tarantoula Thessaloniki"}
+);
+DB.sarajevo.push(
+  {cat:"comida",nm:"Ćevabdžinica Petica Ferhatović",m:["gastro"],d:"La que te señala la gente de aquí si preguntas por ćevapi.",q:"Petica Ferhatovic Sarajevo"},
+  {cat:"cena",nm:"Dveri",m:["gastro", "romantico"],d:"Cocina bosnia en un rincón de Baščaršija como no hay otro; mejor con reserva.",q:"Dveri Sarajevo"},
+  {cat:"cena",nm:"Inat Kuća",m:["gastro", "cultural"],d:"La «casa del despecho», junto al río: cocina bosnia de siempre, de los ćevapi a las sopas.",q:"Inat Kuca Sarajevo"}
+);
+DB.gotemburgo.push(
+  {cat:"desayuno",nm:"Le Petit Café (Haga)",m:["gastro"],d:"Café clásico al principio de Haga Nygata, en el lado de Järntorget.",q:"Le Petit Cafe Haga Goteborg"},
+  {cat:"desayuno",nm:"Vagas (Haga)",m:["gastro", "relax"],d:"Más tranquilo que el Husaren: bollos suecos en una casa de madera de Haga.",q:"Vagas Haga Goteborg"},
+  {cat:"comida",nm:"Restaurang Solrosen",m:["gastro"],d:"El restaurante vegetariano más antiguo de Gotemburgo: plato del día y opciones veganas.",q:"Restaurang Solrosen Goteborg"},
+  {cat:"cena",nm:"Bord 27",m:["gastro", "romantico"],d:"Cocina nórdica en 27 plazas en Haga Kyrkogata; abre a las 17:00.",q:"Bord 27 Goteborg"}
+);
+DB.santorini.push(
+  {cat:"cena",nm:"Ellis (Fira)",m:["gastro", "romantico"],d:"Restaurante sobre la caldera en Fira.",q:"Ellis restaurant Fira Santorini"},
+  {cat:"cena",nm:"Salt & Pepper (Fira)",m:["gastro"],d:"De los mejor valorados de Fira.",q:"Salt and Pepper Fira Santorini"},
+  {cat:"cena",nm:"Anogi",m:["gastro", "romantico"],d:"En Imerovigli: musaka, pescado y carne.",q:"Anogi Imerovigli"}
+);
+DB.kiruna.push(
+  {cat:"cena",nm:"Camp Ripan (restaurante)",m:["gastro", "romantico"],d:"Cocina del Ártico con producto de la zona, en la White Guide sueca.",q:"Camp Ripan restaurant Kiruna"}
+);
+Object.assign(COORDS,{"Efimerida":[40.62773,22.94945],"Serraikon":[40.63452,22.94198],"Tarantoula":[40.63528,22.95227],"Ćevabdžinica Petica Ferhatović":[43.85903,18.43218],"Dveri":[43.85952,18.43042],"Inat Kuća":[43.85856,18.43425],"Le Petit Café (Haga)":[57.69897,11.95327],"Vagas (Haga)":[57.69866,11.96208],"Restaurang Solrosen":[57.69904,11.95673],"Bord 27":[57.69712,11.96283],"Ellis (Fira)":[36.41831,25.42761],"Salt & Pepper (Fira)":[36.42105,25.43192],"Anogi":[36.43347,25.42319],"Camp Ripan (restaurante)":[67.86076,20.24064]});
+
+
+/* ============ GUÍAS HECHAS A MANO: huecos de mesa en Tiflis, Toulouse, Berna, Zadar y Hvar — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.tiflis.push(
+  {cat:"cena",nm:"Shavi Lomi",m:["gastro", "cultural"],d:"Cocina georgiana puesta al día, de las primeras de Tiflis.",q:"Shavi Lomi Tbilisi"},
+  {cat:"cena",nm:"Organique Josper Bar",m:["gastro"],d:"En la ciudad vieja: carne a la brasa y trucha de Svanetia.",q:"Organique Josper Bar Tbilisi"},
+  {cat:"desayuno",nm:"Caravanserai Bakery",m:["gastro", "cultural"],d:"Jachapuri recién hecho en un sótano abovedado bajo la ciudad vieja.",q:"Caravanserai Bakery Tbilisi"}
+);
+DB.toulouse.push(
+  {cat:"desayuno",nm:"Café-boutique del museo de los Agustinos",m:["gastro", "cultural"],d:"En la antigua oficina de correos, con grandes ventanales a la plaza Esquirol.",q:"Cafe musee des Augustins Toulouse"},
+  {cat:"desayuno",nm:"Grand Café Le Florida",m:["gastro", "cultural"],d:"Brasserie histórica de la plaza del Capitolio, desde 1874; abre de 7:30 a 2:00.",q:"Le Florida Capitole Toulouse"},
+  {cat:"desayuno",nm:"Café Den (Toulouse)",m:["gastro"],d:"Café del centro, de lunes a sábado de 8 a 19.",q:"Cafe Den Toulouse"}
+);
+DB.berna.push(
+  {cat:"cena",nm:"Moment (Berna)",m:["gastro", "romantico"],d:"De lo más elegante del casco antiguo, a dos pasos de la catedral.",q:"Moment restaurant Bern"},
+  {cat:"cena",nm:"Klötzlikeller",m:["gastro", "cultural"],d:"Bodega con cocina suiza de siempre: estofado bernés, hígado de ternera y rösti.",q:"Klotzlikeller Bern"}
+);
+DB.zadar.push(
+  {cat:"comida",nm:"Bruschetta (Zadar)",m:["gastro"],d:"Italiano muy concurrido del casco antiguo.",q:"Bruschetta Zadar"}
+);
+DB.hvar.push(
+  {cat:"desayuno",nm:"Kavana Pjaca",m:["gastro", "relax"],d:"En la plaza de San Esteban: huevos, tostadas y sándwiches, caro pero con la plaza y el puerto delante.",q:"Kavana Pjaca Hvar"},
+  {cat:"cena",nm:"KOGO",m:["gastro"],d:"Pizza y pasta bien hechas en la plaza mayor.",q:"Kogo Hvar"},
+  {cat:"cena",nm:"Passarola",m:["gastro", "romantico"],d:"En un patio junto a la plaza mayor, con producto local.",q:"Passarola Hvar"}
+);
+Object.assign(COORDS,{"Shavi Lomi":[41.70854,44.80612],"Organique Josper Bar":[41.69073,44.80803],"Caravanserai Bakery":[41.69098,44.80724],"Café-boutique del museo de los Agustinos":[43.60094,1.44634],"Grand Café Le Florida":[43.60431,1.44274],"Café Den (Toulouse)":[43.60329,1.45077],"Moment (Berna)":[46.94829,7.45371],"Klötzlikeller":[46.94831,7.45337],"Bruschetta (Zadar)":[44.11381,15.22498],"Kavana Pjaca":[43.17255,16.44164],"KOGO":[43.17214,16.44237],"Passarola":[43.17282,16.44331]});
+
+
+/* ============ GUÍAS HECHAS A MANO: huecos de mesa en Nueva York, Múnich, Viena, Copenhague, Estambul y Cracovia — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.nuevayork.push(
+  {cat:"desayuno",nm:"Pershing Square Café",m:["gastro"],d:"Desayuno clásico frente a Grand Central: tortitas y huevos Benedict; mejor con reserva.",q:"Pershing Square Cafe New York"},
+  {cat:"desayuno",nm:"Le Pain Quotidien (Grand Central)",m:["gastro"],d:"Panadería-café ecológica a dos pasos de la estación.",q:"Le Pain Quotidien Grand Central"}
+);
+DB.munich.push(
+  {cat:"desayuno",nm:"Café Reitschule",m:["gastro", "relax"],d:"En el borde del Jardín Inglés, con vistas a la antigua escuela de equitación y tartas de su pastelería.",q:"Cafe Reitschule Munchen"},
+  {cat:"desayuno",nm:"Tante Emma (Schwabing)",m:["gastro"],d:"Desayunos en un local de aire retro, saliendo del Jardín Inglés.",q:"Tante Emma Schwabing"},
+  {cat:"comida",nm:"Bavarie (BMW Welt)",m:["gastro"],d:"Cocina bávaro-francesa en BMW Welt, con menú de mediodía y terraza al Parque Olímpico.",q:"Bavarie BMW Welt"},
+  {cat:"comida",nm:"M1 (Museo BMW)",m:["gastro"],d:"Informal, frente al Museo BMW; de martes a domingo de 10 a 18.",q:"M1 BMW Museum restaurant"}
+);
+DB.viena.push(
+  {cat:"cena",nm:"Griechenbeisl",m:["gastro", "cultural"],d:"De las posadas más antiguas de Viena: cocina vienesa en un ambiente histórico; mejor reservar.",q:"Griechenbeisl Wien"},
+  {cat:"cena",nm:"Hopferl",m:["gastro"],d:"En la tranquila Naglergasse, entre el Hofburg y San Esteban: cocina vienesa de siempre, de 11 a 22.",q:"Hopferl Wien Naglergasse"}
+);
+DB.copenhague.push(
+  {cat:"desayuno",nm:"Ø12",m:["gastro", "relax"],d:"Café acogedor de Østerbro, abierto todos los días del año y sin reserva.",q:"O12 cafe Copenhagen"},
+  {cat:"desayuno",nm:"Café Bopa",m:["gastro"],d:"Café muy animado de Østerbro.",q:"Cafe Bopa Copenhagen"},
+  {cat:"desayuno",nm:"Wulff & Konstali (Østerbro)",m:["gastro"],d:"Desayuno y un bollo danés para el paseo por Østerbro.",q:"Wulff Konstali Blegdamsvej"}
+);
+DB.estambul.push(
+  {cat:"desayuno",nm:"Velvet Cafe (Balat)",m:["gastro", "relax"],d:"Café vintage con jardín y desayuno casero; poco sitio.",q:"Velvet Cafe Balat Istanbul"},
+  {cat:"comida",nm:"Forno Balat",m:["gastro"],d:"Desayuno abierto por la mañana; luego pizza, lahmacun y pide.",q:"Forno Balat Istanbul"},
+  {cat:"desayuno",nm:"Balatkapı",m:["gastro"],d:"Desayuno turco completo: huevos, quesos, miel en panal, mermeladas y aceitunas.",q:"Balatkapi Restaurant Cafe"}
+);
+DB.cracovia.push(
+  {cat:"desayuno",nm:"Knitted Coffee (Zabłocie)",m:["gastro"],d:"Junto a la fábrica de Schindler: abre temprano y sirve desayunos hasta las 16:00.",q:"Knitted Coffee Zablocie Krakow"},
+  {cat:"comida",nm:"Zabłocie 13",m:["gastro"],d:"Restaurante de barrio en Podgórze con menú de mediodía entre semana.",q:"Zablocie 13 Krakow"}
+);
+Object.assign(COORDS,{"Pershing Square Café":[40.75151,-73.97756],"Le Pain Quotidien (Grand Central)":[40.75457,-73.97966],"Café Reitschule":[48.15539,11.58896],"Tante Emma (Schwabing)":[48.14817,11.56247],"Bavarie (BMW Welt)":[48.17722,11.55638],"M1 (Museo BMW)":[48.1769,11.55907],"Griechenbeisl":[48.21075,16.37726],"Hopferl":[48.21029,16.36735],"Ø12":[55.69016,12.57536],"Café Bopa":[55.70524,12.58141],"Wulff & Konstali (Østerbro)":[55.69558,12.5704],"Velvet Cafe (Balat)":[41.0311,28.9487],"Forno Balat":[41.02968,28.95047],"Balatkapı":[41.032,28.94829],"Knitted Coffee (Zabłocie)":[50.04925,19.95929],"Zabłocie 13":[50.04983,19.95674]});
+
+
+/* ============ GUÍAS HECHAS A MANO: huecos de mesa en Londres, Edimburgo, Bruselas, Berlín y París — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.londres.push(
+  {cat:"desayuno",nm:"WatchHouse Tower Bridge",m:["gastro"],d:"A dos minutos del Tower Bridge, en Shad Thames; de 7:00 (7:30 el fin de semana) a 18:00. No acepta efectivo.",q:"WatchHouse Tower Bridge"},
+  {cat:"desayuno",nm:"Crol & Co",m:["gastro"],d:"Todo el día en Bermondsey Street: desayunos y brunch el fin de semana.",q:"Crol and Co Bermondsey"}
+);
+DB.edimburgo.push(
+  {cat:"desayuno",nm:"Dean Village Coffee House",m:["gastro", "relax"],d:"Desayuno, comida y tartas junto a Dean Village.",q:"Dean Village Coffee House"},
+  {cat:"comida",nm:"Cafe Modern One",m:["gastro", "cultural"],d:"La cafetería de la Galería Nacional de Arte Moderno, con terraza en el jardín.",q:"Cafe Modern One Edinburgh"},
+  {cat:"desayuno",nm:"Artisan Roast (Stockbridge)",m:["gastro"],d:"Tostador de café en Stockbridge.",q:"Artisan Roast Stockbridge"},
+  {cat:"comida",nm:"The Pantry (Stockbridge)",m:["gastro"],d:"Café moderno de Stockbridge: desayuno, brunch y comida sencillos.",q:"The Pantry Stockbridge Edinburgh"}
+);
+DB.bruselas.push(
+  {cat:"comida",nm:"Restaurante panorámico del Atomium",m:["gastro", "foto"],d:"Arriba del Atomium, cocina belga de temporada; desayuno de 10:00 a 11:30.",q:"Atomium restaurant"},
+  {cat:"comida",nm:"Le Frascati (Laeken)",m:["gastro"],d:"Pizza, pasta y un gran bufé a mediodía en Laeken.",q:"Le Frascati Laeken"}
+);
+DB.berlin.push(
+  {cat:"desayuno",nm:"Café Einstein Unter den Linden",m:["gastro", "cultural"],d:"Café vienés en Unter den Linden, donde se ve desayunar a políticos y periodistas.",q:"Cafe Einstein Unter den Linden"},
+  {cat:"desayuno",nm:"Adlon To Go",m:["gastro"],d:"Café y bollería del hotel Adlon con la Puerta de Brandeburgo delante.",q:"Adlon To Go Berlin"}
+);
+DB.paris.push(
+  {cat:"desayuno",nm:"Le Saint-Régis",m:["gastro", "romantico"],d:"Café de la isla de San Luis, junto al puente que viene de Notre-Dame; abre temprano y cierra tarde.",q:"Le Saint Regis Ile Saint Louis"},
+  {cat:"desayuno",nm:"Café Flore en l'Île",m:["gastro", "romantico"],d:"Terraza en el quai d'Orléans con la cabecera de Notre-Dame delante; se paga la vista.",q:"Cafe Flore en l'Ile Paris"}
+);
+Object.assign(COORDS,{"WatchHouse Tower Bridge":[51.50365,-0.07442],"Crol & Co":[51.50046,-0.08082],"Dean Village Coffee House":[55.95124,-3.21923],"Cafe Modern One":[55.9509,-3.22791],"Artisan Roast (Stockbridge)":[55.95929,-3.21383],"The Pantry (Stockbridge)":[55.95722,-3.20563],"Restaurante panorámico del Atomium":[50.89492,4.34138],"Le Frascati (Laeken)":[50.87766,4.35488],"Café Einstein Unter den Linden":[52.5171,13.38595],"Adlon To Go":[52.51558,13.38007],"Le Saint-Régis":[48.8516,2.35676],"Café Flore en l'Île":[48.85267,2.35346]});
+
+
+/* ============ GUÍAS HECHAS A MANO: huecos de mesa en Tokio, Cluj, Tirana, Bakú y Segovia — coordenadas de OpenStreetMap; cierres y temporadas revisados ============ */
+DB.tokio.push(
+  {cat:"desayuno",nm:"Eggs 'n Things Harajuku",m:["gastro"],d:"Las tortitas hawaianas que empezaron la fiebre de las tortitas en Japón, junto al cruce de Jingumae; abre a las 8.",q:"Eggs n Things Harajuku"},
+  {cat:"desayuno",nm:"bills (Omotesando)",m:["gastro"],d:"El desayuno de Bill Granger, en pleno Harajuku.",q:"bills Omotesando Tokyo"}
+);
+DB.cluj.push(
+  {cat:"desayuno",nm:"eggcetera",m:["gastro"],d:"Desayunos a dos pasos de la plaza de la Unión.",q:"eggcetera Cluj"},
+  {cat:"desayuno",nm:"/Form Cafe",m:["gastro", "relax"],d:"Café acogedor en la plaza de la Unión.",q:"Form Cafe Cluj"},
+  {cat:"desayuno",nm:"Panemar",m:["gastro"],d:"Panadería artesana en Strada Horea.",q:"Panemar Cluj"},
+  {cat:"comida",nm:"Bujolé",m:["gastro"],d:"Cocina francesa en la plaza de la Unión.",q:"Bujole Cluj"},
+  {cat:"cena",nm:"ZAMA",m:["gastro"],d:"Cocina rumana asequible a dos minutos de la plaza; mejor reservar.",q:"Zama Cluj"}
+);
+DB.tirana.push(
+  {cat:"desayuno",nm:"Çoko Bistro Bar",m:["gastro"],d:"En pleno Blloku, con muchos desayunos.",q:"Coko Bistro Bar Tirana"},
+  {cat:"cena",nm:"SALT (Tirana)",m:["gastro", "romantico"],d:"Cocina de aire italiano en Blloku, para cenar o tomar algo.",q:"SALT Tirana"},
+  {cat:"comida",nm:"Shije Fshati",m:["gastro"],d:"Cocina albanesa a un paso de la plaza Skanderbeg.",q:"Shije Fshati Tirana"},
+  {cat:"copas",nm:"Radio Bar (Tirana)",m:["fiesta"],d:"Bar de Blloku, en una calle tranquila.",q:"Radio Bar Tirana"}
+);
+DB.baku.push(
+  {cat:"cena",nm:"Terrace 145",m:["gastro", "romantico"],d:"Terraza acristalada en un tercer piso con la Torre de la Doncella enfrente: cocina azerí y europea.",q:"Terrace 145 Baku"},
+  {cat:"cena",nm:"Sahil (Ciudad Vieja)",m:["gastro", "cultural"],d:"En un caravasar restaurado del siglo XII, bajo bóvedas de piedra, a dos minutos de la torre.",q:"Sahil restaurant Old City Baku"},
+  {cat:"comida",nm:"Çay Bağı 145",m:["gastro", "relax"],d:"Casa de té con el cuarto piso mirando a la Torre de la Doncella.",q:"Cay Bagi 145 Baku"}
+);
+DB.segovia.push(
+  {cat:"desayuno",nm:"Limón y Menta",m:["gastro"],d:"Cafetería con uno de los mejores ponches segovianos.",q:"Limon y Menta Segovia"},
+  {cat:"comida",nm:"Real Ingenio Chico",m:["gastro", "foto"],d:"Junto al Acueducto, con una de las terrazas con más vistas: cocina segoviana y cochinillo en horno de leña.",q:"Real Ingenio Chico Segovia"},
+  {cat:"cena",nm:"El Fogón Sefardí",m:["gastro", "cultural"],d:"Cocina sefardí en un palacio mudéjar de la judería; abre todos los días hasta las 24:00.",q:"El Fogon Sefardi Segovia"},
+  {cat:"comida",nm:"Bar Socorro",m:["gastro", "relax"],d:"Terraza en plena judería, junto al Alcázar y cerca de la Plaza Mayor.",q:"Bar Socorro Segovia"},
+  {cat:"cena",nm:"José María (Segovia)",m:["gastro"],d:"De los clásicos del cochinillo, a pocos metros de la Plaza Mayor.",q:"Restaurante Jose Maria Segovia"}
+);
+Object.assign(COORDS,{"Eggs 'n Things Harajuku":[35.66859,139.70624],"bills (Omotesando)":[35.66831,139.70469],"eggcetera":[46.76744,23.58673],"/Form Cafe":[46.77103,23.58918],"Panemar":[46.77768,23.58749],"Bujolé":[46.76953,23.58883],"ZAMA":[46.76773,23.58727],"Çoko Bistro Bar":[41.32152,19.81637],"SALT (Tirana)":[41.32167,19.81718],"Shije Fshati":[41.33118,19.82098],"Radio Bar (Tirana)":[41.32014,19.81501],"Terrace 145":[40.36893,49.83713],"Sahil (Ciudad Vieja)":[40.36596,49.83165],"Çay Bağı 145":[40.36641,49.83649],"Limón y Menta":[40.94994,-4.12406],"Real Ingenio Chico":[40.95476,-4.12795],"El Fogón Sefardí":[40.94956,-4.12429],"Bar Socorro":[40.95021,-4.12723],"José María (Segovia)":[40.9505,-4.12273]});
 

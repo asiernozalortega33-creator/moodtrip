@@ -1,0 +1,94 @@
+{
+"nuevayork": [
+[
+"Pershing Square Café",
+40.75151,
+-73.97756
+],
+[
+"Le Pain Quotidien (Grand Central)",
+40.75457,
+-73.97966
+]
+],
+"munich": [
+[
+"Café Reitschule",
+48.15539,
+11.58896
+],
+[
+"Tante Emma (Schwabing)",
+48.14817,
+11.56247
+],
+[
+"Bavarie (BMW Welt)",
+48.17722,
+11.55638
+],
+[
+"M1 (Museo BMW)",
+48.1769,
+11.55907
+]
+],
+"viena": [
+[
+"Griechenbeisl",
+48.21075,
+16.37726
+],
+[
+"Hopferl",
+48.21029,
+16.36735
+]
+],
+"copenhague": [
+[
+"Ø12",
+55.69016,
+12.57536
+],
+[
+"Café Bopa",
+55.70524,
+12.58141
+],
+[
+"Wulff & Konstali (Østerbro)",
+55.69558,
+12.5704
+]
+],
+"estambul": [
+[
+"Velvet Cafe (Balat)",
+41.0311,
+28.9487
+],
+[
+"Forno Balat",
+41.02968,
+28.95047
+],
+[
+"Balatkapı",
+41.032,
+28.94829
+]
+],
+"cracovia": [
+[
+"Knitted Coffee (Zabłocie)",
+50.04925,
+19.95929
+],
+[
+"Zabłocie 13",
+50.04983,
+19.95674
+]
+]
+}

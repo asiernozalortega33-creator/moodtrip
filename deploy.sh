@@ -6,6 +6,9 @@ set -e
 SRC="$(cd "$(dirname "$0")" && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-cp -r "$SRC/index.html" "$SRC/css" "$SRC/js" "$SRC/api" "$SRC/.vercel" "$SRC/.gitignore" "$SRC/vercel.json" "$TMP/"
+# se publica dist/: cada guía en su propio archivo (tools/web/construir.js, que se comprueba solo)
+node "$SRC/tools/web/construir.js"
+cp -r "$SRC/dist/." "$TMP/"
+cp -r "$SRC/.vercel" "$SRC/.gitignore" "$TMP/"
 cd "$TMP"
 vercel deploy . --prod --yes

@@ -2,7 +2,7 @@
 // MoodTrip · utilidades de interfaz, imágenes, ficha de cada sitio y cuentas
 // (archivo de la app: scripts clásicos que comparten el ámbito global, en el orden de index.html)
 /* ============ UI ============ */
-const sel={moods:[],compania:null,presupuesto:null,ritmo:null,comida:"ninguna",fisico:"medio"};
+const sel={moods:[],compania:null,presupuesto:null,ritmo:null,comida:"ninguna",fisico:"medio",despertar:"normal",acceso:"no"};
 function buildSeg(id,data,key,multi){const c=document.getElementById(id);data.forEach(o=>{const el=document.createElement("div");el.className="opt";el.innerHTML=`<span class="ic">${o.svg?ico(o.svg):o.ic||""}</span><span class="nm">${o.nm}</span><span class="sub">${o.sub}</span>`;el.onclick=()=>{if(multi){if(sel.moods.includes(o.id)){sel.moods=sel.moods.filter(x=>x!==o.id);el.classList.remove("on");}else{if(sel.moods.length>=3){flash("Máximo 3 moods 😊");return;}sel.moods.push(o.id);el.classList.add("on");}}else{[...c.children].forEach(x=>x.classList.remove("on"));el.classList.add("on");sel[key]=o.id;}};c.appendChild(el);});}
 buildSeg("moods",MOODS,"moods",true);buildSeg("compania",COMPANIA,"compania",false);buildSeg("presupuesto",PRESUP,"presupuesto",false);buildSeg("ritmo",RITMO,"ritmo",false);
 hydrateIcons();
@@ -573,6 +573,36 @@ function loadFavs(){try{return JSON.parse(localStorage.getItem("em_favs"+userSuf
 function toggleFav(name){const a=loadFavs();const i=a.indexOf(name);if(i>=0)a.splice(i,1);else a.unshift(name);localStorage.setItem("em_favs"+userSuffix(),JSON.stringify(a));if(window.cloudPush)window.cloudPush();return i<0;}
 const CATLBL={desayuno:"Desayuno",sight:"Cultura y sitios",comida:"Dónde comer",atardecer:"Atardecer",cena:"Cena",copas:"Copas",disco:"Vida nocturna",compras:"Compras",souvenir:"Recuerdos",foto:"Foto spot",cultural:"Cultura e historia",relax:"Relax",aventura:"Naturaleza",gastro:"Gastro",fiesta:"Vida nocturna",romantico:"Para dos",familia:"En familia",familianoche:"Noche en familia"};
 const DUR={desayuno:"45 min – 1 h",sight:"1,5 – 2,5 horas",comida:"1 – 1,5 h",atardecer:"1 – 2 h",cena:"1,5 – 2 h",copas:"1 – 2 h",disco:"2 – 4 h",compras:"1 – 2 h",souvenir:"30 – 60 min",foto:"30 – 45 min"};
+/* ============ «Algo está mal»: la gente avisa de un sitio cerrado, un horario distinto… ============
+   Va a la tabla «avisos» de Supabase (solo se puede insertar; leerla es cosa del panel). Nada se cambia solo: se
+   comprueba con la fuente oficial. No se guarda quién avisa: solo ciudad, sitio, motivo, nota y fecha. */
+const REP_MOT=[["cerrado","Ha cerrado (o cierra ese día)"],["horario","El horario es otro"],["precio","El precio es otro"],["ubicacion","No está donde dice el mapa"],["no_existe","No existe"],["otro","Otra cosa"]];
+function renderReport(d){
+  const box=document.getElementById("mRep");if(!box)return;
+  if(!d||!d.real||d.own){box.innerHTML="";return;}
+  box.innerHTML=`<button type="button" class="mrep-open">¿Algo está mal en este sitio? Avísanos</button>`;
+  box.querySelector(".mrep-open").onclick=e=>{e.stopPropagation();
+    box.innerHTML=`<form><b>¿Qué pasa con ${esc(d.name)}?</b>${REP_MOT.map(([v,l],i)=>`<label><input type="radio" name="mot" value="${v}"${i?"":" checked"}> ${l}</label>`).join("")}
+      <textarea maxlength="300" placeholder="Si quieres, cuéntanos qué has visto (sin datos personales)"></textarea>
+      <button type="submit" class="mrep-send">Enviar aviso</button><span class="mrep-msg"></span></form>`;
+    const f=box.querySelector("form");f.onclick=ev=>ev.stopPropagation();
+    f.onsubmit=async ev=>{ev.preventDefault();const msg=f.querySelector(".mrep-msg"),btn=f.querySelector(".mrep-send");btn.disabled=true;
+      const ok=await sendReport({ciudad:(d.key||"").slice(0,60),sitio:(d.name||"").slice(0,160),motivo:f.mot.value,nota:f.querySelector("textarea").value.trim().slice(0,300)});
+      if(ok)box.innerHTML=`<span class="mrep-ok">Gracias: lo comprobaremos con su web oficial antes de cambiar nada.</span>`;
+      else{btn.disabled=false;msg.className="mrep-msg mrep-ko";msg.textContent=" No se ha podido enviar ahora. Inténtalo más tarde.";}};};
+}
+async function sendReport(r){
+  const c=supa();if(!c)return false;
+  try{const {error}=await c.from("avisos").insert(r);return !error;}catch(e){return false;}
+}
+/* ============ Uso anónimo (para medir la «Utilidad» de la hoja de ruta) ============
+   Cuenta eventos sin cookies ni identificadores: plan creado (con cuántas paradas), parada quitada o cambiada, viaje
+   guardado. Tabla «uso» de Supabase, solo inserción. Máximo 40 eventos por visita. */
+let _usoN=0;
+function track(evento,ciudad,n){
+  if(_usoN++>=40)return;const c=supa();if(!c)return;
+  try{c.from("uso").insert({evento,ciudad:String(ciudad||"").slice(0,60),n:Number.isFinite(n)?Math.round(n):null}).then(()=>{},()=>{});}catch(e){}
+}
 function openModal(id){
   const d=stopData[id];if(!d)return;
   document.getElementById("mImg").style.backgroundImage=d.img?`url('${d.img}')`:"";
@@ -592,6 +622,7 @@ function openModal(id){
   if(d.near&&d.near.length)rows.push(["pin","Al lado, de paso",d.near.join(", ")]);
   rows.push(["bulb","Truco local",info.tip]);
   document.getElementById("mInfo").innerHTML=rows.map(r=>`<div class="row"><span class="ic">${ico(r[0])}</span><div class="tx"><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join("")+provenanceHtml(d);
+  renderReport(d);
   const fb=document.getElementById("mFav");
   if(fb){const paint=on=>{fb.classList.toggle("faved",on);fb.innerHTML=ico("heart")+(on?" Guardado en favoritos":" Añadir a mis favoritos");};
     paint(loadFavs().includes(d.name));
@@ -602,6 +633,17 @@ function openModal(id){
 const GUIDE_REV={barcelona:"nov. 2026",granada:"nov. 2026",valencia:"nov. 2026",malaga:"nov. 2026",bilbao:"nov. 2026",napoles:"nov. 2026",tokio:"nov. 2026",palma:"nov. 2026",chamonix:"nov. 2026",interlaken:"nov. 2026",santorini:"nov. 2026",nuevayork:"nov. 2026",marrakech:"nov. 2026",sansebastian:"nov. 2026",dubrovnik:"nov. 2026",kioto:"nov. 2026",cdmx:"nov. 2026",buenosaires:"nov. 2026",reikiavik:"nov. 2026"};
 const DATA_REV="nov. 2026"; // horarios, cierres, reservas y noches de discoteca revisados
 function fmtDay(t){if(!t)return "";const d=new Date(t);return `${d.getDate()} ${["ene.","feb.","mar.","abr.","may.","jun.","jul.","ago.","sept.","oct.","nov.","dic."][d.getMonth()]} ${d.getFullYear()}`;}
+function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return u;}}
+// [fecha, URL, fuentes citadas, fuentes solo para comer y salir] del sitio, si viene de una tanda de tools/ciudades
+// en las tandas de varias ciudades las fuentes van «A, B (Funchal); C, D (Las Palmas)»: se queda con las de esta ciudad
+function fuentesCiudad(txt,key){
+  const dn=norm((DESTINOS.find(x=>x.key===key)||{}).n||key).split(/[ ,(]/)[0];
+  const seg=txt.split(/;\s*|\.\s+(?=[A-ZÁÉÍÓÚ])/).map(x=>x.trim()).filter(Boolean);
+  const mine=seg.filter(x=>{const m=x.match(/\(([^)]*)\)\s*\.?$/);return m&&norm(m[1]).includes(dn);});
+  const t=(mine.length?mine.join("; "):txt).replace(/\s*\([^)]*\)\s*$/,"");
+  return t.length>220?t.slice(0,t.lastIndexOf(",",220))+"…":t;
+}
+function fuenteDe(key,nm){const F=typeof FUENTES!=="undefined"?FUENTES:null;const lid=F&&F.s[key]&&F.s[key][nm];return lid&&F.l[lid]||null;}
 function provenanceHtml(d){
   if(!d||!d.real)return "";
   const V=["ok","Verificado"],E=["est","Estimado"],N=["na","No disponible"];
@@ -609,15 +651,23 @@ function provenanceHtml(d){
   const autoT=fmtDay((typeof AUTO!=="undefined"&&AUTO[d.key]&&AUTO[d.key].fetched)||(typeof AUXT!=="undefined"&&AUXT[d.key])||0);
   if(d.own)R.push(["Sitio y ubicación",V,"lo has añadido tú; ubicación buscada en OpenStreetMap"]);
   else if(d.auto)R.push(["Sitio y ubicación",V,`Wikidata (enciclopedia libre), consultado${autoT?" el "+autoT:""}; no lo ha revisado una persona`]);
-  else R.push(["Sitio y ubicación",V,`guía de MoodTrip hecha a mano (revisada en ${rev}); coordenadas de OpenStreetMap`]);
+  // de qué tanda de la guía sale el sitio, cuándo se comprobó y con qué fuentes (js/fuentes.js)
+  const L=!d.auto&&!d.own?fuenteDe(d.key,d.name):null;const rv=L?"el "+fmtDay(L[0]+"T12:00:00"):"en "+DATA_REV;
+  if(!d.own&&!d.auto){
+    if(L){R.push(["Sitio y ubicación",V,`guía de MoodTrip hecha a mano, comprobado ${rv}; coordenadas de OpenStreetMap`]);
+      const meal=/^(desayuno|comida|cena|copas|disco)$/.test(d.cat||""),txt=fuentesCiudad((meal&&L[3])||L[2]||"",d.key),urls=L[1]||[];
+      const fu=urls.length?urls.slice(0,4).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(hostOf(u))}</a>`).join(", ")+(urls.length>4?` y ${urls.length-4} más`:""):(txt?esc(txt):"");
+      R.push(["Fuentes",fu?V:N,fu||"no se guardaron una a una para este sitio: la guía se hizo con webs oficiales y guías de viaje"]);}
+    else R.push(["Sitio y ubicación",V,`guía de MoodTrip hecha a mano (revisada en ${rev}); coordenadas de OpenStreetMap`]);
+  }
   const pt=d.price&&d.price.txt||"";
   if(d.price&&d.price.free)R.push(["Precio",d.auto?E:V,d.auto?"gratis por el tipo de sitio (parques, plazas, miradores…)":"gratis"]);
   else if(d.own||(!pt&&d.auto)||(d.price&&d.price.unknown))R.push(["Precio",N,"no tenemos su precio: míralo en su web"]);
   else if(/mira (el precio en )?la web|puede tener entrada|gratis o con entrada/i.test(pt))R.push(["Precio",N,"depende de la zona o de la entrada: míralo en su web"]);
   else R.push(["Precio",E,"rango orientativo por el nivel de precio del sitio en la guía, no la tarifa oficial"]);
-  if(d.hours)R.push(["Horario",d.hours.known?V:E,d.hours.known?`horario de la guía (revisado en ${DATA_REV}); puede cambiar en festivos`:"horario típico de este tipo de sitio"]);
-  if(d.closed)R.push(["Día de cierre",V,`de la guía (revisado en ${DATA_REV})`]);
-  if(d.club)R.push(["Noches que abre",d.club.known?V:E,d.club.known?`de su agenda y guías de ocio (revisado en ${DATA_REV})`:"lo habitual en las discotecas (jueves a sábado)"]);
+  if(d.hours)R.push(["Horario",d.hours.known?V:E,d.hours.known?`horario de la guía (revisado ${rv}); puede cambiar en festivos`:"horario típico de este tipo de sitio"]);
+  if(d.closed)R.push(["Día de cierre",V,`de la guía (revisado ${rv})`]);
+  if(d.club)R.push(["Noches que abre",d.club.known?V:E,d.club.known?`de su agenda y guías de ocio (revisado ${rv})`:"lo habitual en las discotecas (jueves a sábado)"]);
   R.push(["Duración",E,"lo que suele durar una visita así"]);
   return `<div class="prov"><b>De dónde sale cada dato</b>${R.map(([k,[c,l],t])=>`<div class="pv"><span class="pvk">${k}</span><span class="pvb ${c}">${l}</span><span class="pvt">${t}</span></div>`).join("")}</div>`;
 }

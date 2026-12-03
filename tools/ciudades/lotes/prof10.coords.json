@@ -1,0 +1,68 @@
+{
+"paris": [
+[
+"Le Petit Cler",
+48.85743,
+2.30617
+],
+[
+"Café Constant",
+48.85813,
+2.32266
+],
+[
+"Le Sens Unique",
+48.87151,
+2.30643
+],
+[
+"Polidor",
+48.84982,
+2.34013
+],
+[
+"Bouillon Racine",
+48.85016,
+2.34202
+],
+[
+"Le Comptoir du Relais",
+48.85196,
+2.33883
+]
+],
+"londres": [
+[
+"Master Wei",
+51.52119,
+-0.1226
+],
+[
+"The Fryer's Delight",
+51.52037,
+-0.11732
+],
+[
+"Lantana (Fitzrovia)",
+51.51895,
+-0.136
+],
+[
+"Iris & June",
+51.49678,
+-0.13602
+]
+],
+"viena": [
+[
+"Schlosscafé (Parkhotel Schönbrunn)",
+48.18666,
+16.30226
+],
+[
+"Café Gloriette",
+48.17827,
+16.30858
+]
+]
+}

@@ -82,9 +82,20 @@ if(!s.length)bad("sin fecha no se avisa de la temporada");
  const g2=generar("Verona",3,["fiesta","gastro"],"equi","amigos",{presup:"mid",inDate:"2027-07-14"});
  if(g2.plan.flat().some(x=>x.a&&/[oó]pera en la arena/i.test(x.a.t||"")))bad("la ópera no debería salir en un viaje de fiesta");}
 // horario con excepción de un día de la semana: la Frauenkirche de Dresde abre el domingo a las 13
-{const H=hoursOf({nm:"Frauenkirche de Dresde",cat:"sight"},new Date("2027-05-16T12:00:00")),L=hoursOf({nm:"Frauenkirche de Dresde",cat:"sight"},new Date("2027-05-17T12:00:00"));
+// (las reglas van atadas a su ciudad: se consulta como dentro de un viaje a esa ciudad)
+{CURK="dresde";const H=hoursOf({nm:"Frauenkirche de Dresde",cat:"sight"},new Date("2027-05-16T12:00:00")),L=hoursOf({nm:"Frauenkirche de Dresde",cat:"sight"},new Date("2027-05-17T12:00:00"));
  out.push(`Frauenkirche de Dresde: domingo ${hm(H.o)}-${hm(H.c)}, lunes ${hm(L.o)}-${hm(L.c)}`);
  if(H.o!==13*60||L.o!==10*60)bad("la excepción del domingo no se aplica");
- const W=hoursOf({nm:"Fondation Beyeler",cat:"sight"},new Date("2027-05-19T12:00:00"));if(W.c!==20*60)bad("el miércoles la Fondation Beyeler cierra a las 20");}
+ CURK="basilea";const W=hoursOf({nm:"Fondation Beyeler",cat:"sight"},new Date("2027-05-19T12:00:00"));if(W.c!==20*60)bad("el miércoles la Fondation Beyeler cierra a las 20");}
+// última entrada: los Museos Vaticanos cierran a las 20 pero no dejan entrar después de las 18
+{CURK="roma";CURCC="IT";const V={nm:"Museos Vaticanos y Capilla Sixtina",cat:"sight"},dV=new Date("2027-05-18T12:00:00");
+ const H=hoursOf(V,dV);out.push(`Museos Vaticanos: ${hm(H.o)}-${hm(H.c)}, última entrada ${H.le!=null?hm(H.le):"—"}`);
+ if(H.le!==18*60)bad("la última entrada de los Museos Vaticanos debería ser a las 18:00");
+ if(openAt(V,dV,18*60+15,60))bad("a las 18:15 ya no se entra en los Museos Vaticanos");
+ if(!openAt(V,dV,16*60,120))bad("a las 16:00 sí se entra en los Museos Vaticanos");
+ if(!/última entrada a las 18:00/.test(hoursTxt(H)))bad("el horario no dice la última entrada");
+ CURK="paris";CURCC="FR";const L=hoursOf({nm:"Museo del Louvre",cat:"sight"},new Date("2027-05-19T12:00:00"));
+ out.push(`Louvre el miércoles: hasta las ${hm(L.c)}, última entrada ${hm(L.le)}`);
+ if(L.c!==21*60||L.le!==20*60)bad("el miércoles el Louvre cierra a las 21 (última entrada a las 20)");}
 out.push(fail?`>> ${fail} FALLOS`:">> todo bien");
 return out.join("\n");

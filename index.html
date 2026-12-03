@@ -4,6 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>MoodTrip · Tu viaje, a tu medida</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0f16">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -31,9 +35,9 @@
         <div class="land-form">
           <span class="flab">Introduce tu número de vuelo de ida y su fecha</span>
           <div class="flight-row">
-            <input id="landFlight" placeholder="IB3214" autocomplete="off" />
-            <input id="landDate" type="date" />
-            <button class="circle-btn" id="landGo"><span data-ico="arrow"></span></button>
+            <input id="landFlight" placeholder="IB3214" autocomplete="off" aria-label="Número de vuelo de ida" />
+            <input id="landDate" type="date" aria-label="Fecha del vuelo de ida" />
+            <button class="circle-btn" id="landGo" aria-label="Buscar mi vuelo"><span data-ico="arrow"></span></button>
           </div>
           <div class="ret-toggle" id="retToggle"><span data-ico="plane"></span> Añadir vuelo de vuelta (para el nº de días)</div>
           <div class="ret-row hidden" id="retRow">
@@ -103,11 +107,13 @@
         <div class="land-form">
           <span class="flab">Tu destino</span>
           <div class="flight-row">
-            <input id="manualDest" list="destList" placeholder="Tokio, París, Nueva York…" autocomplete="off" />
-            <button class="circle-btn" id="manualGo"><span data-ico="arrow"></span></button>
+            <input id="manualDest" list="destList" placeholder="Tokio, París, Nueva York…" autocomplete="off" aria-label="Tu destino" />
+            <button class="circle-btn" id="manualGo" aria-label="Seguir"><span data-ico="arrow"></span></button>
           </div>
           <datalist id="destList"></datalist>
           <div class="mdays" id="manualDays"></div>
+          <div class="mroute" id="manualRoute"></div>
+          <button type="button" class="mroute-add" id="manualAddCity"><span data-ico="plus"></span> Añadir otra ciudad (viaje por varias)</button>
           <div class="mdate" id="manualDateBox">
             <label for="manualDate" class="mdate-t"><span data-ico="calendar"></span> ¿Cuándo vas?</label>
             <p class="mdate-why">Con la fecha te digo a qué hora se pone el sol, qué está cerrado ese día y qué noches abren las discotecas.</p>
@@ -139,6 +145,8 @@
           <div class="pblock"><div class="plabel">¿Con quién viajas?</div><div class="pchips" id="pCompania"></div></div>
           <div class="pblock"><div class="plabel">Presupuesto</div><div class="pchips" id="pPresup"></div></div>
           <div class="pblock"><div class="plabel">Ritmo del viaje</div><div class="pchips" id="pRitmo"></div></div>
+          <div class="pblock"><div class="plabel">¿A qué hora empiezas el día?</div><div class="pchips" id="pDespertar"></div></div>
+          <div class="pblock"><div class="plabel">Escaleras y cuestas</div><div class="pchips" id="pAcceso"></div></div>
           <div class="pblock"><div class="plabel">Nombre de tu hotel <span class="popt">(opcional · para las distancias)</span></div><input id="pHotel" class="pinput" placeholder="Ej: Aria Hotel Budapest…" autocomplete="off" /></div>
         </div>
         <aside class="psum" id="prefSummary">
@@ -217,6 +225,7 @@
         <button class="itin-back" id="itinBack"><span data-ico="arrow" style="transform:scaleX(-1)"></span> Volver</button>
         <h2 id="itinCity">Tu itinerario</h2>
         <div class="sub" id="itinMeta">—</div>
+        <div class="itin-route" id="itinRoute" hidden></div>
         <div class="day-list" id="dayList"></div>
         <button class="itin-dl" id="itinBook" style="margin-top:auto;background:#fff;color:#0b0f16"><span data-ico="card"></span> Resumen y reserva</button>
         <button class="itin-dl" id="itinPdf" style="margin-top:10px"><span data-ico="download"></span> Descargar PDF</button>
@@ -228,6 +237,7 @@
         </div>
         <h1 class="itin-title" id="itinTitle">—</h1>
         <div class="itin-subtitle" id="itinSub">—</div>
+        <div class="itin-now" id="itinNow" hidden></div>
         <div class="day-info" id="dayInfo"></div>
         <div class="itin-guide" id="itinGuide"></div>
         <div class="itin-grid">
@@ -344,19 +354,14 @@
         </aside>
         <div class="acc-main">
           <div class="acc-head"><h2>Ajustes</h2></div>
-          <div class="set-block"><div class="plabel2">Apariencia</div>
-            <div class="seg" id="segTheme"><button data-th="claro">Claro</button><button data-th="oscuro" class="on">Oscuro</button><button data-th="sistema">Sistema</button></div>
-          </div>
-          <div class="set-block"><div class="plabel2">Notificaciones</div>
-            <div class="set-row"><span>Ofertas y descuentos</span><button class="sw on" data-k="ofertas"></button></div>
-            <div class="set-row"><span>Recordatorios de viaje</span><button class="sw on" data-k="record"></button></div>
-            <div class="set-row"><span>Novedades de Explora</span><button class="sw" data-k="news"></button></div>
+          <div class="set-block"><div class="plabel2">Avisos y recordatorios</div>
+            <p class="set-note">MoodTrip no te manda correos ni notificaciones. Para no olvidarte de nada, en <b>Antes de ir</b> puedes añadir el viaje a tu calendario: cada parada con su hora y un aviso el día en que conviene reservar cada entrada.</p>
           </div>
         </div>
       </div>
     </section>
   </div>
-  <div class="wrap">
+  <div class="wrap" hidden inert aria-hidden="true"><!-- planificador antiguo: sin usar, tapado por el flujo nuevo; sus campos los sigue leyendo el código -->
     <header>
       <span class="badge">✦ Planificador de viajes</span>
       <h1>Tu viaje, <span class="grad">a tu medida</span></h1>
@@ -425,7 +430,7 @@
   <div class="modal" id="modal">
     <div class="mcard">
       <div class="mimg" id="mImg"><button class="mclose" id="mClose">✕</button><span class="mtime" id="mTime"></span></div>
-      <div class="mbody"><span class="mcat" id="mCat"></span><h3 id="mName"></h3><div class="mdesc" id="mDesc"></div><div class="minfo" id="mInfo"></div><button class="mfav" id="mFav"></button></div>
+      <div class="mbody"><span class="mcat" id="mCat"></span><h3 id="mName"></h3><div class="mdesc" id="mDesc"></div><div class="minfo" id="mInfo"></div><button class="mfav" id="mFav"></button><div class="mrep" id="mRep"></div></div>
     </div>
   </div>
   <div class="modal" id="authModal">
@@ -447,6 +452,10 @@
 <script src="js/fichas.js"></script>
 <script src="js/motor.js"></script>
 <script src="js/guias-mas.js"></script>
+<script src="js/fuentes.js"></script>
+<script src="js/festivos.js"></script>
+<script src="js/clima.js"></script>
+<script src="js/aeropuertos.js"></script>
 <script src="js/app.js"></script>
 
 </body>

@@ -1,6 +1,8 @@
 // @ts-nocheck — TypeScript comprueba el motor y los datos (npm run tipos); en la interfaz casi todo serían avisos del DOM
 // MoodTrip · pantallas: itinerario, presupuesto, antes de ir, mapas, flujo y cuentas
 // (archivo de la app: scripts clásicos que comparten el ámbito global, en el orden de index.html)
+// las reglas de horarios, cierres, etc. que son de una sola ciudad quedan atadas a ella (ver scopeRules en motor.js)
+if(typeof LAZY_CITIES==="undefined")scopeRules();
 /* ============ Secciones temáticas por mood (lo mejor cerca de tu hotel) ============ */
 function centroide(pool){
   if(!pool)return null;let la=0,lo=0,n=0;
@@ -309,6 +311,20 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
   function shortDate(d){if(!d)return"";const x=new Date(d+"T00:00:00");return isNaN(x)?"":`${x.getDate()} ${MO2[x.getMonth()]}`;}
   function longDay(date0,off){const x=new Date(date0+"T00:00:00");if(isNaN(x))return"";x.setDate(x.getDate()+off);return `${WD[x.getDay()]} ${x.getDate()} ${MO[x.getMonth()]}`;}
   let flowHotelCoord=null;
+  // la ruta de un viaje de varias ciudades: cada ciudad con sus días y el trayecto (estimado) entre ellas
+  function renderRoute(){
+    const box=$("itinRoute");if(!box)return;const R=ITIN&&ITIN.route;
+    if(!R){box.hidden=true;box.innerHTML="";return;}
+    const segs=R.plan.segs;
+    box.innerHTML=`<div class="plabel2">Tu ruta · ${R.plan.total} días</div>`+segs.map((sg,i)=>{
+      const a=sg.day0+1,b=sg.day0+sg.days;
+      return `<button type="button" class="rseg${i===R.cur?" on":""}" data-i="${i}"><span>${escH(cap(sg.dest))}</span><small>días ${a}-${b}</small></button>`+
+        (sg.out?`<div class="rleg">${ico(sg.out.ico)} ${sg.out.mode} a ${escH(sg.out.to)}, día ${b}: ~${sg.out.min>=60?Math.floor(sg.out.min/60)+" h"+(sg.out.min%60?" "+sg.out.min%60:""):sg.out.min+" min"} (${sg.out.km} km, estimado) · <a href="${sg.out.link}" target="_blank" rel="noopener">horario real</a></div>`:"");}).join("");
+    box.hidden=false;
+    box.querySelectorAll(".rseg").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===R.cur)return;
+      R.edits[R.cur]=(ITIN.edits||[]).slice();R.cur=i;lastTrip.edits=(R.edits[i]||[]).slice();
+      generateItin();showScr("scrItin");window.scrollTo({top:0});setTimeout(refreshDayMap,120);});
+  }
   function generateItin(){
     const tp=lastTrip||{};const destino=(tp.dest||$("destino").value||"tu destino");
     const days=Math.min(21,Math.max(1,tp.days||3));
@@ -316,15 +332,24 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     const comp=(typeof sel!=="undefined"&&sel.compania)||"amigos";
     const ritmo=(typeof sel!=="undefined"&&sel.ritmo)||"equi";
     if(typeof sel!=="undefined"){sel.moods=moods;sel.presupuesto=sel.presupuesto||"mid";}
-    const opts={arr:tp.inTime||null,dep:tp.outTime||null,flightIn:tp.inNum||"",flightOut:tp.outNum||"",inDate:tp.inDate||"",presup:(typeof sel!=="undefined"&&sel.presupuesto)||"mid"};
-    const genArgs=[destino,days,moods,ritmo,comp,opts];
+    const opts={arr:tp.inTime||null,dep:tp.outTime||null,flightIn:tp.inNum||"",flightOut:tp.outNum||"",inDate:tp.inDate||"",presup:(typeof sel!=="undefined"&&sel.presupuesto)||"mid",despertar:(typeof sel!=="undefined"&&sel.despertar)||"normal",acceso:(typeof sel!=="undefined"&&sel.acceso)||"no"};
+    let genArgs=[destino,days,moods,ritmo,comp,opts],route=null,segI=0;
+    if(Array.isArray(tp.multi)&&tp.multi.length>1){
+      // varias ciudades: se genera la ciudad que toca; las demás, al pulsarlas en la ruta
+      route=tp.route&&tp.route.sig===JSON.stringify(tp.multi)+tp.inDate?tp.route:{sig:JSON.stringify(tp.multi)+tp.inDate,plan:routePlan(tp.multi,opts),cur:0,edits:{}};
+      tp.route=route;segI=route.cur;const sg=route.plan.segs[segI];
+      genArgs=[sg.dest,sg.days,moods,ritmo,comp,sg.opts];
+      if(!Array.isArray(tp.edits)||!tp.edits.length)tp.edits=(route.edits[segI]||[]).slice();
+    }
     const res=generar(...genArgs);
-    ITIN={plan:res.plan,meta:res.meta,trip:res.trip,key:res.key,city:cap(destino),days,inDate:tp.inDate,hotelCoord:flowHotelCoord,cur:0,genArgs,edits:[],msg:null,budget:tp.budget?{...tp.budget}:null};
+    ITIN={plan:res.plan,meta:res.meta,trip:res.trip,key:res.key,city:cap(genArgs[0]),days:genArgs[1],inDate:genArgs[5].inDate,hotelCoord:route?null:flowHotelCoord,cur:0,genArgs,edits:[],msg:null,budget:tp.budget?{...tp.budget}:null,route,seg:segI};
+    if(typeof track==="function"&&!(Array.isArray(tp.edits)&&tp.edits.length))track("plan",res.key||"auto",res.plan.flat().filter(s=>s.a&&s.a.real).length);
     // viaje guardado con cambios: se vuelven a aplicar (el motor es determinista)
     if(Array.isArray(tp.edits)&&tp.edits.length){let lost=0;tp.edits.forEach(e=>{if(applyEdit(res.trip,e).ok)ITIN.edits.push(e);else lost++;});tp.edits=null;redrawAllDays();
       if(lost)ITIN.msg={day:0,bad:true,txt:`No he podido volver a aplicar ${lost} de tus ${lost+ITIN.edits.length} cambios: con el plan de hoy ya no caben o ese sitio ya no está. El resto sigue como lo dejaste.`};}
     ITIN.guide=tripGuide(res.trip,res.plan);
-    $("itinCity").textContent=`Tu viaje a ${ITIN.city}`;
+    $("itinCity").textContent=ITIN.route?`Tu viaje: ${ITIN.route.plan.segs.map(x=>cap(x.dest)).join(" → ")}`:`Tu viaje a ${ITIN.city}`;
+    renderRoute();
     const nights=Math.max(1,days-1);
     $("itinMeta").textContent=`${days} ${days===1?"día":"días"} · ${nights} ${nights===1?"noche":"noches"}`;
     if(isAuto(ITIN.key)){const b=document.createElement("div");b.className="auto-badge";b.title="Sitios reales sacados de Wikipedia/Wikidata y OpenStreetMap, ordenados por lo conocidos que son. Sin IA.";b.innerHTML=`${ico("sparkles")} Guía automática · Wikipedia y OpenStreetMap`;$("itinMeta").appendChild(b);}
@@ -338,7 +363,8 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     loadWeather();
     ITIN.events=null;loadEvents(ITIN.key,ITIN.inDate,days).then(ev=>{if(ITIN&&ITIN.key===res.key){ITIN.events=ev||[];renderEvents();}});
     paintDayList();
-    renderItinDay(0);
+    // durante el viaje, se abre en el día de hoy
+    {const td=tripDayToday();renderItinDay(td?td.d:0);}
   }
   function paintAdjust(){
     let box=$("itinAdj");if(!box){box=document.createElement("details");box.id="itinAdj";box.className="itin-adj";const dl=$("dayList");dl.parentNode.insertBefore(box,dl);}
@@ -463,11 +489,37 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     const sl=s.slot;if(!sl)return "";const exc=sl.label==="Excursión",mov=EDIT_MOVABLE.has(sl.cat)&&!exc;
     return `<div class="dacts">${mov?`<button class="dact" data-act="up" title="Adelantar" aria-label="Adelantar">${ico("arrow","r-up")}</button><button class="dact" data-act="down" title="Retrasar" aria-label="Retrasar">${ico("arrow","r-down")}</button>`:""}${exc?"":`<button class="dact" data-act="time" title="Cambiar la hora o lo que dura">${ico("clock")} Hora</button>`}${sl.item&&["sight","foto","compras","souvenir"].includes(sl.cat)&&!exc&&ITIN.plan.length>1?`<button class="dact" data-act="mvday" title="Pasar esta parada a otro día">${ico("calendar")} Otro día</button>`:""}${sl.cat!=="pausa"?`<button class="dact" data-act="swap" title="Cambiar por otra opción cercana">${ico("refresh")} Cambiar</button>`:""}<button class="dact" data-act="del" title="Quitar del plan" aria-label="Quitar">${ico("x")}</button></div>`;
   }
+  // ===== Durante el viaje: «Hoy» (qué toca ahora, lo siguiente, cómo llegar y «voy tarde») =====
+  function tripDayToday(){
+    if(!ITIN||!ITIN.trip||!ITIN.trip.opts.inDate)return null;
+    const N=nowAt(ITIN.trip.cc),d=Math.round((new Date(N.iso+"T12:00:00")-new Date(ITIN.trip.opts.inDate+"T12:00:00"))/864e5);
+    return d>=0&&d<ITIN.trip.dias?{d,N}:null;
+  }
+  function renderNow(i){
+    const box=$("itinNow");if(!box)return;const td=tripDayToday();
+    if(!td||td.d!==i){box.hidden=true;box.innerHTML="";return;}
+    const {N}=td,T=ITIN.trip,{cur,next}=nowNext(T,i,N.min),nm=x=>x.slot.item?x.slot.item.nm:slotName(x.slot);
+    const go=x=>{const c=x&&(x.slot.item&&x.slot.item.c||x.slot.at);return c?`<a href="https://www.google.com/maps/dir/?api=1&destination=${c[0]},${c[1]}&travelmode=walking" target="_blank" rel="noopener">${ico("route")} Cómo llegar</a>`:"";};
+    let p="";
+    if(cur)p+=`<p class="now-p">Ahora: <b>${escH(nm(cur))}</b>, hasta las ${hm(cur.end)}.</p>`;
+    if(next){const m=next.start-N.min;p+=`<p class="now-p">Lo siguiente: <b>${escH(nm(next))}</b> a las ${hm(next.start)} (${m<60?`en ${m} min`:`en ${Math.floor(m/60)} h ${m%60?m%60+" min":""}`})${next.tr?`, con ${next.tr} min de trayecto`:""}.</p>`;}
+    if(!cur&&!next)p+=`<p class="now-p">Por hoy ya está todo. ${i<T.dias-1?"Mañana sigue el plan.":"¡Buen viaje de vuelta!"}</p>`;
+    box.innerHTML=`<div class="now-h"><span>${ico("clock")} Hoy · ${hm(N.min)} en ${escH(ITIN.city)}${N.fake?" (hora de prueba)":""}</span></div>${p}
+      <div class="now-acts">${next?go(next):""}${next?[15,30,60].map(m=>`<button type="button" class="nowLate" data-m="${m}">${ico("clock")} Voy ${m<60?m+" min":"1 h"} tarde</button>`).join(""):""}</div>`;
+    box.hidden=false;
+    box.querySelectorAll(".nowLate").forEach(lb=>lb.onclick=()=>{
+      const D=T.days[i],k=D.slots.indexOf(next.slot);if(k<0)return;
+      const at=Math.ceil((next.start+ +lb.dataset.m)/5)*5;
+      // la parada siguiente pasa a la hora a la que llegas de verdad; si así no cabe todo, se quita lo que menos importa
+      runEdit(i,{d:i,op:"time",i:k,ref:slotRef(D,next.slot),at},`He movido ${slotName(next.slot)} a las ${hm(at)}, que es cuando llegas, y rehecho el resto del día.`);
+      renderNow(i);});
+  }
   function renderItinDay(i){
     if(!ITIN)return;
     if(ITIN.msg&&ITIN.msg.day!==i)ITIN.msg=null;
     ITIN.cur=i;
     $("scrItin").classList.remove("guide-on");
+    renderNow(i);
     markDayList(i);
     const m=ITIN.meta[i]||{};
     const stops=ITIN.plan[i].filter(s=>!(s.a&&s.a.marker));
@@ -574,6 +626,7 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     const r=applyEdit(ITIN.trip,e);
     if(!r.ok){ITIN.msg={day:i,bad:true,txt:r.why||"No se puede hacer ese cambio."};redrawDay(i);return false;}
     ITIN.edits.push(e);syncSavedEdits();
+    if(typeof track==="function"&&/^(del|swap|repl|add|own|mvday|move|time)$/.test(e.op))track("ed_"+e.op,ITIN.key||"auto",null);
     if(e.op==="mvday"||e.op==="days")redrawAllDays();
     ITIN.msg={day:i,txt:okMsg+(r.dropped&&r.dropped.length?` Para que todo quepa he quitado ${r.dropped.join(" y ")}.`:"")+" Horario recalculado.",undo:true};
     redrawDay(i);return true;
@@ -628,8 +681,8 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     const durOpt=(def)=>[30,45,60,90,120].map(d=>`<option value="${d}"${d===def?" selected":""}>${fmtDur(d)}</option>`).join("");
     box.innerHTML=`<h3>${ico("plus")} Añadir al día</h3>
       <div class="dadd-sec"><b>Cerca de lo que ya tienes</b>${cands.length?`<ul class="dadd-l">${cands.map((c,n)=>`<li><span><b>${esc(shortNm(c.a.nm))}</b> · ${c.km<0.3?"al lado":c.km.toFixed(1).replace(".",",")+" km"} · ${fmtDur(c.a.dur||60)}${c.dropped.length?` <em>(para que quepa quitaría ${esc(c.dropped.join(" y "))})</em>`:""}</span><button type="button" data-n="${n}">Añadir</button></li>`).join("")}</ul>`:`<p class="dnote">Hoy no cabe nada más cerca: quita una parada o añade tiempo libre.</p>`}</div>
-      <div class="dadd-sec"><b>Un sitio tuyo</b><div class="dadd-r"><input type="text" class="dadd-q" placeholder="Nombre del sitio: una tienda, un bar, un museo…" maxlength="80"><select class="dadd-dur">${durOpt(60)}</select><button type="button" class="dadd-own">Buscar y añadir</button></div><p class="dnote">Lo busco en OpenStreetMap dentro de ${esc(ITIN.city)} y lo coloco donde menos trayecto suma.</p></div>
-      <div class="dadd-sec"><b>Tiempo libre</b><div class="dadd-r"><select class="dadd-pd">${durOpt(60)}</select><select class="dadd-after">${after.map(x=>`<option value="${x.k}">después de ${esc(slotName(x.sl))}</option>`).join("")}</select><button type="button" class="dadd-pause">Añadir</button></div></div>`;
+      <div class="dadd-sec"><b>Un sitio tuyo</b><div class="dadd-r"><input type="text" class="dadd-q" placeholder="Nombre del sitio: una tienda, un bar, un museo…" maxlength="80"><select class="dadd-dur" aria-label="Duración">${durOpt(60)}</select><button type="button" class="dadd-own">Buscar y añadir</button></div><p class="dnote">Lo busco en OpenStreetMap dentro de ${esc(ITIN.city)} y lo coloco donde menos trayecto suma.</p></div>
+      <div class="dadd-sec"><b>Tiempo libre</b><div class="dadd-r"><select class="dadd-pd" aria-label="Tiempo libre">${durOpt(60)}</select><select class="dadd-after" aria-label="Después de qué parada">${after.map(x=>`<option value="${x.k}">después de ${esc(slotName(x.sl))}</option>`).join("")}</select><button type="button" class="dadd-pause">Añadir</button></div></div>`;
     box.querySelectorAll(".dadd-l button").forEach(b=>b.onclick=()=>{const c=cands[+b.dataset.n];runEdit(i,{d:i,op:"add",nm:c.a.nm},`${shortNm(c.a.nm)} añadido.`);});
     box.querySelector(".dadd-pause").onclick=()=>{const af=+box.querySelector(".dadd-after").value;runEdit(i,{d:i,op:"pause",after:af,afterRef:slotRef(D,D.slots[af]),dur:+box.querySelector(".dadd-pd").value},"Tiempo libre añadido.");};
     const own=box.querySelector(".dadd-own"),qi=box.querySelector(".dadd-q");
@@ -718,11 +771,19 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     if(G.closures&&G.closures.length)h+=card("alert","Días de cierre",`<ul class="gl">${G.closures.map(c=>`<li><b>${c.n}</b> cierra ${c.txt}${c.today?` · <span class="bad">¡y el día ${c.d+1} lo es! Cámbialo en ese día.</span>`:""}</li>`).join("")}</ul>${G.dated?"":`<p class="gp dim">Pon la fecha del viaje y te avisamos si algo cae en su día de cierre.</p>`}`);
     if(G.hours&&G.hours.length)h+=card("calendar","Horarios que mandan",`<p class="gp">Estos sitios cierran pronto: el plan ya los coloca para que llegues abiertos, pero no te entretengas antes.</p><ul class="gl">${G.hours.map(x=>`<li><b>${x.n}</b> · día ${x.d+1}: abre de ${x.o} a ${x.c}${x.late?` · <span class="bad">con tus cambios llegas tarde</span>`:` · vas a las ${x.time}`}</li>`).join("")}</ul>${G.dated?"":`<p class="gp dim">Sin fecha usamos el horario de invierno, que es el más corto. Con la fecha ajustamos al horario de esa época.</p>`}`);
     if(G.clubs&&G.clubs.length)h+=card("music","Discotecas: qué noches abren",`<ul class="gl">${G.clubs.map(c=>`<li><b>${c.n}</b> · día ${c.d+1}: suele abrir ${c.txt}${c.months?` (solo ${c.months})`:""}${c.open===false?` · <span class="bad">esa noche no abre</span>`:""}</li>`).join("")}</ul><p class="gp dim">${G.dated?"Cada discoteca va en una noche en que suele abrir.":"Pon la fecha del viaje y colocamos cada discoteca en una noche en que abra."} Aun así, mira su agenda antes: hay noches privadas, cierres por vacaciones y fiestas que cambian de sala.</p>`);
+    h+=card("download","Llévatelo",`<p class="gp">El viaje en tu calendario, con cada parada a su hora${G.books&&G.books.length?" y un aviso el día en que conviene reservar cada entrada":""}, o las paradas en tu app de mapas (sirve sin conexión en Organic Maps u OsmAnd).</p><p class="gp"><button type="button" class="gbtn" id="expICS"${ITIN.trip&&ITIN.trip.opts.inDate?"":" disabled"}>${ico("calendar")} Añadir al calendario (.ics)</button> <button type="button" class="gbtn" id="expGPX">${ico("pin")} Paradas para el mapa (.gpx)</button></p>${ITIN.trip&&ITIN.trip.opts.inDate?"":`<p class="gp dim">Para el calendario hace falta la fecha del viaje.</p>`}`);
+    if(G.aero){const A=G.aero;
+      h+=card("plane","Desde el aeropuerto",`<p class="gp"><b>${escH(A.ap)}</b></p><ul class="gl">${A.o.map(([m,c,mi,p,hr])=>`<li><b>${escH(cap(m))}</b>: ${escH(c)}${mi?` · ${mi} min`:""}${p?` · ${escH(p)}`:""}${hr?` · ${escH(hr)}`:""}</li>`).join("")}</ul><p class="gp dim">Comprobado ${escH(A.d)} en ${escH(A.f)}. Precios y horarios cambian: confírmalos antes de ir.</p>`);}
+    if(G.sleep)h+=card("pin","Dónde dormir",`<p class="gp">Con este plan, lo que más a mano te queda es dormir ${G.sleep.near?`cerca de <b>${esc(G.sleep.near)}</b>`:"en el centro del plan"}: desde ahí, la mitad de las paradas están a menos de ${G.sleep.med} min a pie${G.sleep.far>G.sleep.med+5?` y casi todas a menos de ${G.sleep.far}`:""}${G.sleep.fiesta?", y la noche queda cerca para volver andando":""}.</p><p class="gp"><a href="https://www.google.com/maps/search/alojamiento/@${G.sleep.c[0]},${G.sleep.c[1]},16z" target="_blank" rel="noopener">Ver alojamientos por esa zona en el mapa</a></p><p class="gp dim">No reservamos ni cobramos nada: solo te decimos dónde te conviene buscar.</p>`);
     h+=card("route","Cómo moverte",`<p class="gp">${G.transit||"Muévete en transporte público: busca la app oficial de transporte de la ciudad y paga con tarjeta contactless donde se pueda."}</p>${G.fare?`<p class="gp dim">Billete: ${G.fare}.</p>`:""}<p class="gp dim">Entre parada y parada el plan te dice si ir andando, en bici, en bus o en taxi, con el tiempo de cada opción${TRANSIT_ON?"; en los tramos largos, «Ver líneas y paradas» te da la línea, la dirección y dónde subir y bajar":""}.</p>${TRANSIT_ON?`<p class="gp dim">Rutas de transporte: <a href="https://transitous.org/sources/" target="_blank" rel="noopener">Transitous y sus fuentes</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://github.com/asiernozalortega33-creator/moodtrip" target="_blank" rel="noopener">código abierto</a></p>`:""}`);
     if(G.meal||G.tip)h+=card("utensils",`Horarios y costumbres${G.country?" · "+G.country:""}`,`${G.meal?`<p class="gp"><b>A qué hora se come.</b> ${G.meal} El plan ya sigue estos horarios.</p>`:""}${G.tip?`<p class="gp"><b>Propinas.</b> ${G.tip}</p>`:""}`);
     h+=card("calendar","Cómo está montado tu viaje",`<p class="gp">${G.ritmo||""}</p><ul class="gl"><li><b>Llegada:</b> día corto, sin entradas a hora fija por si el vuelo se retrasa.</li><li><b>Días de barrio:</b> cada día en una zona, para no cruzar la ciudad. Lo más visitado, a primera hora.</li>${G.ritmo&&/excursi/.test(G.ritmo)?`<li><b>Excursión:</b> sales temprano y vuelves para cenar.</li>`:""}<li><b>Último día:</b> ligero y céntrico, para ir al aeropuerto sin prisas.</li></ul>${G.dated?"":`<p class="gp dim">Con la fecha del viaje, el atardecer va a la hora exacta de la puesta de sol.</p>`}`);
     if(G.auto)h+=card("sparkles","De dónde salen los sitios",`<p class="gp">${ITIN.city} aún no tiene guía hecha a mano: los sitios salen de Wikipedia/Wikidata y OpenStreetMap, ordenados por lo conocidos que son. Donde no hay un sitio fiable no te lo inventamos: te abrimos el mapa de esa zona.</p>`);
     $("itinGuide").innerHTML=h;
+    const saveFile=(txt,name,type)=>{const u=URL.createObjectURL(new Blob([txt],{type}));const l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);};
+    const fn=norm(ITIN.city).replace(/[^a-z0-9]+/g,"-");
+    const bi=$("expICS");if(bi)bi.onclick=()=>{const t=tripICS(ITIN.trip,ITIN.plan,ITIN.guide);if(t)saveFile(t,`viaje-${fn}.ics`,"text/calendar");else if(typeof flash==="function")flash("Pon la fecha del viaje para añadirlo al calendario");};
+    const bg=$("expGPX");if(bg)bg.onclick=()=>{const t=tripGPX(ITIN.trip,ITIN.plan);if(t)saveFile(t,`viaje-${fn}.gpx`,"application/gpx+xml");};
     $("itinGuide").querySelectorAll("input[type=checkbox]").forEach(x=>x.onchange=()=>{const c=guideChecks();c[x.dataset.k]=x.checked;try{localStorage.setItem("em_chk_"+norm(ITIN.city),JSON.stringify(c));}catch(e){}});
     const nx=$("itinNextDay");if(nx)nx.innerHTML="Empezar el día 1 "+ico("arrow");
     const mm=document.querySelector("#scrItin .itin-main");if(mm)mm.scrollTop=0;window.scrollTo({top:0});
@@ -885,7 +946,8 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     const curated=!!resolveKey(dest);
     const sub=$("formSub");
     if(sub)sub.textContent=curated?"Analizando destinos, vuelos, hoteles y experiencias…":`Buscando sitios reales en ${cap(dest)}: bares, salas, mercados y miradores…`;
-    let done=false;const ready=ensureCity(dest).catch(()=>null).then(k=>{done=true;return k;});
+    const dests=lastTrip&&lastTrip.multi?lastTrip.multi.map(x=>x.dest):[dest];
+    let done=false;const ready=Promise.all(dests.map(d=>ensureCity(d).catch(()=>null))).then(ks=>{done=true;return ks[0];});
     const finish=()=>ready.then(()=>{generateItin();afterForming();});
     const total=3200,C=553;
     const fg=$("ringFg"),pct=$("ringPct");
@@ -1046,13 +1108,15 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
   function persistSaved(a){localStorage.setItem("em_trips"+userSuffix(),JSON.stringify(a));if(window.cloudPush)window.cloudPush();}
   function saveTrip(){
     if(!ITIN){if(typeof flash==="function")flash("Genera un itinerario primero");return;}
+    if(typeof track==="function"&&(sessionUser()||saveTrip._anon))track("guardar",ITIN.key||"auto",null);
     if(!sessionUser()&&!saveTrip._anon){
       openAuth("up",()=>{saveTrip._anon=!sessionUser();saveTrip();saveTrip._anon=false;},"Crea tu cuenta para que tus viajes queden guardados a tu nombre.");
       return;
     }
     const b=estBudget(),mid=r=>Math.round((r[0]+r[1])/2/10)*10;
     const t={city:ITIN.city,key:ITIN.key||null,days:ITIN.days,nights:b.n,total:mid(b.fl)+mid(b.al)+mid(b.ex),inDate:(lastTrip&&lastTrip.inDate)||"",moods:[...flowMoods],
-      compania:(sel&&sel.compania)||"amigos",ritmo:(sel&&sel.ritmo)||"equi",presupuesto:(sel&&sel.presupuesto)||"mid",edits:(ITIN.edits||[]).slice(),budget:ITIN.budget?{...ITIN.budget}:null,saved:Date.now()};
+      compania:(sel&&sel.compania)||"amigos",ritmo:(sel&&sel.ritmo)||"equi",presupuesto:(sel&&sel.presupuesto)||"mid",despertar:(sel&&sel.despertar)||"normal",acceso:(sel&&sel.acceso)||"no",edits:(ITIN.edits||[]).slice(),budget:ITIN.budget?{...ITIN.budget}:null,saved:Date.now()};
+    if(ITIN.route){const R=ITIN.route;t.city=R.plan.segs.map(x=>cap(x.dest)).join(" → ");t.days=R.plan.total;t.multi=lastTrip.multi;t.seg=R.cur;t.routeEdits={...R.edits,[R.cur]:(ITIN.edits||[]).slice()};}
     const a=loadSaved();const i=a.findIndex(x=>x.city===t.city&&x.days===t.days);
     if(i>=0)a[i]=t;else a.unshift(t);
     persistSaved(a);
@@ -1061,7 +1125,7 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
 
   // ===== Pantalla 10 · mis viajes guardados =====
   let savedTab="all";
-  function tripHero(t){if(t.key&&typeof DB!=="undefined"&&DB[t.key]&&typeof IMG!=="undefined"){const s=DB[t.key].find(x=>x.cat==="sight"&&IMG[x.nm]);if(s)return IMG[s.nm];}return null;}
+  function tripHero(t){if(t.key&&typeof DB!=="undefined"&&DB[t.key]&&typeof IMG!=="undefined"){const s=DB[t.key].find(x=>x.cat==="sight"&&IMG[x.nm]);if(s)return IMG[s.nm];}return (t.key&&typeof HERO_IMG!=="undefined"&&HERO_IMG[t.key])||null;}
   function agoTxt(ts){const d=Math.floor((Date.now()-ts)/864e5);if(d<1)return"Guardado hoy";if(d===1)return"Guardado hace 1 día";return`Guardado hace ${d} días`;}
   function renderSaved(){
     const list=$("savedList");list.innerHTML="";
@@ -1077,9 +1141,10 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
       el.querySelector(".theart").onclick=e=>{e.stopPropagation();persistSaved(loadSaved().filter(x=>!(x.city===t.city&&x.days===t.days)));renderSaved();if(typeof flash==="function")flash("Viaje eliminado");};
       el.onclick=()=>{
         inDest.value=t.city;delete inDest.dataset.key;
-        lastTrip={dest:t.city,days:t.days,inNum:"",inDate:t.inDate||"",inTime:"",outNum:"",outDate:"",outTime:"",edits:t.edits||[],budget:t.budget||null};
+        lastTrip={dest:t.multi?t.multi[0].dest:t.city,days:t.days,inNum:"",inDate:t.inDate||"",inTime:"",outNum:"",outDate:"",outTime:"",edits:t.edits||[],budget:t.budget||null};
+        if(t.multi){lastTrip.multi=t.multi;lastTrip.route={sig:JSON.stringify(t.multi)+(t.inDate||""),plan:routePlan(t.multi,{inDate:t.inDate||"",presup:t.presupuesto||"mid"}),cur:t.seg||0,edits:t.routeEdits||{}};}
         flowMoods.clear();(t.moods||[]).forEach(m=>flowMoods.add(m));
-        if(typeof sel!=="undefined"){if(t.compania)sel.compania=t.compania;if(t.ritmo)sel.ritmo=t.ritmo;if(t.presupuesto)sel.presupuesto=t.presupuesto;}
+        if(typeof sel!=="undefined"){if(t.compania)sel.compania=t.compania;if(t.ritmo)sel.ritmo=t.ritmo;if(t.presupuesto)sel.presupuesto=t.presupuesto;sel.despertar=t.despertar||"normal";sel.acceso=t.acceso||"no";}
         ensureCity(t.city).catch(()=>null).then(()=>{generateItin();showScr("scrItin");window.scrollTo({top:0});setTimeout(refreshDayMap,120);});
       };
       list.appendChild(el);
@@ -1238,22 +1303,8 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
   function paintNav(){const u=sessionUser();const b=$("navProfile");if(b)b.innerHTML=u?('<span style="font-weight:700;font-size:.92rem">'+(u.name||"?").trim().charAt(0).toUpperCase()+"</span>"):ico("user");}
   paintNav();
   function showSettings(){
-    const th=localStorage.getItem("em_theme")||"oscuro";
-    [...$("segTheme").children].forEach(b=>b.classList.toggle("on",b.dataset.th===th));
-    let nf;try{nf=JSON.parse(localStorage.getItem("em_notifs")||'{"ofertas":true,"record":true,"news":false}');}catch(e){nf={ofertas:true,record:true,news:false};}
-    document.querySelectorAll("#scrSettings .sw").forEach(s=>s.classList.toggle("on",!!nf[s.dataset.k]));
     showScr("scrSettings");
   }
-  [...$("segTheme").children].forEach(b=>b.onclick=()=>{
-    localStorage.setItem("em_theme",b.dataset.th);
-    [...$("segTheme").children].forEach(x=>x.classList.remove("on"));b.classList.add("on");
-    if(b.dataset.th!=="oscuro"&&typeof flash==="function")flash("El modo claro llegará muy pronto ✨");
-  });
-  document.querySelectorAll("#scrSettings .sw").forEach(s=>s.onclick=()=>{
-    s.classList.toggle("on");
-    let nf;try{nf=JSON.parse(localStorage.getItem("em_notifs")||"{}");}catch(e){nf={};}
-    nf[s.dataset.k]=s.classList.contains("on");localStorage.setItem("em_notifs",JSON.stringify(nf));
-  });
   document.querySelectorAll(".acc-side").forEach(side=>side.addEventListener("click",e=>{
     const b=e.target.closest(".acc-item");if(!b)return;
     const n=b.dataset.nav;
@@ -1268,7 +1319,8 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
   function buildChips(containerId,data,key){const c=$(containerId);if(!c)return;data.forEach(o=>{const el=document.createElement("div");el.className="pchip";el.innerHTML=`${o.svg?ico(o.svg):""}<span>${o.nm}</span>`;el.onclick=()=>{[...c.children].forEach(x=>x.classList.remove("on"));el.classList.add("on");if(typeof sel!=="undefined")sel[key]=o.id;};c.appendChild(el);});}
   function presel(containerId,data,key,id){const c=$(containerId);const idx=data.findIndex(o=>o.id===id);if(idx>=0&&c.children[idx]){c.children[idx].classList.add("on");if(typeof sel!=="undefined")sel[key]=id;}}
   if(typeof COMPANIA!=="undefined"){buildChips("pCompania",COMPANIA,"compania");buildChips("pPresup",PRESUP,"presupuesto");buildChips("pRitmo",RITMO,"ritmo");
-    presel("pCompania",COMPANIA,"compania","amigos");presel("pPresup",PRESUP,"presupuesto","mid");presel("pRitmo",RITMO,"ritmo","equi");}
+    presel("pCompania",COMPANIA,"compania","amigos");presel("pPresup",PRESUP,"presupuesto","mid");presel("pRitmo",RITMO,"ritmo","equi");
+    buildChips("pDespertar",DESPERTAR,"despertar");buildChips("pAcceso",ACCESO,"acceso");presel("pDespertar",DESPERTAR,"despertar","normal");presel("pAcceso",ACCESO,"acceso","no");}
 
   // Resumen rápido (tarjeta lateral de preferencias)
   function nmOf(data,id){const f=data.find(o=>o.id===id);return f?f.nm:"—";}
@@ -1322,6 +1374,13 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     if(typeof DESTINOS!=="undefined"){const dl=$("destList");if(dl)DESTINOS.forEach(d=>{const o=document.createElement("option");o.value=d.n+(d.c&&d.c!==d.n?" · "+d.c:"");dl.appendChild(o);});}
     const c=$("manualDays");if(c){[2,3,4,5,7].forEach(n=>{const b=document.createElement("button");b.className="mday"+(n===4?" on":"");b.textContent=n+" días";b.onclick=()=>{[...c.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");manualDaysVal=n;};c.appendChild(b);});}
   })();
+  // ===== Viaje de varias ciudades: más filas de ciudad + días =====
+  function addRouteRow(v,d){
+    const box=$("manualRoute");if(!box)return;const row=document.createElement("div");row.className="mroute-row";
+    row.innerHTML=`<input list="destList" placeholder="Siguiente ciudad" autocomplete="off" value="${escH(v||"")}"><select aria-label="Días en esa ciudad">${[2,3,4,5,6,7].map(n=>`<option value="${n}"${n===(d||3)?" selected":""}>${n} días</option>`).join("")}</select><button type="button" aria-label="Quitar">×</button>`;
+    row.querySelector("button").onclick=()=>row.remove();box.appendChild(row);row.querySelector("input").focus();
+  }
+  if($("manualAddCity"))$("manualAddCity").onclick=()=>{if($("manualRoute").children.length<4)addRouteRow();};
   function startManual(){
     const raw=$("manualDest").value.trim();const msg=$("manualMsg");
     if(!raw){msg.textContent="Escribe un destino.";return;}
@@ -1332,6 +1391,9 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     inDest.value=dest;delete inDest.dataset.key; // resolveKey lo busca por nombre/ALIAS
     flowHotelCoord=null;
     lastTrip={dest:dest,days:manualDaysVal,inNum:"",inDate:($("manualDate")&&$("manualDate").value)||"",inTime:"",outNum:"",outDate:"",outTime:""};
+    // varias ciudades: cada una con sus días; el día del cambio cuenta en las dos
+    const extra=[...document.querySelectorAll("#manualRoute .mroute-row")].map(r=>({dest:r.querySelector("input").value.split(" · ")[0].trim(),days:+r.querySelector("select").value})).filter(x=>x.dest);
+    if(extra.length){const legs=[{dest,days:Math.max(2,manualDaysVal)},...extra];lastTrip.multi=legs;lastTrip.days=legs.reduce((a,x)=>a+x.days,0)-(legs.length-1);}
     moodPrev="scrManual";
     showScr("scrMood");
     if(anok())anime({targets:"#scrMood .mood-head,#scrMood .bubbles .bub,#scrMood .mood-foot",opacity:[0,1],translateY:[16,0],delay:anime.stagger(40),duration:480,easing:"easeOutCubic"});
@@ -1457,7 +1519,12 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
   // compartir: enlace profundo que abre ESTE viaje directamente
   function shareTrip(){
     if(!ITIN){try{navigator.clipboard.writeText(location.origin+location.pathname);}catch(e){}return;}
-    const url=location.origin+location.pathname+"#demo="+encodeURIComponent(ITIN.city)+"/"+ITIN.days+"/"+encodeURIComponent([...flowMoods].join(",")||"cultural")+"/itin";
+    // el viaje entero en el enlace (destino o ruta, días, fecha, moods, compañía, ritmo, presupuesto, preferencias y tus
+    // cambios): quien lo abre ve el mismo plan, y si lo toca cambia su copia, no la tuya. No pasa por ningún servidor.
+    const R=ITIN.route,st={v:1,d:R?null:ITIN.city,mu:R?lastTrip.multi:null,s:R?R.cur:0,n:ITIN.days,f:(lastTrip&&lastTrip.inDate)||"",m:[...flowMoods],
+      c:(sel&&sel.compania)||"amigos",r:(sel&&sel.ritmo)||"equi",p:(sel&&sel.presupuesto)||"mid",w:(sel&&sel.despertar)||"normal",a:(sel&&sel.acceso)||"no",e:(ITIN.edits||[]).slice()};
+    const b64=btoa(unescape(encodeURIComponent(JSON.stringify(st)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    const url=location.origin+location.pathname+"#viaje="+b64;
     if(navigator.share){navigator.share({title:"Mi viaje a "+ITIN.city+" · Explora Mood",url:url}).catch(()=>{});return;}
     try{navigator.clipboard.writeText(url);if(typeof flash==="function")flash("Enlace del viaje copiado ✨");}catch(e){}
   }
@@ -1477,19 +1544,35 @@ document.getElementById("redo").onclick=()=>{document.getElementById("result").c
     anime({targets:".land-plane",translateX:[-70,70],translateY:[0,-10],opacity:[0,.9],duration:9000,easing:"easeInOutSine",direction:"alternate",loop:true});
   }
 
+  // enlace compartido: #viaje=… abre ese mismo viaje (con sus cambios)
+  (function(){
+    const mm=location.hash.match(/^#viaje=([A-Za-z0-9_-]+)/);if(!mm)return;
+    let st=null;try{st=JSON.parse(decodeURIComponent(escape(atob(mm[1].replace(/-/g,"+").replace(/_/g,"/")))));}catch(e){st=null;}
+    if(!st||st.v!==1)return;
+    const dest=st.mu?st.mu[0].dest:st.d;if(!dest)return;
+    inDest.value=dest;delete inDest.dataset.key;
+    lastTrip={dest,days:st.n,inNum:"",inDate:st.f||"",inTime:"",outNum:"",outDate:"",outTime:"",edits:Array.isArray(st.e)?st.e:[]};
+    if(st.mu){lastTrip.multi=st.mu;lastTrip.route={sig:JSON.stringify(st.mu)+(st.f||""),plan:routePlan(st.mu,{inDate:st.f||"",presup:st.p}),cur:st.s||0,edits:{}};}
+    (st.m||[]).forEach(x=>flowMoods.add(x));
+    if(typeof sel!=="undefined"){sel.compania=st.c;sel.ritmo=st.r;sel.presupuesto=st.p;sel.despertar=st.w||"normal";sel.acceso=st.a||"no";sel.moods=st.m||[];}
+    Promise.all((st.mu||[{dest}]).map(x=>ensureCity(x.dest).catch(()=>null))).then(()=>{generateItin();showScr("scrItin");window.scrollTo({top:0});setTimeout(refreshDayMap,150);if(typeof flash==="function")flash("Viaje compartido: si lo cambias, cambias tu copia");});
+  })();
   // hook de pruebas: #demo=Destino/dias/mood1,mood2/pantalla(itin|form|mood|prefs)
   (function(){
     const m=location.hash.match(/^#demo=([^/]+)\/(\d+)\/([^/]+)(?:\/(\w+))?(?:\/(\d{4}-\d\d-\d\d))?/);
     if(!m)return;
-    const dest=decodeURIComponent(m[1]),days=+m[2],moods=decodeURIComponent(m[3]).split(","),target=m[4]||"itin";
+    // varias ciudades: Destino1:días~Destino2:días
+    const raw=decodeURIComponent(m[1]),multi=raw.includes("~")?raw.split("~").map(x=>{const [d,n]=x.split(":");return {dest:d,days:+n||3};}):null;
+    const dest=multi?multi[0].dest:raw,days=multi?multi.reduce((a,x)=>a+x.days,0)-(multi.length-1):+m[2],moods=decodeURIComponent(m[3]).split(","),target=m[4]||"itin";
     window.anime=undefined;
     inDest.value=dest;delete inDest.dataset.key;
     lastTrip={dest:dest,days:days,inNum:"",inDate:m[5]||"",inTime:"",outNum:"",outDate:"",outTime:""};
+    if(multi)lastTrip.multi=multi;
     moods.forEach(x=>flowMoods.add(x));
     if(target==="mood"){showScr("scrMood");return;}
     if(target==="prefs"){if(typeof updatePrefSummary==="function")updatePrefSummary();showScr("scrPrefs");return;}
     if(target==="form"){showForming();return;}
-    ensureCity(dest).catch(()=>null).then(()=>demoGo(target));
+    Promise.all((multi||[{dest}]).map(x=>ensureCity(x.dest).catch(()=>null))).then(()=>demoGo(target));
   })();
   function demoGo(target){
     if(target==="print"){generateItin();buildPrintView();showScr("scrItin");return;}

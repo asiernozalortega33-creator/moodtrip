@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "types": []
   },
-  "files": ["types/globals.d.ts", "js/base.js", "js/guias.js", "js/fichas.js", "js/motor.js", "js/guias-mas.js", "js/app.js"]
+  "files": ["types/globals.d.ts", "js/base.js", "js/guias.js", "js/fichas.js", "js/motor.js", "js/guias-mas.js", "js/fuentes.js", "js/festivos.js", "js/clima.js", "js/aeropuertos.js", "js/app.js"]
 }

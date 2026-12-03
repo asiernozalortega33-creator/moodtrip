@@ -1,0 +1,102 @@
+{
+"minsk": [
+[
+"Lido (Minsk)",
+53.90196,
+27.54962
+],
+[
+"Kuhmistr",
+53.90145,
+27.56552
+],
+[
+"Gambrinus (Minsk)",
+53.90385,
+27.5557
+]
+],
+"mykonos": [
+[
+"Cosmo Café (Mykonos)",
+37.44293,
+25.32788
+],
+[
+"Vegera (Mykonos)",
+37.44738,
+25.32709
+],
+[
+"Katerina's (Little Venice)",
+37.44674,
+25.32578
+]
+],
+"biarritz": [
+[
+"La Belloteka",
+43.48063,
+-1.56248
+],
+[
+"Café du Commerce (Biarritz)",
+43.4814,
+-1.56295
+],
+[
+"Miremont",
+43.48256,
+-1.56156
+]
+],
+"heidelberg": [
+[
+"Zum Roten Ochsen",
+49.41281,
+8.71339
+],
+[
+"Vetter's Alt Heidelberger Brauhaus",
+49.41272,
+8.70967
+],
+[
+"Wirtshaus zum Spreisel",
+49.41309,
+8.70914
+],
+[
+"Zum Seppl",
+49.41276,
+8.71318
+]
+],
+"zermatt": [
+[
+"L'Atelier Grandsire",
+46.02253,
+7.75077
+],
+[
+"Bäckerei Fuchs",
+46.02244,
+7.7507
+],
+[
+"Brasserie Uno",
+46.01915,
+7.7475
+],
+[
+"Ferdinand by Cervo",
+46.02194,
+7.7543
+],
+[
+"Hennu Stall",
+46.00867,
+7.73746
+]
+]
+}

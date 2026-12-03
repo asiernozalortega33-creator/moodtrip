@@ -1,0 +1,72 @@
+{
+"londres": [
+[
+"WatchHouse Tower Bridge",
+51.50365,
+-0.07442
+],
+[
+"Crol & Co",
+51.50046,
+-0.08082
+]
+],
+"edimburgo": [
+[
+"Dean Village Coffee House",
+55.95124,
+-3.21923
+],
+[
+"Cafe Modern One",
+55.9509,
+-3.22791
+],
+[
+"Artisan Roast (Stockbridge)",
+55.95929,
+-3.21383
+],
+[
+"The Pantry (Stockbridge)",
+55.95722,
+-3.20563
+]
+],
+"bruselas": [
+[
+"Restaurante panorámico del Atomium",
+50.89492,
+4.34138
+],
+[
+"Le Frascati (Laeken)",
+50.87766,
+4.35488
+]
+],
+"berlin": [
+[
+"Café Einstein Unter den Linden",
+52.5171,
+13.38595
+],
+[
+"Adlon To Go",
+52.51558,
+13.38007
+]
+],
+"paris": [
+[
+"Le Saint-Régis",
+48.8516,
+2.35676
+],
+[
+"Café Flore en l'Île",
+48.85267,
+2.35346
+]
+]
+}
